@@ -37,3 +37,8 @@ export function GoodWidget({ options, rest }: { options: Option[]; rest: object 
 function MenuGlyph() {
   return <span aria-hidden="true">•</span>;
 }
+
+// projection: options arrive via spread props (children), like Mantine's ComboboxOptions
+export function ProjectedListbox(props: object) {
+  return <div role="listbox" aria-label="Projected" {...props} />;
+}

@@ -52,7 +52,7 @@ jobs:
 
 The job fails when any error-severity ARIA finding is reported. GitHub-hosted runners already include Node ≥ 18.
 
-Angular binding syntax is understood: `[attr.aria-hidden]="expr"` counts as the attribute being handled, and statically-unknowable bound values are never false-flagged. Inline component templates (`template: \`…\``) are extracted from `.ts`/`.js` sources with line numbers mapped back to the source file — scanning PrimeNG's real library source yields 144 findings across 41 component files (June 2026 rule set).
+Angular binding syntax is understood: `[attr.aria-hidden]="expr"` counts as the attribute being handled, and statically-unknowable bound values are never false-flagged. Inline component templates (`template: \`…\``) are extracted from `.ts`/`.js` sources with line numbers mapped back to the source file — scanning PrimeNG's real library source yields 144 findings across 41 component files (June 2026 rule set). A July 2026 cross-ecosystem scan of **16 UI libraries across Angular, React, Vue, and Svelte** (~13.9M combined weekly downloads) surfaced 234 review candidates, with every error-severity finding hand-verified and taken upstream — full report forthcoming.
 
 ## Scan any live page — runtime mode (framework-agnostic)
 

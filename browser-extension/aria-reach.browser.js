@@ -124,12 +124,13 @@
     defaultSeverity: "error",
     check(el) {
       if ((el.staticValue("role") ?? "").toLowerCase() !== "listbox") return null;
+      if (el.spread) return null;
       let sawRoleBinding = false;
       for (const d of el.descendants()) {
         const role = (d.staticValue("role") ?? "").toLowerCase();
         if (role === "option") return null;
         if (d.hasBinding("role") || !d.has("role") && d.mayHave("role")) sawRoleBinding = true;
-        if (d.tag === "ng-content" || d.tag.includes("-")) return null;
+        if (d.tag === "ng-content" || d.tag === "slot" || d.tag.includes("-")) return null;
       }
       if (sawRoleBinding) return null;
       return {
@@ -214,6 +215,8 @@
     constructor(element) {
       this.element = element;
       __publicField(this, "events", /* @__PURE__ */ new Set());
+      /** Spreads never survive rendering — the live DOM is fully known. */
+      __publicField(this, "spread", false);
     }
     get tag() {
       return this.element.tagName.toLowerCase();

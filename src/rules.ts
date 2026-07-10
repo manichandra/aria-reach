@@ -16,6 +16,11 @@ export interface ScannableElement {
    * unknowable statically). Suppression-direction checks only.
    */
   mayHave(name: string): boolean;
+  /**
+   * True when the element receives a spread of unknowable props (JSX
+   * `{...props}`, Svelte `{...rest}`). Always false at runtime.
+   */
+  readonly spread: boolean;
   hasBinding(name: string): boolean;
   staticValue(name: string): string | undefined;
   /** Value as written — static literal or binding expression — if present. */
@@ -179,16 +184,20 @@ const listboxMissingOptions: Rule = {
   defaultSeverity: 'error',
   check(el) {
     if ((el.staticValue('role') ?? '').toLowerCase() !== 'listbox') return null;
+    // Spread props on the listbox itself can deliver children (React
+    // `{...props}` includes the children prop) or override attributes —
+    // the contract cannot be asserted statically. Runtime-only check.
+    if (el.spread) return null;
     let sawRoleBinding = false;
     for (const d of el.descendants()) {
       const role = (d.staticValue('role') ?? '').toLowerCase();
       if (role === 'option') return null;
       if (d.hasBinding('role') || (!d.has('role') && d.mayHave('role'))) sawRoleBinding = true;
-      // Options are almost always projected (<ng-content>) or supplied by a
-      // wrapper component (<mat-option>, <nb-option>, …) whose internal
+      // Options are almost always projected (<ng-content>, <slot>) or supplied
+      // by a wrapper component (<mat-option>, <nb-option>, …) whose internal
       // role="option" is invisible to static analysis. We cannot assert the
       // contract is broken in those cases — that is a runtime-only check.
-      if (d.tag === 'ng-content' || d.tag.includes('-')) return null;
+      if (d.tag === 'ng-content' || d.tag === 'slot' || d.tag.includes('-')) return null;
     }
     if (sawRoleBinding) return null; // option role may be assigned dynamically
     return {

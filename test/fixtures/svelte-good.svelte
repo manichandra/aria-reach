@@ -20,3 +20,7 @@
 </div>
 <div role="option" {...rest}>Spread may supply aria-selected</div>
 <GlyphIcon />
+<!-- projection: options arrive via <slot/>, like Carbon's ListBoxMenu -->
+<div role="listbox" aria-label="Projected">
+  <slot />
+</div>

@@ -19,15 +19,31 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = process.env.ARIA_REACH_SCAN_CACHE ?? '/tmp/aria-reach-ecosystem';
 const A_HAT = 0.1;
 
+// Only libraries whose authoring format the static scanner can actually see are
+// included (templates / JSX-in-TSX / SFCs / .svelte). Libraries authored mainly
+// as render-function calls (`h()`, `createVNode`) or JSX in plain `.js` (MUI,
+// Vuetify, Naive UI, Quasar) are excluded rather than misreported as "clean".
 const LIBS = [
-  { pkg: 'primeng', gh: 'primefaces/primeng', srcCandidates: ['packages/primeng/src', 'src/app/components'] },
-  { pkg: '@angular/material', gh: 'angular/components', srcCandidates: ['src/material'] },
-  { pkg: 'ng-zorro-antd', gh: 'NG-ZORRO/ng-zorro-antd', srcCandidates: ['components'] },
-  { pkg: '@ng-bootstrap/ng-bootstrap', gh: 'ng-bootstrap/ng-bootstrap', srcCandidates: ['src'] },
-  { pkg: 'ngx-bootstrap', gh: 'valor-software/ngx-bootstrap', srcCandidates: ['src'] },
-  { pkg: '@nebular/theme', gh: 'akveo/nebular', srcCandidates: ['src/framework/theme', 'src/framework'] },
-  { pkg: '@taiga-ui/core', gh: 'taiga-family/taiga-ui', srcCandidates: ['projects/core', 'projects'] },
-  { pkg: '@clr/angular', gh: 'vmware-clarity/ng-clarity', srcCandidates: ['projects/angular/src', 'projects/angular', 'projects'] },
+  // Angular
+  { eco: 'angular', pkg: 'primeng', gh: 'primefaces/primeng', srcCandidates: ['packages/primeng/src', 'src/app/components'] },
+  { eco: 'angular', pkg: '@angular/material', gh: 'angular/components', srcCandidates: ['src/material'] },
+  { eco: 'angular', pkg: 'ng-zorro-antd', gh: 'NG-ZORRO/ng-zorro-antd', srcCandidates: ['components'] },
+  { eco: 'angular', pkg: '@ng-bootstrap/ng-bootstrap', gh: 'ng-bootstrap/ng-bootstrap', srcCandidates: ['src'] },
+  { eco: 'angular', pkg: 'ngx-bootstrap', gh: 'valor-software/ngx-bootstrap', srcCandidates: ['src'] },
+  { eco: 'angular', pkg: '@nebular/theme', gh: 'akveo/nebular', srcCandidates: ['src/framework/theme', 'src/framework'] },
+  { eco: 'angular', pkg: '@taiga-ui/core', gh: 'taiga-family/taiga-ui', srcCandidates: ['projects/core', 'projects'] },
+  { eco: 'angular', pkg: '@clr/angular', gh: 'vmware-clarity/ng-clarity', srcCandidates: ['projects/angular/src', 'projects/angular', 'projects'] },
+  // React (TSX-authored)
+  { eco: 'react', pkg: 'antd', gh: 'ant-design/ant-design', srcCandidates: ['components'] },
+  { eco: 'react', pkg: '@chakra-ui/react', gh: 'chakra-ui/chakra-ui', srcCandidates: ['packages/react/src'] },
+  { eco: 'react', pkg: '@mantine/core', gh: 'mantinedev/mantine', srcCandidates: ['packages/@mantine/core/src'] },
+  { eco: 'react', pkg: 'react-bootstrap', gh: 'react-bootstrap/react-bootstrap', srcCandidates: ['src'] },
+  // Vue (SFC-authored)
+  { eco: 'vue', pkg: 'element-plus', gh: 'element-plus/element-plus', srcCandidates: ['packages/components'] },
+  { eco: 'vue', pkg: 'primevue', gh: 'primefaces/primevue', srcCandidates: ['packages/primevue/src', 'components/lib'] },
+  // Svelte
+  { eco: 'svelte', pkg: 'carbon-components-svelte', gh: 'carbon-design-system/carbon-components-svelte', srcCandidates: ['src'] },
+  { eco: 'svelte', pkg: 'flowbite-svelte', gh: 'themesberg/flowbite-svelte', srcCandidates: ['src/lib'] },
 ];
 
 const TEST_FILE_RE = /\.spec\.|\.stories\.|\/(test|tests|testing|e2e|__tests__|fixtures|schematics|demo|demos|docs|documentation|example|examples)\//;
@@ -82,6 +98,7 @@ for (const lib of LIBS) {
     const downloads = await weeklyDownloads(lib.pkg);
     const agg = aggregate(findings);
     results.push({
+      eco: lib.eco,
       pkg: lib.pkg,
       repo: `https://github.com/${lib.gh}`,
       branch,
