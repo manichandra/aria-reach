@@ -121,17 +121,18 @@ Static analysis sees annotated-but-wrong patterns; it cannot prove a custom widg
 |---|---|---|
 | Plain HTML | ✅ | ✅ |
 | Angular templates (external + inline, binding syntax) | ✅ | ✅ (rendered) |
-| React (JSX), Vue (SFC), Svelte | ⏳ roadmap | ✅ (rendered DOM) |
+| React (`.jsx`/`.tsx`, incl. mapped children + spread props) | ✅ v0.1.3 | ✅ (rendered DOM) |
+| Vue SFC (`.vue` `<template>`, `:bind`/`@event` syntax) | ✅ v0.1.3 | ✅ (rendered DOM) |
+| Svelte (`.svelte`, `{expr}`/`on:`/`bind:` syntax) | ✅ v0.1.3 | ✅ (rendered DOM) |
 | Any page in a browser | — | ✅ |
 
-The taxonomy is framework-agnostic (two of the five grounding case studies — Video.js and Quill — are vanilla JS). The static CLI started Angular-first because that ecosystem hosts the grounding contributions; runtime mode covers everything else today.
+The taxonomy is framework-agnostic (two of the five grounding case studies — Video.js and Quill — are vanilla JS). Static scanning is conservative where a framework makes attributes statically unknowable: bound values are never false-flagged, options rendered inside expression children (`{items.map(...)}`, `{#each}`) still satisfy container contracts, and spread props (`{...rest}`) suppress missing-attribute findings rather than guessing.
 
 ## Roadmap
 
 - Chrome DevTools panel (inspect-element integration; Safari lacks the devtools WebExtensions API, so Safari keeps the popup)
 - Dependency-graph propagation: enumerate downstream consumers affected by a library-level finding ("npm audit for accessibility")
 - Class IV control-flow analysis of TypeScript component sources (async validator registration vs. submit paths)
-- React/JSX, Vue SFC, and Svelte template extraction for the static CLI
 - SARIF output for CI annotation
 
 ## Author & citation

@@ -28,6 +28,11 @@ export class DomElementInfo implements ScannableElement {
     return this.element.hasAttribute(name);
   }
 
+  /** At runtime attribute presence is fully known — no spreads survive rendering. */
+  mayHave(name: string): boolean {
+    return this.has(name);
+  }
+
   hasBinding(_name: string): boolean {
     return false;
   }

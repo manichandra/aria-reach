@@ -16,19 +16,58 @@ export interface AttrInfo {
 }
 
 /**
- * Normalize an attribute name, unwrapping Angular template binding syntax:
- *   `[attr.aria-hidden]` / `[aria-label]` / `attr.aria-live` -> binding
- *   `(ngSubmit)` -> event
- *   `*ngFor` -> structural
+ * Marker wrapped around attribute values that were written as framework
+ * expressions (Svelte `attr={expr}`), so they count as bindings — present but
+ * statically unknowable — after passing through the HTML parser.
+ */
+export const EXPR_MARKER = '⁢';
+
+/**
+ * Normalize an attribute name, unwrapping template binding syntax.
+ * Angular: `[attr.aria-hidden]` / `[aria-label]` / `attr.aria-live` -> binding,
+ *          `(ngSubmit)` -> event, `*ngFor` -> structural.
+ * Vue:     `:aria-selected` / `v-bind:aria-selected` -> binding,
+ *          `@submit` / `v-on:submit` -> event (modifiers stripped),
+ *          other `v-*` directives / `#slot` -> structural.
+ * Svelte:  `on:click` -> event (modifiers stripped), `bind:value` -> binding,
+ *          `class:x` / `use:x` / `transition:x` etc. -> structural.
  */
 export function normalizeAttrName(raw: string): { name: string; kind: AttrKind } {
   let n = raw.toLowerCase();
+  // Angular
   if (n.startsWith('(') && n.endsWith(')')) {
     return { name: n.slice(1, -1), kind: 'event' };
   }
   if (n.startsWith('*')) {
     return { name: n, kind: 'structural' };
   }
+  // Vue
+  if (n.startsWith('@')) {
+    return { name: n.slice(1).split('.')[0], kind: 'event' };
+  }
+  if (n.startsWith('v-on:')) {
+    return { name: n.slice(5).split('.')[0], kind: 'event' };
+  }
+  if (n.startsWith(':') || n.startsWith('v-bind:')) {
+    const inner = n.startsWith(':') ? n.slice(1) : n.slice(7);
+    // dynamic argument `:[name]` — attribute name unknowable
+    if (inner.startsWith('[')) return { name: n, kind: 'structural' };
+    return { name: inner.split('.')[0], kind: 'binding' };
+  }
+  if (n.startsWith('v-') || n.startsWith('#')) {
+    return { name: n, kind: 'structural' };
+  }
+  // Svelte
+  if (n.startsWith('on:')) {
+    return { name: n.slice(3).split('|')[0], kind: 'event' };
+  }
+  if (n.startsWith('bind:')) {
+    return { name: n.slice(5), kind: 'binding' };
+  }
+  if (/^(class|use|transition|in|out|animate|let|style):/.test(n)) {
+    return { name: n, kind: 'structural' };
+  }
+  // Angular property binding / attr. prefix
   let kind: AttrKind = 'static';
   if (n.startsWith('[') && n.endsWith(']')) {
     kind = 'binding';
@@ -48,6 +87,11 @@ export class ElementInfo {
   children: ElementInfo[] = [];
   line: number;
   col: number;
+  /**
+   * True when the element receives a spread of unknowable attributes
+   * (JSX `{...props}`, Svelte `{...rest}`) — any attribute *may* be present.
+   */
+  spread = false;
   private ownText: string[] = [];
 
   constructor(tag: string, parent: ElementInfo | null, line: number, col: number) {
@@ -59,6 +103,14 @@ export class ElementInfo {
 
   addAttr(raw: string, value: string): void {
     const { name, kind } = normalizeAttrName(raw);
+    // A value carrying the expression marker was a framework expression
+    // (`attr={expr}`): present, but statically unknowable — a binding.
+    const resolvedKind = kind === 'static' && value.includes(EXPR_MARKER) ? 'binding' : kind;
+    this.addResolved(raw, name, resolvedKind, value);
+  }
+
+  /** Add an attribute whose kind was already resolved by a framework adapter (JSX). */
+  addResolved(raw: string, name: string, kind: AttrKind, value: string): void {
     if (kind === 'event') {
       this.events.add(name);
       return;
@@ -73,9 +125,19 @@ export class ElementInfo {
     this.ownText.push(text);
   }
 
-  /** True if the attribute is present, statically or as an Angular binding. */
+  /** True if the attribute is present, statically or as a binding. */
   has(name: string): boolean {
     return this.attrs.has(name.toLowerCase());
+  }
+
+  /**
+   * True if the attribute is — or may be — present. Differs from has() only
+   * for spread elements, where any attribute may arrive at runtime. Use for
+   * suppression-direction checks ("already handled, don't flag"), never for
+   * trigger-direction checks.
+   */
+  mayHave(name: string): boolean {
+    return this.spread || this.has(name);
   }
 
   /** True if the attribute is present only as a binding (value unknowable statically). */

@@ -12,10 +12,11 @@ Static analyzer for ARIA anti-patterns in shared component libraries.
 
 Usage:
   aria-reach scan <files-or-dirs...> [--json]
-      Scan .html/.htm files (including Angular templates) for the four
-      anti-pattern classes: I Decorative Noise Injection, II Live Region
-      Urgency Miscalibration, III Widget Role Contract Violations,
-      IV Async State Desynchronization.
+      Scan templates for the four anti-pattern classes: I Decorative Noise
+      Injection, II Live Region Urgency Miscalibration, III Widget Role
+      Contract Violations, IV Async State Desynchronization.
+      Supported: .html/.htm, Angular inline templates in .ts/.js,
+      React .jsx/.tsx, Vue .vue (SFC <template>), Svelte .svelte.
       Exit code 1 if any error-severity finding is reported.
 
   aria-reach reach <npm-packages...> [--a-hat <number>] [--json]

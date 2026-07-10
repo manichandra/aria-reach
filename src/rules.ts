@@ -11,6 +11,11 @@ export interface ScannableElement {
   /** Angular event bindings, e.g. (ngSubmit). Empty at runtime (compiled away). */
   events: ReadonlySet<string>;
   has(name: string): boolean;
+  /**
+   * True if the attribute is or *may be* present (spread props make presence
+   * unknowable statically). Suppression-direction checks only.
+   */
+  mayHave(name: string): boolean;
   hasBinding(name: string): boolean;
   staticValue(name: string): string | undefined;
   /** Value as written — static literal or binding expression — if present. */
@@ -86,7 +91,7 @@ const decorativeSeparator: Rule = {
   cls: 'I',
   defaultSeverity: 'warning',
   check(el) {
-    if (el.has('aria-hidden') || el.has('aria-label') || el.has('aria-labelledby')) return null;
+    if (el.mayHave('aria-hidden') || el.mayHave('aria-label') || el.mayHave('aria-labelledby')) return null;
     if (hasInteractiveDescendant(el)) return null;
     // A glyph inside a button/link is the control's (possibly only) accessible
     // name, not an inline separator. Hiding it could leave the control unnamed —
@@ -124,7 +129,7 @@ const svgDecorative: Rule = {
   defaultSeverity: 'warning',
   check(el) {
     if (el.tag !== 'svg') return null;
-    if (el.has('aria-hidden') || el.has('aria-label') || el.has('aria-labelledby')) return null;
+    if (el.mayHave('aria-hidden') || el.mayHave('aria-label') || el.mayHave('aria-labelledby')) return null;
     if ((el.staticValue('role') ?? '').toLowerCase() === 'img') return null;
     for (const d of el.descendants()) if (d.tag === 'title') return null;
     return {
@@ -178,7 +183,7 @@ const listboxMissingOptions: Rule = {
     for (const d of el.descendants()) {
       const role = (d.staticValue('role') ?? '').toLowerCase();
       if (role === 'option') return null;
-      if (d.hasBinding('role')) sawRoleBinding = true;
+      if (d.hasBinding('role') || (!d.has('role') && d.mayHave('role'))) sawRoleBinding = true;
       // Options are almost always projected (<ng-content>) or supplied by a
       // wrapper component (<mat-option>, <nb-option>, …) whose internal
       // role="option" is invisible to static analysis. We cannot assert the
@@ -203,7 +208,7 @@ const optionMissingSelected: Rule = {
   defaultSeverity: 'error',
   check(el) {
     if ((el.staticValue('role') ?? '').toLowerCase() !== 'option') return null;
-    if (el.has('aria-selected')) return null; // static or bound aria-selected satisfies the contract
+    if (el.mayHave('aria-selected')) return null; // static, bound, or spread-supplied aria-selected satisfies the contract
     // Suppress role="option" on non-selectable rows (group label, empty/"no
     // results" message, input chip). Their identity lives in bound class/id
     // expressions; "add aria-selected" is the wrong remediation for them.
@@ -258,7 +263,7 @@ const haspopupMissingExpanded: Rule = {
   defaultSeverity: 'warning',
   check(el) {
     if (!el.has('aria-haspopup')) return null;
-    if (el.has('aria-expanded')) return null;
+    if (el.mayHave('aria-expanded')) return null;
     return {
       message:
         `aria-haspopup without aria-expanded: assistive technology cannot announce whether the popup is open ` +
@@ -277,7 +282,7 @@ const ngSubmitAwaitAsyncValidators: Rule = {
   defaultSeverity: 'info',
   check(el) {
     if (!el.events.has('ngsubmit')) return null;
-    if (el.has('awaitasyncvalidators')) return null;
+    if (el.mayHave('awaitasyncvalidators')) return null;
     return {
       message:
         `(ngSubmit) fires synchronously even while async validators are PENDING, so submission can proceed with ` +

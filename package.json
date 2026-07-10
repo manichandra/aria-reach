@@ -34,6 +34,7 @@
     "prepublishOnly": "npm test && npm run build:browser"
   },
   "dependencies": {
+    "@babel/parser": "^7.29.7",
     "parse5": "^7.1.2"
   },
   "devDependencies": {

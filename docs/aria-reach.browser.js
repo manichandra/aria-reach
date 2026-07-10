@@ -66,7 +66,7 @@
     cls: "I",
     defaultSeverity: "warning",
     check(el) {
-      if (el.has("aria-hidden") || el.has("aria-label") || el.has("aria-labelledby")) return null;
+      if (el.mayHave("aria-hidden") || el.mayHave("aria-label") || el.mayHave("aria-labelledby")) return null;
       if (hasInteractiveDescendant(el)) return null;
       if (hasInteractiveAncestor(el)) return null;
       const text = el.text().trim();
@@ -91,7 +91,7 @@
     defaultSeverity: "warning",
     check(el) {
       if (el.tag !== "svg") return null;
-      if (el.has("aria-hidden") || el.has("aria-label") || el.has("aria-labelledby")) return null;
+      if (el.mayHave("aria-hidden") || el.mayHave("aria-label") || el.mayHave("aria-labelledby")) return null;
       if ((el.staticValue("role") ?? "").toLowerCase() === "img") return null;
       for (const d of el.descendants()) if (d.tag === "title") return null;
       return {
@@ -128,7 +128,7 @@
       for (const d of el.descendants()) {
         const role = (d.staticValue("role") ?? "").toLowerCase();
         if (role === "option") return null;
-        if (d.hasBinding("role")) sawRoleBinding = true;
+        if (d.hasBinding("role") || !d.has("role") && d.mayHave("role")) sawRoleBinding = true;
         if (d.tag === "ng-content" || d.tag.includes("-")) return null;
       }
       if (sawRoleBinding) return null;
@@ -143,7 +143,7 @@
     defaultSeverity: "error",
     check(el) {
       if ((el.staticValue("role") ?? "").toLowerCase() !== "option") return null;
-      if (el.has("aria-selected")) return null;
+      if (el.mayHave("aria-selected")) return null;
       const hint = `${el.rawValue("class") ?? ""} ${el.rawValue("id") ?? ""}`;
       if (NON_OPTION_HINT.test(hint)) return null;
       return {
@@ -180,7 +180,7 @@
     defaultSeverity: "warning",
     check(el) {
       if (!el.has("aria-haspopup")) return null;
-      if (el.has("aria-expanded")) return null;
+      if (el.mayHave("aria-expanded")) return null;
       return {
         message: `aria-haspopup without aria-expanded: assistive technology cannot announce whether the popup is open (WAI-ARIA APG; WCAG SC 4.1.2; Class III \u2014 Widget Role Contract Violation).`
       };
@@ -192,7 +192,7 @@
     defaultSeverity: "info",
     check(el) {
       if (!el.events.has("ngsubmit")) return null;
-      if (el.has("awaitasyncvalidators")) return null;
+      if (el.mayHave("awaitasyncvalidators")) return null;
       return {
         message: `(ngSubmit) fires synchronously even while async validators are PENDING, so submission can proceed with unresolved validation state (WCAG SC 3.3.1 Error Identification). If this form uses async validators, add [awaitAsyncValidators]="true" (angular/angular#68661) or guard on form.status !== 'PENDING' (Class IV \u2014 Async State Desynchronization).`
       };
@@ -223,6 +223,10 @@
     }
     has(name) {
       return this.element.hasAttribute(name);
+    }
+    /** At runtime attribute presence is fully known — no spreads survive rendering. */
+    mayHave(name) {
+      return this.has(name);
     }
     hasBinding(_name) {
       return false;

@@ -1,6 +1,9 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
-import { parseTemplate } from './template.js';
+import { parseTemplate, type ElementInfo } from './template.js';
+import { parseJsxSource } from './jsx.js';
+import { extractVueTemplate } from './vue.js';
+import { preprocessSvelte, SPREAD_ATTR } from './svelte.js';
 import { allRules, type Rule, type Severity, type AntiPatternClass } from './rules.js';
 
 export interface Finding {
@@ -15,6 +18,7 @@ export interface Finding {
 
 const TEMPLATE_EXTENSIONS = new Set(['.html', '.htm']);
 const SOURCE_EXTENSIONS = new Set(['.ts', '.js', '.mjs', '.cjs']);
+const JSX_EXTENSIONS = new Set(['.jsx', '.tsx']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'coverage', '.git']);
 
 export function collectFiles(paths: string[]): string[] {
@@ -30,15 +34,26 @@ export function collectFiles(paths: string[]): string[] {
     }
     const ext = extname(p).toLowerCase();
     if (p.endsWith('.min.js') || p.endsWith('.d.ts')) return;
-    if (TEMPLATE_EXTENSIONS.has(ext) || SOURCE_EXTENSIONS.has(ext)) files.push(p);
+    if (
+      TEMPLATE_EXTENSIONS.has(ext) ||
+      SOURCE_EXTENSIONS.has(ext) ||
+      JSX_EXTENSIONS.has(ext) ||
+      ext === '.vue' ||
+      ext === '.svelte'
+    )
+      files.push(p);
   };
   for (const p of paths) walk(p);
   return files.sort();
 }
 
-function runRules(source: string, file: string, rules: Rule[], lineOffset = 0): Finding[] {
+function runRulesOnElements(
+  elements: ElementInfo[],
+  file: string,
+  rules: Rule[],
+  lineOffset = 0,
+): Finding[] {
   const findings: Finding[] = [];
-  const elements = parseTemplate(source);
   for (const el of elements) {
     for (const rule of rules) {
       const result = rule.check(el);
@@ -55,6 +70,10 @@ function runRules(source: string, file: string, rules: Rule[], lineOffset = 0): 
     }
   }
   return findings;
+}
+
+function runRules(source: string, file: string, rules: Rule[], lineOffset = 0): Finding[] {
+  return runRulesOnElements(parseTemplate(source), file, rules, lineOffset);
 }
 
 /**
@@ -82,6 +101,21 @@ export function scanSource(source: string, file: string, rules: Rule[] = allRule
       findings.push(...runRules(template, file, rules, lineOffset));
     }
     return findings;
+  }
+  if (JSX_EXTENSIONS.has(ext)) {
+    return runRulesOnElements(parseJsxSource(source), file, rules);
+  }
+  if (ext === '.vue') {
+    const block = extractVueTemplate(source);
+    if (!block) return [];
+    return runRules(block.template, file, rules, block.lineOffset);
+  }
+  if (ext === '.svelte') {
+    const elements = parseTemplate(preprocessSvelte(source));
+    for (const el of elements) {
+      if (el.has(SPREAD_ATTR)) el.spread = true;
+    }
+    return runRulesOnElements(elements, file, rules);
   }
   return runRules(source, file, rules);
 }
