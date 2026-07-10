@@ -255,20 +255,50 @@
     { pattern: /^ql-/, library: "Quill" },
     { pattern: /^vjs-/, library: "Video.js" },
     { pattern: /^usa-/, library: "USWDS (U.S. Web Design System)" },
-    { pattern: /^ant-/, library: "Ant Design" },
+    { pattern: /^ant-/, library: "Ant Design / NG-ZORRO" },
     { pattern: /^Mui/, library: "MUI (Material UI)" },
     { pattern: /^chakra-/, library: "Chakra UI" },
     { pattern: /^el-/, library: "Element Plus" },
     { pattern: /^v-(btn|list|menu|select|chip|card)/, library: "Vuetify" },
     { pattern: /^(bs-|ngb-)/, library: "ng-bootstrap / ngx-bootstrap" },
     { pattern: /^dx-/, library: "DevExtreme" },
-    { pattern: /^k-/, library: "Kendo UI" }
+    { pattern: /^k-/, library: "Kendo UI" },
+    { pattern: /^ion-/, library: "Ionic" },
+    { pattern: /^ag-/, library: "AG Grid" },
+    { pattern: /^(bx--|cds-)/, library: "Carbon Design System (IBM)" },
+    { pattern: /^slds-/, library: "Salesforce Lightning Design System" },
+    { pattern: /^clr-/, library: "Clarity (VMware)" },
+    { pattern: /^nb-/, library: "Nebular" },
+    { pattern: /^tui-/, library: "Taiga UI" },
+    { pattern: /^fui-/, library: "Fluent UI (Microsoft)" },
+    { pattern: /^mantine-/, library: "Mantine" },
+    { pattern: /^tox-/, library: "TinyMCE" },
+    { pattern: /^(ck-|cke_)/, library: "CKEditor" },
+    { pattern: /^fc-/, library: "FullCalendar" },
+    { pattern: /^swiper-/, library: "Swiper" },
+    { pattern: /^select2-/, library: "Select2" },
+    { pattern: /^choices(__|$)/, library: "Choices.js" },
+    { pattern: /^leaflet-/, library: "Leaflet" },
+    { pattern: /^highcharts-/, library: "Highcharts" },
+    { pattern: /^react-select__/, library: "React Select" }
+  ];
+  var ATTRIBUTE_FINGERPRINTS = [
+    { pattern: /^data-bs-/, library: "Bootstrap 5" },
+    { pattern: /^data-radix-/, library: "Radix UI" },
+    { pattern: /^data-headlessui-/, library: "Headless UI" },
+    { pattern: /^data-reach-/, library: "Reach UI" },
+    { pattern: /^data-slate-/, library: "Slate" }
   ];
   function fingerprintOf(el) {
     const tokens = [el.tagName.toLowerCase(), ...Array.from(el.classList)];
     for (const token of tokens) {
       for (const { pattern, library } of LIBRARY_FINGERPRINTS) {
         if (pattern.test(token)) return library;
+      }
+    }
+    for (const name of el.getAttributeNames()) {
+      for (const { pattern, library } of ATTRIBUTE_FINGERPRINTS) {
+        if (pattern.test(name)) return library;
       }
     }
     return null;

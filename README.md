@@ -4,7 +4,7 @@ Static analyzer for **ARIA anti-patterns in shared component libraries**, with n
 
 Most accessibility checkers audit *applications*. `aria-reach` targets the layer above them: the shared component libraries (UI kits, editors, media players, form frameworks) whose ARIA defects can propagate into downstream applications. A confirmed upstream fix can benefit many consumers as they adopt the corrected release — so that is where audit effort can pay off most.
 
-`aria-reach` is the reference implementation of the four-class ARIA anti-pattern taxonomy from the paper *"ARIA Anti-Patterns in Shared Component Libraries: A Taxonomy and Force-Multiplied Remediation Strategy for Screen Reader Accessibility"* (under review; preprint link forthcoming). Each rule is grounded in a real upstream contribution to a major library.
+`aria-reach` is the reference implementation of the four-class ARIA anti-pattern taxonomy from the paper *"ARIA Anti-Patterns in Shared Component Libraries: A Taxonomy and Force-Multiplied Remediation Strategy for Screen Reader Accessibility"* (in preparation; preprint link forthcoming). Each rule is grounded in a real upstream contribution to a major library.
 
 **[Try the live browser demo](https://manichandra.github.io/aria-reach/)** — scan a seeded page and inspect each finding without installing anything.
 
@@ -52,11 +52,11 @@ jobs:
 
 The job fails when any error-severity ARIA finding is reported. GitHub-hosted runners already include Node ≥ 18.
 
-Angular binding syntax is understood: `[attr.aria-hidden]="expr"` counts as the attribute being handled, and statically-unknowable bound values are never false-flagged. Inline component templates (`template: \`…\``) are extracted from `.ts`/`.js` sources with line numbers mapped back to the source file — scanning PrimeNG's real library source yields 172 findings across 51 component files.
+Angular binding syntax is understood: `[attr.aria-hidden]="expr"` counts as the attribute being handled, and statically-unknowable bound values are never false-flagged. Inline component templates (`template: \`…\``) are extracted from `.ts`/`.js` sources with line numbers mapped back to the source file — scanning PrimeNG's real library source yields 144 findings across 41 component files (June 2026 rule set).
 
 ## Scan any live page — runtime mode (framework-agnostic)
 
-The runtime-detectable rules (Classes I–III) run against the rendered DOM of **any** app (React, Vue, Angular, vanilla — at runtime it's all DOM). When a finding or one of its ancestors has a recognized DOM fingerprint, it is labeled with a **likely** origin (PrimeNG, Angular Material, Quill, Video.js, USWDS, MUI, Ant Design, …). Attribution is heuristic and requires confirmation before proposing an upstream fix. The Angular-specific Class IV rule remains static-only because event bindings are compiled away at runtime.
+The runtime-detectable rules (Classes I–III) run against the rendered DOM of **any** app (React, Vue, Angular, vanilla — at runtime it's all DOM). When a finding or one of its ancestors has a recognized DOM fingerprint, it is labeled with a **likely** origin — 30+ libraries are recognized (v0.1.3), via class/tag prefixes (e.g. Angular Material, PrimeNG, Quill, USWDS, MUI, Ionic, AG Grid, Carbon, TinyMCE) and `data-*` attribute markers for headless libraries (Bootstrap 5, Radix UI, Headless UI, Reach UI, Slate). Attribution is heuristic and requires confirmation before proposing an upstream fix. The Angular-specific Class IV rule remains static-only because event bindings are compiled away at runtime.
 
 - **Console snippet:** paste `dist/aria-reach.browser.js` (built via `npm run build:browser`) into any DevTools console → grouped report + `window.ariaReach.scan()/.report()/.summary()`. Works in Chrome, Edge, Firefox, and Safari.
 - **Browser extension:** `npm run build:ext`, then load [browser-extension/](browser-extension/) unpacked in Chrome; Safari via Xcode's `safari-web-extension-converter`. See [browser-extension/README.md](browser-extension/README.md).
@@ -134,6 +134,8 @@ The taxonomy is framework-agnostic (two of the five grounding case studies — V
 - React/JSX, Vue SFC, and Svelte template extraction for the static CLI
 - SARIF output for CI annotation
 
-## Author
+## Author & citation
 
 Manichandra Sajjanapu — personal open-source project; not affiliated with or representing any employer. MIT licensed. Contributions welcome.
+
+If you use `aria-reach` in research, cite the Zenodo archive: [doi.org/10.5281/zenodo.20681179](https://doi.org/10.5281/zenodo.20681179) (concept DOI, always resolves to the latest version).
