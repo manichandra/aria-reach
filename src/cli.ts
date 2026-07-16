@@ -11,7 +11,7 @@ const HELP = `aria-reach ${version}
 Static analyzer for ARIA anti-patterns in shared component libraries.
 
 Usage:
-  aria-reach scan <files-or-dirs...> [--json]
+  aria-reach scan <files-or-dirs...> [--json] [--exclude <pattern>]
       Scan templates for the four anti-pattern classes: I Decorative Noise
       Injection, II Live Region Urgency Miscalibration, III Widget Role
       Contract Violations, IV Async State Desynchronization.
@@ -25,6 +25,8 @@ Usage:
 
 Options:
   --json           Machine-readable output
+  --exclude <pat>  Exclude matching files from scan; repeatable
+                   Example: --exclude "**/*.spec.ts"
   --a-hat <n>      Deployments-per-download coefficient (default 0.1)
   -h, --help       Show this help
   -v, --version    Show version
@@ -35,13 +37,28 @@ interface ParsedArgs {
   positional: string[];
   json: boolean;
   aHat: number;
+  exclude: string[];
 }
 
 function parseArgs(argv: string[]): ParsedArgs {
-  const out: ParsedArgs = { command: undefined, positional: [], json: false, aHat: 0.1 };
+  const out: ParsedArgs = {
+    command: undefined,
+    positional: [],
+    json: false,
+    aHat: 0.1,
+    exclude: [],
+  };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--json') out.json = true;
+    else if (arg === '--exclude') {
+      const next = argv[++i];
+      if (!next) {
+        console.error('Missing value for --exclude');
+        process.exit(2);
+      }
+      out.exclude.push(next);
+    }
     else if (arg === '--a-hat') {
       const next = argv[++i];
       const parsed = Number(next);
@@ -71,7 +88,7 @@ async function main(): Promise<void> {
       console.error(HELP);
       process.exit(2);
     }
-    const findings = scanPaths(args.positional);
+    const findings = scanPaths(args.positional, undefined, { exclude: args.exclude });
     if (args.json) console.log(JSON.stringify(findings, null, 2));
     else console.log(formatFindings(findings));
     // exitCode (not process.exit) so piped stdout flushes completely

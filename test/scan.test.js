@@ -111,3 +111,7 @@ test('inline-component.ts: Angular inline templates are extracted with correct l
   assert.equal(separator.line, 8);
   assert.ok(assertive.file.endsWith('inline-component.ts'));
 });
+
+test('scanPaths: excludes files matching glob patterns', () => {
+  assert.deepEqual(scanPaths([fixture('bad.html')], undefined, { exclude: ['**/bad.html'] }), []);
+});

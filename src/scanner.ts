@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { extname, join } from 'node:path';
+import { extname, join, sep } from 'node:path';
 import { parseTemplate, type ElementInfo } from './template.js';
 import { parseJsxSource } from './jsx.js';
 import { extractVueTemplate } from './vue.js';
@@ -16,12 +16,47 @@ export interface Finding {
   col: number;
 }
 
+export interface ScanOptions {
+  exclude?: string[];
+}
+
 const TEMPLATE_EXTENSIONS = new Set(['.html', '.htm']);
 const SOURCE_EXTENSIONS = new Set(['.ts', '.js', '.mjs', '.cjs']);
 const JSX_EXTENSIONS = new Set(['.jsx', '.tsx']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'coverage', '.git']);
 
-export function collectFiles(paths: string[]): string[] {
+function normalizePath(path: string): string {
+  return path.split(sep).join('/');
+}
+
+function globToRegExp(pattern: string): RegExp {
+  const normalized = normalizePath(pattern);
+  let source = '';
+  for (let i = 0; i < normalized.length; i++) {
+    const char = normalized[i];
+    const next = normalized[i + 1];
+    if (char === '*' && next === '*') {
+      source += '.*';
+      i++;
+    } else if (char === '*') {
+      source += '[^/]*';
+    } else if (char === '?') {
+      source += '[^/]';
+    } else {
+      source += char.replace(/[|\\{}()[\]^$+?.]/g, '\\$&');
+    }
+  }
+  return new RegExp(`(^|/)${source}$`);
+}
+
+function isExcluded(file: string, exclude: string[]): boolean {
+  if (exclude.length === 0) return false;
+  const normalized = normalizePath(file);
+  return exclude.some((pattern) => globToRegExp(pattern).test(normalized));
+}
+
+export function collectFiles(paths: string[], options: ScanOptions = {}): string[] {
+  const exclude = options.exclude ?? [];
   const files: string[] = [];
   const walk = (p: string): void => {
     const st = statSync(p);
@@ -34,6 +69,7 @@ export function collectFiles(paths: string[]): string[] {
     }
     const ext = extname(p).toLowerCase();
     if (p.endsWith('.min.js') || p.endsWith('.d.ts')) return;
+    if (isExcluded(p, exclude)) return;
     if (
       TEMPLATE_EXTENSIONS.has(ext) ||
       SOURCE_EXTENSIONS.has(ext) ||
@@ -120,9 +156,13 @@ export function scanSource(source: string, file: string, rules: Rule[] = allRule
   return runRules(source, file, rules);
 }
 
-export function scanPaths(paths: string[], rules: Rule[] = allRules): Finding[] {
+export function scanPaths(
+  paths: string[],
+  rules: Rule[] = allRules,
+  options: ScanOptions = {},
+): Finding[] {
   const findings: Finding[] = [];
-  for (const file of collectFiles(paths)) {
+  for (const file of collectFiles(paths, options)) {
     findings.push(...scanSource(readFileSync(file, 'utf8'), file, rules));
   }
   findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.col - b.col);
