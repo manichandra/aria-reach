@@ -28,9 +28,34 @@ node dist/cli.js scan src/
 ```bash
 aria-reach scan src/                  # .html/.htm + inline Angular templates in .ts/.js
 aria-reach scan src/ --json           # machine-readable output
+aria-reach scan src/ --format github  # GitHub Actions annotations
 ```
 
 Exit code is `1` when any error-severity finding is reported, so it can gate CI.
+
+### Configure a scan
+
+AreaReach automatically loads `.aria-reach.json` or `aria-reach.config.json`
+from the working directory:
+
+```json
+{
+  "configVersion": 1,
+  "paths": ["packages/components/src"],
+  "exclude": ["**/*.spec.ts", "**/fixtures/**"],
+  "failOn": "none",
+  "rules": {
+    "svg-decorative-aria-hidden": "info",
+    "ngsubmit-await-async-validators": "off"
+  }
+}
+```
+
+`configVersion` protects the configuration contract as AreaReach evolves.
+`failOn` accepts `error`, `warning`, `info`, or `none`. A rule may be disabled
+with `off` or assigned a project-specific severity. Command-line `--exclude`
+values are added to configuration exclusions, while `--fail-on` overrides the
+configured threshold.
 
 ### Use in CI (GitHub Action)
 
@@ -42,17 +67,24 @@ jobs:
   aria-reach:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: manichandra/aria-reach@v0.1.2
+      - uses: actions/checkout@v6
+      - uses: manichandra/aria-reach@v0.2.0
         with:
-          path: src            # file(s)/dir(s) to scan, space-separated
-          # json: true         # machine-readable output
-          # fail-on-error: false   # report-only, don't fail the job
+          path: src          # omit when config contains "paths"
+          # config: .aria-reach.json
+          # exclude: |
+          #   **/*.spec.ts
+          #   **/fixtures/**
+          # fail-on: none      # report-only; config is used when omitted
 ```
 
-The job fails when any error-severity ARIA finding is reported. GitHub-hosted runners already include Node ≥ 18.
+The Action runs the scanner shipped in the referenced Action revision and
+emits file/line annotations. Pin the Action to a release or full commit SHA for
+reproducible CI. By default the job fails on error-severity findings; set
+`fail-on: none` in the workflow or configuration for a report-only rollout.
+GitHub-hosted runners already include Node ≥ 18.
 
-Angular binding syntax is understood: `[attr.aria-hidden]="expr"` counts as the attribute being handled, and statically-unknowable bound values are never false-flagged. Inline component templates (`template: \`…\``) are extracted from `.ts`/`.js` sources with line numbers mapped back to the source file — scanning PrimeNG's real library source yields 144 findings across 41 component files (June 2026 rule set). A July 2026 cross-ecosystem scan of **16 UI libraries across Angular, React, Vue, and Svelte** (~13.9M combined weekly downloads) surfaced 234 review candidates, with every error-severity finding hand-verified and taken upstream — full report forthcoming.
+Angular binding syntax is understood: `[attr.aria-hidden]="expr"` counts as the attribute being handled, and statically-unknowable bound values are never false-flagged. Inline component templates (`template: \`…\``) are extracted from `.ts`/`.js` sources with line numbers mapped back to the source file — scanning PrimeNG's real library source yields 144 findings across 41 component files (June 2026 rule set). A July 2026 cross-ecosystem scan of **17 UI libraries across Angular, React, Vue, and Svelte** (~13.3M combined weekly downloads) surfaced 238 review candidates. See [Ecosystem hardening](docs/ECOSYSTEM_HARDENING.md) for the reproducibility and rule-promotion process.
 
 ## Scan any live page — runtime mode (framework-agnostic)
 

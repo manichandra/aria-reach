@@ -6,33 +6,55 @@ branding:
   color: 'purple'
 inputs:
   path:
-    description: 'File(s) or director(ies) to scan, space-separated.'
+    description: 'File(s) or directories to scan, one per line.'
     required: false
-    default: '.'
-  json:
-    description: 'Emit machine-readable JSON output.'
+    default: ''
+  config:
+    description: 'Optional AreaReach JSON configuration file.'
     required: false
-    default: 'false'
-  version:
-    description: 'aria-reach version to run (npm version or dist-tag, e.g. "latest" or "0.1.1").'
+    default: ''
+  exclude:
+    description: 'Glob patterns to exclude, one per line.'
     required: false
-    default: 'latest'
-  fail-on-error:
-    description: 'Fail the job when error-severity findings are reported. Set "false" for report-only.'
+    default: ''
+  format:
+    description: 'Output format: pretty, json, or github.'
     required: false
-    default: 'true'
+    default: 'github'
+  fail-on:
+    description: 'Optional failure threshold override: error, warning, info, or none.'
+    required: false
+    default: ''
 runs:
   using: 'composite'
   steps:
     - name: Run aria-reach scan
       shell: bash
+      env:
+        ARIA_REACH_PATHS: ${{ inputs.path }}
+        ARIA_REACH_CONFIG: ${{ inputs.config }}
+        ARIA_REACH_EXCLUDES: ${{ inputs.exclude }}
+        ARIA_REACH_FORMAT: ${{ inputs.format }}
+        ARIA_REACH_FAIL_ON: ${{ inputs.fail-on }}
       run: |
-        FLAGS=""
-        if [ "${{ inputs.json }}" = "true" ]; then FLAGS="--json"; fi
-        echo "::group::aria-reach scan ${{ inputs.path }}"
-        if [ "${{ inputs.fail-on-error }}" = "true" ]; then
-          npx --yes "aria-reach@${{ inputs.version }}" scan ${{ inputs.path }} $FLAGS
-        else
-          npx --yes "aria-reach@${{ inputs.version }}" scan ${{ inputs.path }} $FLAGS || true
+        args=(scan --format "$ARIA_REACH_FORMAT")
+        if [[ -n "$ARIA_REACH_CONFIG" ]]; then
+          args+=(--config "$ARIA_REACH_CONFIG")
         fi
+        if [[ -n "$ARIA_REACH_FAIL_ON" ]]; then
+          args+=(--fail-on "$ARIA_REACH_FAIL_ON")
+        fi
+        while IFS= read -r pattern; do
+          [[ -n "$pattern" ]] && args+=(--exclude "$pattern")
+        done <<< "$ARIA_REACH_EXCLUDES"
+        while IFS= read -r path; do
+          [[ -n "$path" ]] && args+=("$path")
+        done <<< "$ARIA_REACH_PATHS"
+
+        echo "::group::AreaReach scan"
+        set +e
+        node "$GITHUB_ACTION_PATH/action-dist/cli.js" "${args[@]}"
+        status=$?
+        set -e
         echo "::endgroup::"
+        exit "$status"

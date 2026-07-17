@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { scanPaths, scanSource } from '../dist/index.js';
+import { collectFiles, scanPaths, scanSource } from '../dist/index.js';
 
 const fixture = (name) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
 
@@ -114,4 +114,8 @@ test('inline-component.ts: Angular inline templates are extracted with correct l
 
 test('scanPaths: excludes files matching glob patterns', () => {
   assert.deepEqual(scanPaths([fixture('bad.html')], undefined, { exclude: ['**/bad.html'] }), []);
+  assert.deepEqual(
+    collectFiles([fixture('ignored.spec.ts')], { exclude: ['**/*.spec.ts'] }),
+    [],
+  );
 });

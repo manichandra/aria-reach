@@ -1,5 +1,6 @@
 import type { Finding } from './scanner.js';
 import type { ReachRow } from './reach.js';
+import { isAbsolute, relative, sep } from 'node:path';
 
 const COLORS = {
   red: '\u001b[31m',
@@ -48,6 +49,41 @@ export function formatFindings(findings: Finding[]): string {
     '',
   );
   return lines.join('\n');
+}
+
+function escapeCommandMessage(value: string): string {
+  return value.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+}
+
+function escapeCommandProperty(value: string): string {
+  return escapeCommandMessage(value).replace(/:/g, '%3A').replace(/,/g, '%2C');
+}
+
+function annotationFile(file: string): string {
+  const path = isAbsolute(file) ? relative(process.cwd(), file) : file;
+  return path.split(sep).join('/');
+}
+
+export function formatGithub(findings: Finding[]): string {
+  const command = { error: 'error', warning: 'warning', info: 'notice' } as const;
+  const lines = findings.map((finding) => {
+    const properties = [
+      `file=${escapeCommandProperty(annotationFile(finding.file))}`,
+      `line=${String(finding.line)}`,
+      `col=${String(finding.col)}`,
+      `title=${escapeCommandProperty(`AreaReach: ${finding.ruleId}`)}`,
+    ].join(',');
+    return `::${command[finding.severity]} ${properties}::${escapeCommandMessage(finding.message)}`;
+  });
+
+  const errors = findings.filter((finding) => finding.severity === 'error').length;
+  const warnings = findings.filter((finding) => finding.severity === 'warning').length;
+  const infos = findings.filter((finding) => finding.severity === 'info').length;
+  lines.push(
+    `AreaReach: ${String(findings.length)} finding(s): ${String(errors)} error(s), ` +
+      `${String(warnings)} warning(s), ${String(infos)} info`,
+  );
+  return `${lines.join('\n')}\n`;
 }
 
 export function formatReach(rows: ReachRow[]): string {

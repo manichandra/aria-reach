@@ -1,6 +1,6 @@
 {
   "name": "aria-reach",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "A static and runtime accessibility analyzer that detects ARIA anti-patterns in shared web component libraries and ranks them by downstream reach (Library Reach Index), so teams fix the issues affecting the most assistive-technology users first. Aids WCAG 2.1 and Section 508 accessibility review; reference implementation of the four-class ARIA anti-pattern taxonomy.",
   "type": "module",
   "license": "MIT",
@@ -20,6 +20,7 @@
   "types": "dist/index.d.ts",
   "files": [
     "dist",
+    "docs/ECOSYSTEM_HARDENING.md",
     "README.md",
     "LICENSE"
   ],
@@ -28,17 +29,21 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "build:action": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node18 --outfile=action-dist/cli.js",
     "build:browser": "esbuild src/browser.ts --bundle --format=iife --target=es2020 --outfile=dist/aria-reach.browser.js",
     "build:ext": "npm run build:browser && cp dist/aria-reach.browser.js browser-extension/aria-reach.browser.js && cp dist/aria-reach.browser.js docs/aria-reach.browser.js",
-    "test": "npm run build && node --test test/",
+    "scan:ecosystem": "npm run build && node scripts/ecosystem-scan.mjs",
+    "test": "npm run build && npm run build:action && node --test test/",
     "prepublishOnly": "npm test && npm run build:browser"
   },
   "dependencies": {
     "@babel/parser": "^7.29.7",
-    "parse5": "^7.1.2"
+    "parse5": "^7.1.2",
+    "picomatch": "^4.0.5"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
+    "@types/picomatch": "^4.0.3",
     "esbuild": "^0.21.0",
     "jsdom": "^26.1.0",
     "typescript": "^5.4.0"

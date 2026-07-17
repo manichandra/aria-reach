@@ -9,14 +9,18 @@
  * Usage:  npm run build && node scripts/ecosystem-scan.mjs
  * Output: reports/ecosystem-scan-<date>.json + markdown table on stdout
  */
-import { execSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { scanPaths } from '../dist/index.js';
+import { allRules, collectFiles, scanPaths } from '../dist/index.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+const { version: SCANNER_VERSION } = require('../package.json');
 const CACHE = process.env.ARIA_REACH_SCAN_CACHE ?? '/tmp/aria-reach-ecosystem';
+const LIBRARY_FILTER = process.env.ARIA_REACH_SCAN_LIB;
 const A_HAT = 0.1;
 
 // Only libraries whose authoring format the static scanner can actually see are
@@ -25,6 +29,7 @@ const A_HAT = 0.1;
 // Vuetify, Naive UI, Quasar) are excluded rather than misreported as "clean".
 const LIBS = [
   // Angular
+  { eco: 'angular', pkg: '@openng/optimus-ui', gh: 'openng-org/optimus-ui', srcCandidates: ['packages/optimus-ui/src'] },
   { eco: 'angular', pkg: 'primeng', gh: 'primefaces/primeng', srcCandidates: ['packages/primeng/src', 'src/app/components'] },
   { eco: 'angular', pkg: '@angular/material', gh: 'angular/components', srcCandidates: ['src/material'] },
   { eco: 'angular', pkg: 'ng-zorro-antd', gh: 'NG-ZORRO/ng-zorro-antd', srcCandidates: ['components'] },
@@ -47,6 +52,11 @@ const LIBS = [
 ];
 
 const TEST_FILE_RE = /\.spec\.|\.stories\.|\/(test|tests|testing|e2e|__tests__|fixtures|schematics|demo|demos|docs|documentation|example|examples)\//;
+const TEST_EXCLUDES = [
+  '**/*.spec.*',
+  '**/*.stories.*',
+  '**/{test,tests,testing,e2e,__tests__,fixtures,schematics,demo,demos,docs,documentation,example,examples}/**',
+];
 
 async function defaultBranch(gh) {
   const res = await fetch(`https://api.github.com/repos/${gh}`);
@@ -61,13 +71,36 @@ async function weeklyDownloads(pkg) {
   return (await res.json()).downloads ?? null;
 }
 
-function fetchSource(gh, branch, dest) {
-  if (existsSync(dest)) return; // cached
+async function headSha(gh, branch) {
+  const res = await fetch(`https://api.github.com/repos/${gh}/commits/${branch}`);
+  if (!res.ok) throw new Error(`GitHub commits API ${res.status} for ${gh}`);
+  return (await res.json()).sha;
+}
+
+async function fetchSource(gh, sha) {
+  const dest = join(CACHE, `${gh.replace('/', '__')}__${sha.slice(0, 12)}`);
+  const ready = join(dest, '.aria-reach-ready');
+  if (existsSync(ready)) return dest;
+
+  rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
-  execSync(
-    `curl -sL "https://codeload.github.com/${gh}/tar.gz/refs/heads/${branch}" | tar xz --strip-components=1 -C "${dest}"`,
-    { stdio: 'pipe', timeout: 300_000 },
-  );
+  const archive = join(CACHE, `${gh.replace('/', '__')}__${sha.slice(0, 12)}.tar.gz`);
+  try {
+    const response = await fetch(`https://codeload.github.com/${gh}/tar.gz/${sha}`);
+    if (!response.ok) throw new Error(`GitHub archive ${response.status} for ${gh}@${sha}`);
+    writeFileSync(archive, Buffer.from(await response.arrayBuffer()));
+    execFileSync('tar', ['xzf', archive, '--strip-components=1', '-C', dest], {
+      stdio: 'pipe',
+      timeout: 300_000,
+    });
+    writeFileSync(ready, `${gh}@${sha}\n`);
+    return dest;
+  } catch (error) {
+    rmSync(dest, { recursive: true, force: true });
+    throw error;
+  } finally {
+    rmSync(archive, { force: true });
+  }
 }
 
 function aggregate(findings) {
@@ -79,22 +112,34 @@ function aggregate(findings) {
     .map(([rule, n]) => `${rule} (${n})`);
   return {
     total: findings.length,
-    files: new Set(findings.map((f) => f.file)).size,
+    affectedFiles: new Set(findings.map((f) => f.file)).size,
     bySeverity: by('severity'),
     byClass: by('cls'),
     topRules,
   };
 }
 
+const libraries = LIBRARY_FILTER
+  ? LIBS.filter((lib) => lib.pkg === LIBRARY_FILTER || lib.gh === LIBRARY_FILTER)
+  : LIBS;
+if (libraries.length === 0) {
+  throw new Error(`No ecosystem library matches ARIA_REACH_SCAN_LIB=${LIBRARY_FILTER}`);
+}
+
 const results = [];
-for (const lib of LIBS) {
+mkdirSync(CACHE, { recursive: true });
+for (const lib of libraries) {
   process.stderr.write(`\n→ ${lib.pkg} (${lib.gh}) ... `);
   try {
     const branch = await defaultBranch(lib.gh);
-    const dest = join(CACHE, lib.gh.replace('/', '__'));
-    fetchSource(lib.gh, branch, dest);
+    const sha = await headSha(lib.gh, branch);
+    const dest = await fetchSource(lib.gh, sha);
     const srcDir = lib.srcCandidates.map((c) => join(dest, c)).find(existsSync) ?? dest;
-    const findings = scanPaths([srcDir]).filter((f) => !TEST_FILE_RE.test(f.file));
+    const scannedFiles = collectFiles([srcDir], { exclude: TEST_EXCLUDES }).length;
+    const startedAt = performance.now();
+    const findings = scanPaths([srcDir], undefined, { exclude: TEST_EXCLUDES })
+      .filter((f) => !TEST_FILE_RE.test(f.file));
+    const scanDurationMs = Math.round(performance.now() - startedAt);
     const downloads = await weeklyDownloads(lib.pkg);
     const agg = aggregate(findings);
     results.push({
@@ -102,12 +147,18 @@ for (const lib of LIBS) {
       pkg: lib.pkg,
       repo: `https://github.com/${lib.gh}`,
       branch,
+      sha,
       scannedPath: srcDir.replace(dest, '.'),
+      scannedFiles,
+      scanDurationMs,
       weeklyDownloads: downloads,
       lri: downloads ? Math.round(downloads * A_HAT) : null,
       ...agg,
     });
-    process.stderr.write(`${String(agg.total)} findings in ${String(agg.files)} files`);
+    process.stderr.write(
+      `${String(agg.total)} findings in ${String(agg.affectedFiles)}/${String(scannedFiles)} files ` +
+      `@ ${sha.slice(0, 8)} (${String(scanDurationMs)} ms)`,
+    );
   } catch (err) {
     process.stderr.write(`FAILED: ${err.message}`);
     results.push({ pkg: lib.pkg, repo: `https://github.com/${lib.gh}`, error: err.message });
@@ -117,10 +168,29 @@ for (const lib of LIBS) {
 const date = new Date().toISOString().slice(0, 10);
 const outDir = join(ROOT, 'reports');
 mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, `ecosystem-scan-${date}.json`);
-writeFileSync(outFile, JSON.stringify({ date, aHat: A_HAT, results }, null, 2));
+const filterSuffix = LIBRARY_FILTER
+  ? `-${LIBRARY_FILTER.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}`
+  : '';
+const outFile = join(outDir, `ecosystem-scan-${date}${filterSuffix}.json`);
+writeFileSync(
+  outFile,
+  JSON.stringify(
+    {
+      generatedAt: new Date().toISOString(),
+      scanner: {
+        name: 'aria-reach',
+        version: SCANNER_VERSION,
+        rules: allRules.map(({ id, cls, defaultSeverity }) => ({ id, cls, defaultSeverity })),
+      },
+      aHat: A_HAT,
+      results,
+    },
+    null,
+    2,
+  ),
+);
 
-console.log(`\n\n| Library | Downloads/wk | Findings | Errors | Warnings | Class I/II/III/IV | Files |`);
+console.log(`\n\n| Library | Downloads/wk | Findings | Errors | Warnings | Class I/II/III/IV | Affected/scanned files |`);
 console.log(`|---|---|---|---|---|---|---|`);
 for (const r of results) {
   if (r.error) {
@@ -129,7 +199,7 @@ for (const r of results) {
   }
   const c = r.byClass;
   console.log(
-    `| ${r.pkg} | ${r.weeklyDownloads?.toLocaleString('en-US') ?? '—'} | ${r.total} | ${r.bySeverity.error ?? 0} | ${r.bySeverity.warning ?? 0} | ${c.I ?? 0}/${c.II ?? 0}/${c.III ?? 0}/${c.IV ?? 0} | ${r.files} |`,
+    `| ${r.pkg} | ${r.weeklyDownloads?.toLocaleString('en-US') ?? '—'} | ${r.total} | ${r.bySeverity.error ?? 0} | ${r.bySeverity.warning ?? 0} | ${c.I ?? 0}/${c.II ?? 0}/${c.III ?? 0}/${c.IV ?? 0} | ${r.affectedFiles}/${r.scannedFiles} |`,
   );
 }
 console.log(`\nJSON written to ${outFile}`);

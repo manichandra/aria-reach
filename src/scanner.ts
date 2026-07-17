@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, sep } from 'node:path';
+import picomatch from 'picomatch';
 import { parseTemplate, type ElementInfo } from './template.js';
 import { parseJsxSource } from './jsx.js';
 import { extractVueTemplate } from './vue.js';
@@ -29,34 +30,20 @@ function normalizePath(path: string): string {
   return path.split(sep).join('/');
 }
 
-function globToRegExp(pattern: string): RegExp {
-  const normalized = normalizePath(pattern);
-  let source = '';
-  for (let i = 0; i < normalized.length; i++) {
-    const char = normalized[i];
-    const next = normalized[i + 1];
-    if (char === '*' && next === '*') {
-      source += '.*';
-      i++;
-    } else if (char === '*') {
-      source += '[^/]*';
-    } else if (char === '?') {
-      source += '[^/]';
-    } else {
-      source += char.replace(/[|\\{}()[\]^$+?.]/g, '\\$&');
-    }
-  }
-  return new RegExp(`(^|/)${source}$`);
+function createExcludeMatcher(exclude: string[]): (file: string) => boolean {
+  if (exclude.length === 0) return () => false;
+  const isMatch = picomatch(exclude.map(normalizePath), { dot: true, matchBase: true });
+  return (file: string): boolean => isMatch(normalizePath(file));
 }
 
-function isExcluded(file: string, exclude: string[]): boolean {
-  if (exclude.length === 0) return false;
+function isExcluded(file: string, matchesExclude: (file: string) => boolean): boolean {
   const normalized = normalizePath(file);
-  return exclude.some((pattern) => globToRegExp(pattern).test(normalized));
+  return matchesExclude(normalized);
 }
 
 export function collectFiles(paths: string[], options: ScanOptions = {}): string[] {
   const exclude = options.exclude ?? [];
+  const matchesExclude = createExcludeMatcher(exclude);
   const files: string[] = [];
   const walk = (p: string): void => {
     const st = statSync(p);
@@ -69,7 +56,7 @@ export function collectFiles(paths: string[], options: ScanOptions = {}): string
     }
     const ext = extname(p).toLowerCase();
     if (p.endsWith('.min.js') || p.endsWith('.d.ts')) return;
-    if (isExcluded(p, exclude)) return;
+    if (isExcluded(p, matchesExclude)) return;
     if (
       TEMPLATE_EXTENSIONS.has(ext) ||
       SOURCE_EXTENSIONS.has(ext) ||
