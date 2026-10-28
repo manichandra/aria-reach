@@ -119,3 +119,13 @@ test('scanPaths: excludes files matching glob patterns', () => {
     [],
   );
 });
+
+test('haspopup-missing-aria-expanded: dialog openers are exempt, menu/listbox triggers are not', () => {
+  const ids = (html) => scanSource(html, 'x.html').map((f) => f.ruleId);
+  assert.deepEqual(ids('<button aria-haspopup="dialog">Open settings</button>'), []);
+  assert.deepEqual(ids('<button aria-haspopup="false">Plain</button>'), []);
+  assert.deepEqual(ids('<button aria-haspopup="menu">Actions</button>'), ['haspopup-missing-aria-expanded']);
+  assert.deepEqual(ids('<button aria-haspopup="listbox">Font</button>'), ['haspopup-missing-aria-expanded']);
+  assert.deepEqual(ids('<button aria-haspopup="true">Actions</button>'), ['haspopup-missing-aria-expanded']);
+  assert.deepEqual(ids('<button aria-haspopup="menu" aria-expanded="false">Actions</button>'), []);
+});

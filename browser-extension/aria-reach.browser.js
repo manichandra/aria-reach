@@ -181,6 +181,8 @@
     defaultSeverity: "warning",
     check(el) {
       if (!el.has("aria-haspopup")) return null;
+      const popup = (el.staticValue("aria-haspopup") ?? "").trim().toLowerCase();
+      if (popup === "dialog" || popup === "false") return null;
       if (el.mayHave("aria-expanded")) return null;
       return {
         message: `aria-haspopup without aria-expanded: assistive technology cannot announce whether the popup is open (WAI-ARIA APG; WCAG SC 4.1.2; Class III \u2014 Widget Role Contract Violation).`

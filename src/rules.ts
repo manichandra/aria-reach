@@ -272,6 +272,11 @@ const haspopupMissingExpanded: Rule = {
   defaultSeverity: 'warning',
   check(el) {
     if (!el.has('aria-haspopup')) return null;
+    // A modal-dialog opener has no meaningful expanded state: focus moves into
+    // the dialog and returns only once it closes. The APG pairs aria-expanded
+    // with menu/listbox/tree/grid popups, not dialogs.
+    const popup = (el.staticValue('aria-haspopup') ?? '').trim().toLowerCase();
+    if (popup === 'dialog' || popup === 'false') return null;
     if (el.mayHave('aria-expanded')) return null;
     return {
       message:
