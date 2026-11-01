@@ -33,7 +33,7 @@
     "build:browser": "esbuild src/browser.ts --bundle --format=iife --target=es2020 --outfile=dist/aria-reach.browser.js",
     "build:ext": "npm run build:browser && cp dist/aria-reach.browser.js browser-extension/aria-reach.browser.js && cp dist/aria-reach.browser.js docs/aria-reach.browser.js",
     "scan:ecosystem": "npm run build && node scripts/ecosystem-scan.mjs",
-    "test": "npm run build && npm run build:action && node --test test/",
+    "test": "npm run build && npm run build:action && node --test test/*.test.js",
     "prepublishOnly": "npm test && npm run build:browser"
   },
   "dependencies": {
