@@ -10,7 +10,7 @@ inputs:
     required: false
     default: ''
   config:
-    description: 'Optional AreaReach JSON configuration file.'
+    description: 'Optional aria-reach JSON configuration file.'
     required: false
     default: ''
   exclude:
@@ -51,7 +51,7 @@ runs:
           [[ -n "$path" ]] && args+=("$path")
         done <<< "$ARIA_REACH_PATHS"
 
-        echo "::group::AreaReach scan"
+        echo "::group::aria-reach scan"
         set +e
         node "$GITHUB_ACTION_PATH/action-dist/cli.js" "${args[@]}"
         status=$?

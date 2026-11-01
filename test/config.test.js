@@ -53,7 +53,7 @@ test('loadConfig: rejects unknown fields and rule names', () => {
     assert.throws(() => loadConfig(file), /Unknown configuration field/);
   });
   withTempConfig({ rules: { typo: 'off' } }, (file) => {
-    assert.throws(() => loadConfig(file), /Unknown AreaReach rule/);
+    assert.throws(() => loadConfig(file), /Unknown aria-reach rule/);
   });
   withTempConfig({ configVersion: 2 }, (file) => {
     assert.throws(() => loadConfig(file), /configVersion/);
@@ -96,7 +96,7 @@ test('formatGithub: emits source annotations and escapes command data', () => {
     },
   ]);
 
-  assert.match(output, /^::error file=src\/example.ts,line=7,col=4,title=AreaReach%3A example-rule::/);
+  assert.match(output, /^::error file=src\/example.ts,line=7,col=4,title=aria-reach%3A example-rule::/);
   assert.match(output, /Invalid value: 50%25,%0Areview it/);
 });
 
@@ -110,7 +110,7 @@ test('CLI: config can make a scan report-only', () => {
 
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /::error file=/);
-    assert.match(result.stdout, /AreaReach: 10 finding\(s\)/);
+    assert.match(result.stdout, /aria-reach: 10 finding\(s\)/);
   });
 });
 

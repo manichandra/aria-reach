@@ -55,7 +55,7 @@ function parseConfig(value: unknown, file: string): AriaReachConfig {
     }
     rules = {};
     for (const [ruleId, setting] of Object.entries(input.rules as Record<string, unknown>)) {
-      if (!RULE_IDS.has(ruleId)) throw new Error(`Unknown AreaReach rule "${ruleId}" in ${file}.`);
+      if (!RULE_IDS.has(ruleId)) throw new Error(`Unknown aria-reach rule "${ruleId}" in ${file}.`);
       if (typeof setting !== 'string' || !RULE_SETTING_VALUES.has(setting as RuleSetting)) {
         throw new Error(`Rule "${ruleId}" must be one of: error, warning, info, off.`);
       }
@@ -90,7 +90,7 @@ export function loadConfig(configFile?: string, cwd = process.cwd()): AriaReachC
     parsed = JSON.parse(readFileSync(file, 'utf8'));
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
-    throw new Error(`Unable to parse AreaReach configuration ${file}: ${detail}`);
+    throw new Error(`Unable to parse aria-reach configuration ${file}: ${detail}`);
   }
   return parseConfig(parsed, file);
 }

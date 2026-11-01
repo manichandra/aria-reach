@@ -71,7 +71,7 @@ export function formatGithub(findings: Finding[]): string {
       `file=${escapeCommandProperty(annotationFile(finding.file))}`,
       `line=${String(finding.line)}`,
       `col=${String(finding.col)}`,
-      `title=${escapeCommandProperty(`AreaReach: ${finding.ruleId}`)}`,
+      `title=${escapeCommandProperty(`aria-reach: ${finding.ruleId}`)}`,
     ].join(',');
     return `::${command[finding.severity]} ${properties}::${escapeCommandMessage(finding.message)}`;
   });
@@ -80,7 +80,7 @@ export function formatGithub(findings: Finding[]): string {
   const warnings = findings.filter((finding) => finding.severity === 'warning').length;
   const infos = findings.filter((finding) => finding.severity === 'info').length;
   lines.push(
-    `AreaReach: ${String(findings.length)} finding(s): ${String(errors)} error(s), ` +
+    `aria-reach: ${String(findings.length)} finding(s): ${String(errors)} error(s), ` +
       `${String(warnings)} warning(s), ${String(infos)} info`,
   );
   return `${lines.join('\n')}\n`;

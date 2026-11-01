@@ -25034,7 +25034,7 @@ function formatGithub(findings) {
       `file=${escapeCommandProperty(annotationFile(finding.file))}`,
       `line=${String(finding.line)}`,
       `col=${String(finding.col)}`,
-      `title=${escapeCommandProperty(`AreaReach: ${finding.ruleId}`)}`
+      `title=${escapeCommandProperty(`aria-reach: ${finding.ruleId}`)}`
     ].join(",");
     return `::${command[finding.severity]} ${properties}::${escapeCommandMessage(finding.message)}`;
   });
@@ -25042,7 +25042,7 @@ function formatGithub(findings) {
   const warnings = findings.filter((finding) => finding.severity === "warning").length;
   const infos = findings.filter((finding) => finding.severity === "info").length;
   lines.push(
-    `AreaReach: ${String(findings.length)} finding(s): ${String(errors)} error(s), ${String(warnings)} warning(s), ${String(infos)} info`
+    `aria-reach: ${String(findings.length)} finding(s): ${String(errors)} error(s), ${String(warnings)} warning(s), ${String(infos)} info`
   );
   return `${lines.join("\n")}
 `;
@@ -25108,7 +25108,7 @@ function parseConfig(value, file) {
     }
     rules = {};
     for (const [ruleId, setting] of Object.entries(input.rules)) {
-      if (!RULE_IDS.has(ruleId)) throw new Error(`Unknown AreaReach rule "${ruleId}" in ${file}.`);
+      if (!RULE_IDS.has(ruleId)) throw new Error(`Unknown aria-reach rule "${ruleId}" in ${file}.`);
       if (typeof setting !== "string" || !RULE_SETTING_VALUES.has(setting)) {
         throw new Error(`Rule "${ruleId}" must be one of: error, warning, info, off.`);
       }
@@ -25139,7 +25139,7 @@ function loadConfig(configFile, cwd = process.cwd()) {
     parsed = JSON.parse(readFileSync2(file, "utf8"));
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
-    throw new Error(`Unable to parse AreaReach configuration ${file}: ${detail}`);
+    throw new Error(`Unable to parse aria-reach configuration ${file}: ${detail}`);
   }
   return parseConfig(parsed, file);
 }

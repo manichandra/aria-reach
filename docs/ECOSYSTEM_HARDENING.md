@@ -1,11 +1,11 @@
 # Ecosystem hardening
 
-AreaReach is intended to be a high-precision component-library analyzer, not a
+aria-reach is intended to be a high-precision component-library analyzer, not a
 second copy of every application accessibility checker. Broad coverage comes
 from combining three layers:
 
 1. Versioned ARIA role/property metadata for generic validity checks.
-2. AreaReach rules for defects that require component-library context.
+2. aria-reach rules for defects that require component-library context.
 3. Framework adapters that conservatively understand authoring syntax.
 
 The goal is to understand every ARIA role, state, and property defined by the
@@ -31,7 +31,7 @@ one target:
 ARIA_REACH_SCAN_LIB='@openng/optimus-ui' npm run scan:ecosystem
 ```
 
-An authoring format that AreaReach cannot parse must be recorded as unsupported,
+An authoring format that aria-reach cannot parse must be recorded as unsupported,
 not reported as clean.
 
 ## Rule promotion
@@ -70,5 +70,5 @@ The next hardening layers are:
 - scheduled corpus scans that detect parser and precision regressions.
 
 Generic ARIA validation should be sourced from maintained specification metadata
-rather than a handwritten list. AreaReach-specific rules remain focused on
+rather than a handwritten list. aria-reach-specific rules remain focused on
 high-impact patterns that mature generic tools do not already cover well.
