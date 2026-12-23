@@ -29,6 +29,7 @@ node dist/cli.js scan src/
 aria-reach scan src/                  # .html/.htm + inline Angular templates in .ts/.js
 aria-reach scan src/ --json           # machine-readable output
 aria-reach scan src/ --format github  # GitHub Actions annotations
+aria-reach scan src/ --format sarif > aria-reach.sarif  # SARIF 2.1.0
 ```
 
 Exit code is `1` when any error-severity finding is reported, so it can gate CI.
@@ -85,6 +86,39 @@ reproducible CI. By default the job fails on error-severity findings; set
 GitHub-hosted runners already include Node ≥ 18.
 
 Angular binding syntax is understood: `[attr.aria-hidden]="expr"` counts as the attribute being handled, and statically-unknowable bound values are never false-flagged. Inline component templates (`template: \`…\``) are extracted from `.ts`/`.js` sources with line numbers mapped back to the source file — scanning PrimeNG's real library source yields 144 findings across 41 component files (June 2026 rule set). A July 2026 cross-ecosystem scan of **16 UI libraries across Angular, React, Vue, and Svelte** (~13.9M combined weekly downloads) surfaced 234 review candidates, with every error-severity finding hand-verified and taken upstream. See [Ecosystem hardening](docs/ECOSYSTEM_HARDENING.md) for the reproducibility and rule-promotion process.
+
+### SARIF output (code scanning and IDEs)
+
+`--format sarif` writes a SARIF 2.1.0 log. Upload it to GitHub code scanning
+so findings show up in the Security tab and on pull requests, or open it in an
+IDE SARIF viewer:
+
+```yaml
+- run: npx aria-reach scan src/ --format sarif --fail-on none > aria-reach.sarif
+- uses: github/codeql-action/upload-sarif@v3
+  with:
+    sarif_file: aria-reach.sarif
+```
+
+## Use from AI coding agents (MCP server)
+
+`aria-reach-mcp` is a Model Context Protocol server (stdio transport, no extra
+dependencies). It lets an AI coding agent check the UI code it writes for ARIA
+anti-patterns before committing it. Tools: `scan_source` (scan code passed as
+text), `scan_paths`, `list_rules` and `library_reach`.
+
+Claude Code:
+
+```bash
+claude mcp add aria-reach -- npx -y -p aria-reach aria-reach-mcp
+```
+
+Other MCP clients (Cursor, VS Code, Claude Desktop) use the same command in
+their server configuration:
+
+```json
+{ "mcpServers": { "aria-reach": { "command": "npx", "args": ["-y", "-p", "aria-reach", "aria-reach-mcp"] } } }
+```
 
 ## Scan any live page — runtime mode (framework-agnostic)
 
@@ -165,7 +199,6 @@ The taxonomy is framework-agnostic (two of the five grounding case studies — V
 - Chrome DevTools panel (inspect-element integration; Safari lacks the devtools WebExtensions API, so Safari keeps the popup)
 - Dependency-graph propagation: enumerate downstream consumers affected by a library-level finding ("npm audit for accessibility")
 - Class IV control-flow analysis of TypeScript component sources (async validator registration vs. submit paths)
-- SARIF output for CI annotation
 
 ## Author & citation
 

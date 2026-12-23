@@ -25069,6 +25069,87 @@ function formatReach(rows) {
   return lines.join("\n");
 }
 
+// src/sarif.ts
+import { isAbsolute as isAbsolute2, relative as relative2, sep as sep3 } from "node:path";
+var INFORMATION_URI = "https://github.com/manichandra/aria-reach";
+var CLASS_NAMES = {
+  I: "Decorative Noise Injection",
+  II: "Live Region Urgency Miscalibration",
+  III: "Widget Role Contract Violations",
+  IV: "Async State Desynchronization"
+};
+var RULE_SUMMARIES = {
+  "decorative-separator-aria-hidden": 'Decorative separator glyph is exposed to assistive technology; add aria-hidden="true".',
+  "svg-decorative-aria-hidden": 'Inline SVG has neither aria-hidden="true" nor an accessible name.',
+  "assertive-live-region-review": 'Assertive live region or role="alert" interrupts screen readers; confirm the urgency is intended.',
+  "listbox-missing-options": 'Element with role="listbox" does not contain role="option" children.',
+  "option-missing-aria-selected": 'Element with role="option" does not expose aria-selected.',
+  "aria-pressed-in-selection-context": "aria-pressed is used inside a selection widget where aria-selected is expected.",
+  "haspopup-missing-aria-expanded": "Popup trigger with aria-haspopup does not expose aria-expanded.",
+  "ngsubmit-await-async-validators": "(ngSubmit) can fire while async validators are still pending."
+};
+var LEVEL = { error: "error", warning: "warning", info: "note" };
+function artifactUri(file) {
+  const path = isAbsolute2(file) ? relative2(process.cwd(), file) : file;
+  return path.split(sep3).map(encodeURIComponent).join("/");
+}
+function describeRule(rule) {
+  return {
+    id: rule.id,
+    name: rule.id,
+    shortDescription: { text: RULE_SUMMARIES[rule.id] ?? rule.id },
+    fullDescription: {
+      text: `Class ${rule.cls}: ${CLASS_NAMES[rule.cls]}. ${RULE_SUMMARIES[rule.id] ?? ""}`.trim()
+    },
+    helpUri: `${INFORMATION_URI}#rules`,
+    defaultConfiguration: { level: LEVEL[rule.defaultSeverity] },
+    properties: {
+      tags: ["accessibility", "a11y", "aria", `class-${rule.cls}`],
+      antiPatternClass: rule.cls
+    }
+  };
+}
+function toSarif(findings, version2, rules = allRules) {
+  const index = new Map(rules.map((rule, i) => [rule.id, i]));
+  return {
+    $schema: "https://json.schemastore.org/sarif-2.1.0.json",
+    version: "2.1.0",
+    runs: [
+      {
+        tool: {
+          driver: {
+            name: "aria-reach",
+            version: version2,
+            semanticVersion: version2,
+            informationUri: INFORMATION_URI,
+            rules: rules.map(describeRule)
+          }
+        },
+        results: findings.map((f) => ({
+          ruleId: f.ruleId,
+          ...index.has(f.ruleId) ? { ruleIndex: index.get(f.ruleId) } : {},
+          level: LEVEL[f.severity],
+          message: { text: f.message },
+          locations: [
+            {
+              physicalLocation: {
+                artifactLocation: { uri: artifactUri(f.file), uriBaseId: "%SRCROOT%" },
+                region: { startLine: Math.max(1, f.line), startColumn: Math.max(1, f.col) }
+              }
+            }
+          ],
+          properties: { antiPatternClass: f.cls }
+        })),
+        columnKind: "unicodeCodePoints"
+      }
+    ]
+  };
+}
+function formatSarif(findings, version2) {
+  return `${JSON.stringify(toSarif(findings, version2), null, 2)}
+`;
+}
+
 // src/config.ts
 import { existsSync, readFileSync as readFileSync2 } from "node:fs";
 import { resolve } from "node:path";
@@ -25178,7 +25259,8 @@ Usage:
 
 Options:
   --json           Machine-readable output
-  --format <type>  Output format: pretty, json, github (default: pretty)
+  --format <type>  Output format: pretty, json, github, sarif
+                   (default: pretty)
   --config <file>  Configuration file (default: auto-detect .aria-reach.json)
   --exclude <pat>  Exclude matching files from scan; repeatable
                    Example: --exclude "**/*.spec.ts"
@@ -25205,7 +25287,7 @@ function parseArgs(argv) {
       out.format = "json";
     } else if (arg === "--format") {
       const next = argv[++i];
-      if (next !== "pretty" && next !== "json" && next !== "github") {
+      if (next !== "pretty" && next !== "json" && next !== "github" && next !== "sarif") {
         console.error(`Invalid --format value: ${next ?? "(missing)"}`);
         process.exit(2);
       }
@@ -25270,6 +25352,7 @@ async function main() {
     const format = args.format ?? "pretty";
     if (format === "json") console.log(JSON.stringify(findings, null, 2));
     else if (format === "github") process.stdout.write(formatGithub(findings));
+    else if (format === "sarif") process.stdout.write(formatSarif(findings, version));
     else console.log(formatFindings(findings));
     process.exitCode = shouldFail(findings, args.failOn ?? config.failOn ?? "error") ? 1 : 0;
     return;

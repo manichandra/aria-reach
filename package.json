@@ -14,7 +14,8 @@
   },
   "homepage": "https://github.com/manichandra/aria-reach#readme",
   "bin": {
-    "aria-reach": "dist/cli.js"
+    "aria-reach": "dist/cli.js",
+    "aria-reach-mcp": "dist/mcp.js"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -58,6 +59,9 @@
     "static-analysis",
     "angular",
     "component-library",
-    "screen-reader"
+    "screen-reader",
+    "sarif",
+    "mcp",
+    "model-context-protocol"
   ]
 }

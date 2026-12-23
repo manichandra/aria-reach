@@ -7,3 +7,4 @@ export { loadConfig, findConfigFile, applyRuleSettings, shouldFail } from './con
 export type { AriaReachConfig, FailOn, RuleSetting } from './config.js';
 export { reach, packageReach } from './reach.js';
 export type { ReachRow } from './reach.js';
+export { toSarif, formatSarif, RULE_SUMMARIES } from './sarif.js';
