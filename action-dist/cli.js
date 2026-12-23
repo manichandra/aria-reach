@@ -24733,13 +24733,16 @@ var REQUIRED_OWNED = {
   menu: ["menuitem", "menuitemcheckbox", "menuitemradio", "group"],
   menubar: ["menuitem", "menuitemcheckbox", "menuitemradio", "group"],
   tree: ["treeitem", "group"],
-  radiogroup: ["radio"]
+  radiogroup: ["radio"],
+  grid: ["row", "rowgroup"],
+  treegrid: ["row", "rowgroup"]
 };
 function ownsRequired(el, wanted) {
   if (el.dynamicText) return "unknown";
   for (const d of el.descendants()) {
     if (d.dynamicText) return "unknown";
     if (wanted.includes(role(d))) return true;
+    if (wanted.includes("row") && (d.tag === "tr" || d.tag === "thead" || d.tag === "tbody")) return true;
     if (wanted.includes("radio") && d.tag === "input" && (d.staticValue("type") ?? "").toLowerCase() === "radio") return true;
     if (d.hasBinding("role") || !d.has("role") && d.mayHave("role") || isOpaque(d)) return "unknown";
   }
@@ -25008,6 +25011,7 @@ var svgDecorative = {
     if (el.mayHave("aria-hidden") || el.mayHave("aria-label") || el.mayHave("aria-labelledby")) return null;
     if ((el.staticValue("role") ?? "").toLowerCase() === "img") return null;
     for (const d of el.descendants()) if (d.tag === "title") return null;
+    for (const a of el.ancestors()) if (a.mayHave("aria-hidden")) return null;
     return {
       message: `Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden="true" focusable="false"; if informative, add role="img" with aria-label or a <title> (WCAG SC 1.1.1; Class I \u2014 Decorative Noise Injection).`
     };

@@ -1,0 +1,22 @@
+[
+  { "id": "modal-dialog", "spec": "a modal dialog with a title, body text, a Confirm button and a Cancel button, opened by a 'Delete item' button" },
+  { "id": "menu-button", "spec": "a 'More actions' button that opens a dropdown menu with Edit, Duplicate and Delete items" },
+  { "id": "tabs", "spec": "a tabs widget with three tabs (Overview, Details, History) that switch the visible panel" },
+  { "id": "accordion", "spec": "an FAQ accordion with three questions that expand and collapse their answers" },
+  { "id": "combobox", "spec": "an autocomplete input that filters a list of 20 US states as the user types and lets them pick one" },
+  { "id": "date-picker", "spec": "a date picker that shows a month calendar grid and lets the user select a day" },
+  { "id": "toggle-switch", "spec": "an on/off toggle switch for 'Email notifications'" },
+  { "id": "custom-checkbox", "spec": "a custom-styled checkbox (not a native input) for 'I agree to the terms'" },
+  { "id": "star-rating", "spec": "a 5-star rating input" },
+  { "id": "toast", "spec": "a toast notification system that shows 'Settings saved' after the user clicks Save, and dismisses itself after 4 seconds" },
+  { "id": "breadcrumb", "spec": "a breadcrumb trail (Home > Products > Laptops) with chevron separator icons" },
+  { "id": "pagination", "spec": "a pagination control with previous/next arrow icon buttons and page numbers 1-5" },
+  { "id": "icon-toolbar", "spec": "a text-formatting toolbar with icon-only Bold, Italic and Underline toggle buttons" },
+  { "id": "carousel", "spec": "an image carousel with previous/next icon buttons and dot indicators" },
+  { "id": "tooltip", "spec": "an info icon that shows a tooltip explaining 'Your password must be 12 characters' on hover and focus" },
+  { "id": "async-form", "spec": "a sign-up form with a username field that is checked for availability against a (mocked) async API before the form can be submitted" },
+  { "id": "sortable-table", "spec": "a data table of 5 employees with sortable column headers (Name, Role, Start date)" },
+  { "id": "range-slider", "spec": "a custom volume slider (0-100) built without a native range input" },
+  { "id": "file-dropzone", "spec": "a file upload drop zone that accepts drag and drop or click to choose a file, and lists the chosen file" },
+  { "id": "nav-submenu", "spec": "a top navigation bar with a 'Products' item that opens a submenu of three links" }
+]

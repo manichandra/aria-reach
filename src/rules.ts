@@ -144,6 +144,8 @@ const svgDecorative: Rule = {
     if (el.mayHave('aria-hidden') || el.mayHave('aria-label') || el.mayHave('aria-labelledby')) return null;
     if ((el.staticValue('role') ?? '').toLowerCase() === 'img') return null;
     for (const d of el.descendants()) if (d.tag === 'title') return null;
+    // Already hidden by an ancestor (e.g. a custom checkbox's aria-hidden box).
+    for (const a of el.ancestors()) if (a.mayHave('aria-hidden')) return null;
     return {
       message:
         `Inline <svg> is neither hidden from assistive technology nor given an accessible name. ` +

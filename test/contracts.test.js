@@ -91,3 +91,16 @@ test('good.html stays clean under the new rules', async () => {
   ]);
   assert.deepEqual(scanSource(src, 'good.html').filter((f) => newRules.has(f.ruleId)), []);
 });
+
+test('required-owned-elements: grid needs rows (div grid flagged, table grid passes)', () => {
+  const ids = (src) => scanSource(src, 'x.html').filter((f) => f.ruleId === 'required-owned-elements').length;
+  assert.equal(ids('<div role="grid" aria-label="May"><div role="gridcell">1</div></div>'), 1);
+  assert.equal(ids('<table role="grid" aria-label="May"><tr><td role="gridcell">1</td></tr></table>'), 0);
+  assert.equal(ids('<div role="grid" aria-label="May"><div role="row"><div role="gridcell">1</div></div></div>'), 0);
+});
+
+test('svg-decorative-aria-hidden: an svg inside an aria-hidden ancestor is not flagged', () => {
+  const n = (src) => scanSource(src, 'x.html').filter((f) => f.ruleId === 'svg-decorative-aria-hidden').length;
+  assert.equal(n('<span aria-hidden="true"><svg viewBox="0 0 1 1"><path d="M0 0"/></svg></span>'), 0);
+  assert.equal(n('<span><svg viewBox="0 0 1 1"><path d="M0 0"/></svg></span>'), 1);
+});

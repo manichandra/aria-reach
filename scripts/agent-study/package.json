@@ -1,0 +1,15 @@
+{
+  "name": "aria-reach-agent-study-eval",
+  "private": true,
+  "type": "module",
+  "description": "Independent linters used to evaluate generated components (kept out of aria-reach's own dependencies).",
+  "dependencies": {
+    "@angular-eslint/eslint-plugin-template": "^20.0.0",
+    "@angular-eslint/template-parser": "^20.0.0",
+    "@angular-eslint/eslint-plugin": "^20.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-jsx-a11y": "^6.10.0",
+    "typescript-eslint": "^8.0.0",
+    "typescript": "^5.4.0"
+  }
+}

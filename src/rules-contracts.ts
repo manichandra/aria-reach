@@ -124,6 +124,8 @@ const REQUIRED_OWNED: Record<string, string[]> = {
   menubar: ['menuitem', 'menuitemcheckbox', 'menuitemradio', 'group'],
   tree: ['treeitem', 'group'],
   radiogroup: ['radio'],
+  grid: ['row', 'rowgroup'],
+  treegrid: ['row', 'rowgroup'],
 };
 
 function ownsRequired(el: ScannableElement, wanted: string[]): boolean | 'unknown' {
@@ -131,6 +133,7 @@ function ownsRequired(el: ScannableElement, wanted: string[]): boolean | 'unknow
   for (const d of el.descendants()) {
     if (d.dynamicText) return 'unknown';
     if (wanted.includes(role(d))) return true;
+    if (wanted.includes('row') && (d.tag === 'tr' || d.tag === 'thead' || d.tag === 'tbody')) return true;
     if (wanted.includes('radio') && d.tag === 'input' && (d.staticValue('type') ?? '').toLowerCase() === 'radio') return true;
     if (d.hasBinding('role') || (!d.has('role') && d.mayHave('role')) || isOpaque(d)) return 'unknown';
   }
