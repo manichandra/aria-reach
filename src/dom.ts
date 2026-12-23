@@ -15,6 +15,8 @@ export class DomElementInfo implements ScannableElement {
   readonly events: ReadonlySet<string> = new Set<string>();
   /** Spreads never survive rendering — the live DOM is fully known. */
   readonly spread = false;
+  /** Rendered text is fully known at runtime. */
+  readonly dynamicText = false;
 
   constructor(readonly element: Element) {}
 
@@ -49,6 +51,10 @@ export class DomElementInfo implements ScannableElement {
 
   text(): string {
     return this.element.textContent ?? '';
+  }
+
+  attributeNames(): Iterable<string> {
+    return this.element.getAttributeNames().map((n) => n.toLowerCase());
   }
 
   *ancestors(): Generator<DomElementInfo> {

@@ -102,6 +102,11 @@ export class ElementInfo {
   }
 
   addAttr(raw: string, value: string): void {
+    // Vue `v-bind="obj"` (no argument) spreads an object of attributes.
+    if (raw.toLowerCase() === 'v-bind') {
+      this.spread = true;
+      return;
+    }
     const { name, kind } = normalizeAttrName(raw);
     // A value carrying the expression marker was a framework expression
     // (`attr={expr}`): present, but statically unknowable — a binding.
@@ -119,6 +124,13 @@ export class ElementInfo {
     const list = this.attrs.get(name);
     if (list) list.push(info);
     else this.attrs.set(name, [info]);
+  }
+
+  /** Set by framework adapters when a child expression may render text. */
+  dynamicText = false;
+
+  attributeNames(): Iterable<string> {
+    return this.attrs.keys();
   }
 
   addText(text: string): void {
@@ -199,8 +211,18 @@ export function parseTemplate(source: string): ElementInfo[] {
   const visit = (node: P5Node, parent: ElementInfo | null): void => {
     if (isElement(node)) {
       const loc = node.sourceCodeLocation;
+      // The HTML parser lower-cases tag names, so a Vue/Svelte component such
+      // as <Button> would read as a native <button>. Recover the source case:
+      // a capitalized tag in a fragment is a component, not an HTML element.
+      let tag = node.tagName.toLowerCase();
+      const start = loc?.startOffset;
+      if (!looksLikeDocument && start !== undefined && /[A-Z]/.test(source.charAt(start + 1))) {
+        const written = source.slice(start + 1, start + 1 + node.tagName.length);
+        const kebab = written.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+        tag = kebab.includes('-') ? kebab : `${kebab}-cmp`;
+      }
       const el = new ElementInfo(
-        node.tagName.toLowerCase(),
+        tag,
         parent,
         loc?.startLine ?? 0,
         loc?.startCol ?? 0,

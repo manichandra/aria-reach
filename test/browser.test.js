@@ -16,7 +16,7 @@ const html = `<!doctype html><html><body>
   <ul role="listbox" aria-label="opts"></ul>
   <div aria-live="assertive">Saved</div>
   <button aria-pressed="false" role="gridcell">5</button>
-  <table role="listbox"><tbody><tr><td role="option">x</td></tr></tbody></table>
+  <table role="listbox" aria-label="t"><tbody><tr><td role="option">x</td></tr></tbody></table>
 </body></html>`;
 
 const dom = new JSDOM(html);

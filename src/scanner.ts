@@ -24,6 +24,7 @@ export interface ScanOptions {
 const TEMPLATE_EXTENSIONS = new Set(['.html', '.htm']);
 const SOURCE_EXTENSIONS = new Set(['.ts', '.js', '.mjs', '.cjs']);
 const JSX_EXTENSIONS = new Set(['.jsx', '.tsx']);
+const JSX_IN_JS_HINT = /from\s+['"](react|preact|solid-js)['"]|\/\*\*\s*@jsx|React\.createElement/;
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'coverage', '.git']);
 
 function normalizePath(path: string): string {
@@ -120,8 +121,14 @@ export function scanSource(source: string, file: string, rules: Rule[] = allRule
   const ext = extname(file).toLowerCase();
   if (SOURCE_EXTENSIONS.has(ext)) {
     const findings: Finding[] = [];
-    for (const { template, lineOffset } of extractInlineTemplates(source)) {
+    const templates = extractInlineTemplates(source);
+    for (const { template, lineOffset } of templates) {
       findings.push(...runRules(template, file, rules, lineOffset));
+    }
+    // JSX authored in plain .js files (for example MUI). Only when the file
+    // has no Angular inline template and plausibly contains JSX.
+    if (templates.length === 0 && JSX_IN_JS_HINT.test(source) && /<[A-Za-z][\w.]*[\s/>]/.test(source)) {
+      findings.push(...runRulesOnElements(parseJsxSource(source), file, rules));
     }
     return findings;
   }

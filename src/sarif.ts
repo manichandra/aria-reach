@@ -29,6 +29,17 @@ export const RULE_SUMMARIES: Record<string, string> = {
     'Popup trigger with aria-haspopup does not expose aria-expanded.',
   'ngsubmit-await-async-validators':
     '(ngSubmit) can fire while async validators are still pending.',
+  'required-aria-state':
+    'Widget role is missing a state WAI-ARIA 1.2 requires (for example aria-checked or aria-expanded).',
+  'tab-missing-aria-selected': 'role="tab" does not expose aria-selected, so the active tab is not announced.',
+  'required-owned-elements':
+    'Container role (tablist, menu, tree, radiogroup) has none of the child roles it requires.',
+  'role-accessible-name-missing':
+    'Role that requires an accessible name (dialog, img, listbox, slider, ...) has none.',
+  'control-name-missing': 'Button or link has no accessible name (for example an icon-only button).',
+  'aria-hidden-focusable': 'aria-hidden="true" hides content that keyboard users can still focus.',
+  'invalid-aria-attribute': 'Attribute starts with aria- but is not a WAI-ARIA attribute (often a typo).',
+  'invalid-role': 'role value is not a WAI-ARIA role and is ignored.',
 };
 
 type SarifLevel = 'error' | 'warning' | 'note';

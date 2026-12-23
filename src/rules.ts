@@ -26,6 +26,13 @@ export interface ScannableElement {
   /** Value as written — static literal or binding expression — if present. */
   rawValue(name: string): string | undefined;
   text(): string;
+  /**
+   * True when the element has text children whose content is unknowable
+   * statically (JSX `{expr}` children). Always false at runtime.
+   */
+  readonly dynamicText: boolean;
+  /** Names of all attributes present (normalized: Angular/Vue binding prefixes removed). */
+  attributeNames(): Iterable<string>;
   ancestors(): Iterable<ScannableElement>;
   descendants(): Iterable<ScannableElement>;
 }
@@ -307,6 +314,8 @@ const ngSubmitAwaitAsyncValidators: Rule = {
   },
 };
 
+import { contractRules } from './rules-contracts.js';
+
 export const allRules: Rule[] = [
   decorativeSeparator,
   svgDecorative,
@@ -316,4 +325,5 @@ export const allRules: Rule[] = [
   ariaPressedInSelectionContext,
   haspopupMissingExpanded,
   ngSubmitAwaitAsyncValidators,
+  ...contractRules,
 ];

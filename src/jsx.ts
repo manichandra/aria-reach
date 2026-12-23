@@ -119,9 +119,15 @@ function buildInto(children: BabelNode[], parent: ElementInfo | null, source: st
       case 'JSXText':
         parent?.addText(child.value as string);
         break;
+      case 'JSXSpreadChild':
+        if (parent) parent.dynamicText = true; // {...children}: unknowable statically
+        break;
       case 'JSXExpressionContainer':
         // JSX inside expressions ({cond && <X/>}, {items.map(i => <li/>)})
         // renders where the expression sits — attach to the enclosing element.
+        if (parent && (child.expression as BabelNode | undefined)?.type !== 'JSXEmptyExpression') {
+          parent.dynamicText = true; // `{label}` may render text: unknowable statically
+        }
         for (const jsx of topLevelJsx(child.expression)) {
           if (jsx.type === 'JSXFragment') buildInto(jsx.children as BabelNode[], parent, source, all);
           else buildElement(jsx, parent, source, all);

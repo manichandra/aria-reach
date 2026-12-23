@@ -148,6 +148,21 @@ The runtime-detectable rules (Classes I–III) run against the rendered DOM of *
 | `aria-pressed-in-selection-context` | III | error |
 | `haspopup-missing-aria-expanded` | III | warning |
 | `ngsubmit-await-async-validators` | IV | info |
+| `required-aria-state` | III | error |
+| `tab-missing-aria-selected` | III | warning |
+| `required-owned-elements` | III | error |
+| `role-accessible-name-missing` | III | warning |
+| `control-name-missing` | III | error |
+| `aria-hidden-focusable` | I | error |
+| `invalid-aria-attribute` | III | error |
+| `invalid-role` | III | warning |
+
+The last eight are general ARIA contract rules, added in 0.3.0 so that the
+scanner is useful on code an AI assistant has just written, not only on
+shared libraries. They stay quiet whenever a template cannot be read
+statically: an element that receives a spread or `v-bind="obj"`, a role
+placed on a framework component, a directive that may render content, or
+children produced by an expression are treated as unknown, not as errors.
 
 ## Reach scoring (Library Reach Index)
 

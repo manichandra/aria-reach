@@ -17,7 +17,7 @@ export function BadWidget({ pressed }: { pressed: boolean }) {
         <div>Serif</div>
       </div>
       <div role="option">Monospace</div>
-      <div role="grid">
+      <div role="grid" aria-label="June 2026">
         <button aria-pressed={pressed}>15</button>
       </div>
       <button aria-haspopup="listbox">Font</button>
