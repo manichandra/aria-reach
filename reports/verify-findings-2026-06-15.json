@@ -1,0 +1,2201 @@
+{
+  "date": "2026-06-15",
+  "sampleN": 20,
+  "libs": [
+    {
+      "pkg": "primeng",
+      "gh": "primefaces/primeng",
+      "branch": "master",
+      "sha": null,
+      "counts": {
+        "total": 144,
+        "error": 0,
+        "warning": 144
+      },
+      "errors": [],
+      "warningPool": [
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/autocomplete/autocomplete.ts",
+          "line": 224,
+          "col": 17,
+          "rel": "packages/primeng/src/autocomplete/autocomplete.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/breadcrumb/breadcrumb.ts",
+          "line": 44,
+          "col": 29,
+          "rel": "packages/primeng/src/breadcrumb/breadcrumb.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/breadcrumb/breadcrumb.ts",
+          "line": 74,
+          "col": 29,
+          "rel": "packages/primeng/src/breadcrumb/breadcrumb.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/breadcrumb/breadcrumb.ts",
+          "line": 84,
+          "col": 21,
+          "rel": "packages/primeng/src/breadcrumb/breadcrumb.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/breadcrumb/breadcrumb.ts",
+          "line": 161,
+          "col": 25,
+          "rel": "packages/primeng/src/breadcrumb/breadcrumb.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/carousel/carousel.ts",
+          "line": 59,
+          "col": 29,
+          "rel": "packages/primeng/src/carousel/carousel.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/carousel/carousel.ts",
+          "line": 60,
+          "col": 29,
+          "rel": "packages/primeng/src/carousel/carousel.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/carousel/carousel.ts",
+          "line": 122,
+          "col": 29,
+          "rel": "packages/primeng/src/carousel/carousel.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/carousel/carousel.ts",
+          "line": 123,
+          "col": 29,
+          "rel": "packages/primeng/src/carousel/carousel.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/cascadeselect/cascadeselect.ts",
+          "line": 93,
+          "col": 25,
+          "rel": "packages/primeng/src/cascadeselect/cascadeselect.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/cascadeselect/cascadeselect.ts",
+          "line": 320,
+          "col": 17,
+          "rel": "packages/primeng/src/cascadeselect/cascadeselect.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/checkbox/checkbox.ts",
+          "line": 78,
+          "col": 21,
+          "rel": "packages/primeng/src/checkbox/checkbox.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/checkbox/checkbox.ts",
+          "line": 80,
+          "col": 17,
+          "rel": "packages/primeng/src/checkbox/checkbox.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/dataview/dataview.ts",
+          "line": 44,
+          "col": 29,
+          "rel": "packages/primeng/src/dataview/dataview.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 118,
+          "col": 17,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 138,
+          "col": 21,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 144,
+          "col": 21,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 182,
+          "col": 41,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 235,
+          "col": 41,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 326,
+          "col": 33,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 349,
+          "col": 33,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 376,
+          "col": 33,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 399,
+          "col": 33,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 426,
+          "col": 33,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 449,
+          "col": 33,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 471,
+          "col": 33,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/datepicker/datepicker.ts",
+          "line": 489,
+          "col": 33,
+          "rel": "packages/primeng/src/datepicker/datepicker.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/dialog/dialog.ts",
+          "line": 117,
+          "col": 49,
+          "rel": "packages/primeng/src/dialog/dialog.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/dialog/dialog.ts",
+          "line": 118,
+          "col": 49,
+          "rel": "packages/primeng/src/dialog/dialog.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/dialog/dialog.ts",
+          "line": 143,
+          "col": 49,
+          "rel": "packages/primeng/src/dialog/dialog.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/drawer/drawer.ts",
+          "line": 88,
+          "col": 33,
+          "rel": "packages/primeng/src/drawer/drawer.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/fieldset/fieldset.ts",
+          "line": 59,
+          "col": 29,
+          "rel": "packages/primeng/src/fieldset/fieldset.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/fileupload/fileupload.ts",
+          "line": 180,
+          "col": 33,
+          "rel": "packages/primeng/src/fileupload/fileupload.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/fileupload/fileupload.ts",
+          "line": 305,
+          "col": 33,
+          "rel": "packages/primeng/src/fileupload/fileupload.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/fileupload/fileupload.ts",
+          "line": 313,
+          "col": 33,
+          "rel": "packages/primeng/src/fileupload/fileupload.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/galleria/galleria.ts",
+          "line": 540,
+          "col": 17,
+          "rel": "packages/primeng/src/galleria/galleria.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/galleria/galleria.ts",
+          "line": 890,
+          "col": 17,
+          "rel": "packages/primeng/src/galleria/galleria.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/galleria/galleria.ts",
+          "line": 917,
+          "col": 17,
+          "rel": "packages/primeng/src/galleria/galleria.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/galleria/galleria.ts",
+          "line": 1149,
+          "col": 21,
+          "rel": "packages/primeng/src/galleria/galleria.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/galleria/galleria.ts",
+          "line": 1150,
+          "col": 21,
+          "rel": "packages/primeng/src/galleria/galleria.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/galleria/galleria.ts",
+          "line": 1191,
+          "col": 21,
+          "rel": "packages/primeng/src/galleria/galleria.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/galleria/galleria.ts",
+          "line": 1192,
+          "col": 21,
+          "rel": "packages/primeng/src/galleria/galleria.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/image/image.ts",
+          "line": 73,
+          "col": 17,
+          "rel": "packages/primeng/src/image/image.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/image/image.ts",
+          "line": 95,
+          "col": 25,
+          "rel": "packages/primeng/src/image/image.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/image/image.ts",
+          "line": 99,
+          "col": 25,
+          "rel": "packages/primeng/src/image/image.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/image/image.ts",
+          "line": 103,
+          "col": 25,
+          "rel": "packages/primeng/src/image/image.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/image/image.ts",
+          "line": 107,
+          "col": 25,
+          "rel": "packages/primeng/src/image/image.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/image/image.ts",
+          "line": 111,
+          "col": 25,
+          "rel": "packages/primeng/src/image/image.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/inplace/inplace.ts",
+          "line": 50,
+          "col": 25,
+          "rel": "packages/primeng/src/inplace/inplace.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/inputmask/inputmask.ts",
+          "line": 733,
+          "col": 13,
+          "rel": "packages/primeng/src/inputmask/inputmask.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/inputnumber/inputnumber.ts",
+          "line": 100,
+          "col": 13,
+          "rel": "packages/primeng/src/inputnumber/inputnumber.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/inputnumber/inputnumber.ts",
+          "line": 122,
+          "col": 21,
+          "rel": "packages/primeng/src/inputnumber/inputnumber.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/inputnumber/inputnumber.ts",
+          "line": 143,
+          "col": 21,
+          "rel": "packages/primeng/src/inputnumber/inputnumber.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/inputnumber/inputnumber.ts",
+          "line": 165,
+          "col": 17,
+          "rel": "packages/primeng/src/inputnumber/inputnumber.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/inputnumber/inputnumber.ts",
+          "line": 186,
+          "col": 17,
+          "rel": "packages/primeng/src/inputnumber/inputnumber.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/listbox/listbox.ts",
+          "line": 291,
+          "col": 45,
+          "rel": "packages/primeng/src/listbox/listbox.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/listbox/listbox.ts",
+          "line": 292,
+          "col": 45,
+          "rel": "packages/primeng/src/listbox/listbox.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/megamenu/megamenu.ts",
+          "line": 399,
+          "col": 17,
+          "rel": "packages/primeng/src/megamenu/megamenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/menubar/menubar.ts",
+          "line": 145,
+          "col": 37,
+          "rel": "packages/primeng/src/menubar/menubar.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/menubar/menubar.ts",
+          "line": 146,
+          "col": 37,
+          "rel": "packages/primeng/src/menubar/menubar.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/menubar/menubar.ts",
+          "line": 203,
+          "col": 37,
+          "rel": "packages/primeng/src/menubar/menubar.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/menubar/menubar.ts",
+          "line": 204,
+          "col": 37,
+          "rel": "packages/primeng/src/menubar/menubar.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/menubar/menubar.ts",
+          "line": 402,
+          "col": 13,
+          "rel": "packages/primeng/src/menubar/menubar.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/message/message.ts",
+          "line": 57,
+          "col": 29,
+          "rel": "packages/primeng/src/message/message.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/multiselect/multiselect.ts",
+          "line": 339,
+          "col": 37,
+          "rel": "packages/primeng/src/multiselect/multiselect.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/multiselect/multiselect.ts",
+          "line": 376,
+          "col": 37,
+          "rel": "packages/primeng/src/multiselect/multiselect.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/orderlist/orderlist.ts",
+          "line": 48,
+          "col": 17,
+          "rel": "packages/primeng/src/orderlist/orderlist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/orderlist/orderlist.ts",
+          "line": 52,
+          "col": 17,
+          "rel": "packages/primeng/src/orderlist/orderlist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/orderlist/orderlist.ts",
+          "line": 67,
+          "col": 17,
+          "rel": "packages/primeng/src/orderlist/orderlist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/orderlist/orderlist.ts",
+          "line": 82,
+          "col": 17,
+          "rel": "packages/primeng/src/orderlist/orderlist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/organizationchart/organizationchart.ts",
+          "line": 58,
+          "col": 37,
+          "rel": "packages/primeng/src/organizationchart/organizationchart.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/organizationchart/organizationchart.ts",
+          "line": 59,
+          "col": 37,
+          "rel": "packages/primeng/src/organizationchart/organizationchart.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/paginator/paginator.ts",
+          "line": 55,
+          "col": 13,
+          "rel": "packages/primeng/src/paginator/paginator.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/paginator/paginator.ts",
+          "line": 61,
+          "col": 13,
+          "rel": "packages/primeng/src/paginator/paginator.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/paginator/paginator.ts",
+          "line": 104,
+          "col": 13,
+          "rel": "packages/primeng/src/paginator/paginator.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/paginator/paginator.ts",
+          "line": 110,
+          "col": 13,
+          "rel": "packages/primeng/src/paginator/paginator.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panel/panel.ts",
+          "line": 72,
+          "col": 33,
+          "rel": "packages/primeng/src/panel/panel.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panel/panel.ts",
+          "line": 76,
+          "col": 33,
+          "rel": "packages/primeng/src/panel/panel.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panelmenu/panelmenu.ts",
+          "line": 81,
+          "col": 37,
+          "rel": "packages/primeng/src/panelmenu/panelmenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panelmenu/panelmenu.ts",
+          "line": 88,
+          "col": 37,
+          "rel": "packages/primeng/src/panelmenu/panelmenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panelmenu/panelmenu.ts",
+          "line": 142,
+          "col": 37,
+          "rel": "packages/primeng/src/panelmenu/panelmenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panelmenu/panelmenu.ts",
+          "line": 149,
+          "col": 37,
+          "rel": "packages/primeng/src/panelmenu/panelmenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panelmenu/panelmenu.ts",
+          "line": 847,
+          "col": 41,
+          "rel": "packages/primeng/src/panelmenu/panelmenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panelmenu/panelmenu.ts",
+          "line": 848,
+          "col": 41,
+          "rel": "packages/primeng/src/panelmenu/panelmenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panelmenu/panelmenu.ts",
+          "line": 889,
+          "col": 37,
+          "rel": "packages/primeng/src/panelmenu/panelmenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/panelmenu/panelmenu.ts",
+          "line": 890,
+          "col": 37,
+          "rel": "packages/primeng/src/panelmenu/panelmenu.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/password/password.ts",
+          "line": 469,
+          "col": 13,
+          "rel": "packages/primeng/src/password/password.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/password/password.ts",
+          "line": 477,
+          "col": 17,
+          "rel": "packages/primeng/src/password/password.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/password/password.ts",
+          "line": 483,
+          "col": 17,
+          "rel": "packages/primeng/src/password/password.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 93,
+          "col": 21,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 108,
+          "col": 21,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 124,
+          "col": 21,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 140,
+          "col": 21,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 225,
+          "col": 25,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 226,
+          "col": 25,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 243,
+          "col": 25,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 244,
+          "col": 25,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 262,
+          "col": 25,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 263,
+          "col": 25,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 281,
+          "col": 25,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 282,
+          "col": 25,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 367,
+          "col": 21,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 383,
+          "col": 21,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 399,
+          "col": 21,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+          "line": 415,
+          "col": 21,
+          "rel": "packages/primeng/src/picklist/picklist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/progressspinner/progressspinner.ts",
+          "line": 20,
+          "col": 9,
+          "rel": "packages/primeng/src/progressspinner/progressspinner.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/rating/rating.ts",
+          "line": 76,
+          "col": 25,
+          "rel": "packages/primeng/src/rating/rating.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/rating/rating.ts",
+          "line": 83,
+          "col": 25,
+          "rel": "packages/primeng/src/rating/rating.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/scroller/scroller.ts",
+          "line": 83,
+          "col": 29,
+          "rel": "packages/primeng/src/scroller/scroller.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/scrolltop/scrolltop.ts",
+          "line": 47,
+          "col": 25,
+          "rel": "packages/primeng/src/scrolltop/scrolltop.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/select/select.ts",
+          "line": 96,
+          "col": 17,
+          "rel": "packages/primeng/src/select/select.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/select/select.ts",
+          "line": 97,
+          "col": 17,
+          "rel": "packages/primeng/src/select/select.ts"
+        },
+        {
+          "ruleId": "haspopup-missing-aria-expanded",
+          "cls": "III",
+          "severity": "warning",
+          "message": "aria-haspopup without aria-expanded: assistive technology cannot announce whether the popup is open (WAI-ARIA APG; WCAG SC 4.1.2; Class III — Widget Role Contract Violation).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/select/select.ts",
+          "line": 214,
+          "col": 9,
+          "rel": "packages/primeng/src/select/select.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/select/select.ts",
+          "line": 243,
+          "col": 13,
+          "rel": "packages/primeng/src/select/select.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/select/select.ts",
+          "line": 263,
+          "col": 21,
+          "rel": "packages/primeng/src/select/select.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/select/select.ts",
+          "line": 326,
+          "col": 37,
+          "rel": "packages/primeng/src/select/select.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/speeddial/speeddial.ts",
+          "line": 67,
+          "col": 21,
+          "rel": "packages/primeng/src/speeddial/speeddial.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/splitbutton/splitbutton.ts",
+          "line": 123,
+          "col": 17,
+          "rel": "packages/primeng/src/splitbutton/splitbutton.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 135,
+          "col": 17,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 348,
+          "col": 13,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 352,
+          "col": 13,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 3768,
+          "col": 13,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 3769,
+          "col": 13,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 3770,
+          "col": 13,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 5419,
+          "col": 25,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 5420,
+          "col": 25,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 5511,
+          "col": 45,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/table/table.ts",
+          "line": 5532,
+          "col": 37,
+          "rel": "packages/primeng/src/table/table.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/tabs/tablist.ts",
+          "line": 39,
+          "col": 21,
+          "rel": "packages/primeng/src/tabs/tablist.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/tabs/tablist.ts",
+          "line": 64,
+          "col": 21,
+          "rel": "packages/primeng/src/tabs/tablist.ts"
+        },
+        {
+          "ruleId": "assertive-live-region-review",
+          "cls": "II",
+          "severity": "warning",
+          "message": "aria-live=\"assertive\" interrupts ongoing screen reader speech. Reserve assertive for time-critical alerts; use \"polite\" for informational updates (WCAG SC 4.1.3; Class II — Live Region Urgency Miscalibration).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/toast/toast.ts",
+          "line": 44,
+          "col": 9,
+          "rel": "packages/primeng/src/toast/toast.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/tree/tree.ts",
+          "line": 111,
+          "col": 33,
+          "rel": "packages/primeng/src/tree/tree.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/tree/tree.ts",
+          "line": 112,
+          "col": 33,
+          "rel": "packages/primeng/src/tree/tree.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/tree/tree.ts",
+          "line": 115,
+          "col": 33,
+          "rel": "packages/primeng/src/tree/tree.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/tree/tree.ts",
+          "line": 744,
+          "col": 17,
+          "rel": "packages/primeng/src/tree/tree.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/tree/tree.ts",
+          "line": 769,
+          "col": 21,
+          "rel": "packages/primeng/src/tree/tree.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treeselect/treeselect.ts",
+          "line": 107,
+          "col": 13,
+          "rel": "packages/primeng/src/treeselect/treeselect.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treeselect/treeselect.ts",
+          "line": 113,
+          "col": 13,
+          "rel": "packages/primeng/src/treeselect/treeselect.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treetable/treetable.ts",
+          "line": 136,
+          "col": 17,
+          "rel": "packages/primeng/src/treetable/treetable.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treetable/treetable.ts",
+          "line": 267,
+          "col": 13,
+          "rel": "packages/primeng/src/treetable/treetable.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treetable/treetable.ts",
+          "line": 271,
+          "col": 13,
+          "rel": "packages/primeng/src/treetable/treetable.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treetable/treetable.ts",
+          "line": 2838,
+          "col": 13,
+          "rel": "packages/primeng/src/treetable/treetable.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treetable/treetable.ts",
+          "line": 2839,
+          "col": 13,
+          "rel": "packages/primeng/src/treetable/treetable.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treetable/treetable.ts",
+          "line": 2840,
+          "col": 13,
+          "rel": "packages/primeng/src/treetable/treetable.ts"
+        }
+      ],
+      "destForSnippet": "/tmp/aria-reach-ecosystem/primefaces__primeng"
+    },
+    {
+      "pkg": "@angular/material",
+      "gh": "angular/components",
+      "branch": "main",
+      "sha": null,
+      "counts": {
+        "total": 11,
+        "error": 1,
+        "warning": 10
+      },
+      "errors": [
+        {
+          "ruleId": "aria-pressed-in-selection-context",
+          "cls": "III",
+          "severity": "error",
+          "message": "aria-pressed communicates toggle-button state (\"pressed\"/\"not pressed\") but this element is in a selection context, which requires aria-selected (\"selected\"/\"not selected\"). Screen readers will announce the wrong interaction paradigm (WAI-ARIA; WCAG SC 4.1.2; Class III — Role Substitution Error).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/datepicker/calendar-body.html",
+          "line": 49,
+          "col": 9,
+          "rel": "src/material/datepicker/calendar-body.html",
+          "snippet": "     48| >\n►    49| <button\n     50| type=\"button\""
+        }
+      ],
+      "warningPool": [
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/checkbox/checkbox.html",
+          "line": 33,
+          "col": 7,
+          "rel": "src/material/checkbox/checkbox.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/datepicker/month-view.html",
+          "line": 11,
+          "col": 28,
+          "rel": "src/material/datepicker/month-view.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/datepicker/multi-year-view.html",
+          "line": 3,
+          "col": 9,
+          "rel": "src/material/datepicker/multi-year-view.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/datepicker/year-view.html",
+          "line": 3,
+          "col": 9,
+          "rel": "src/material/datepicker/year-view.html"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/progress-spinner/progress-spinner.html",
+          "line": 2,
+          "col": 3,
+          "rel": "src/material/progress-spinner/progress-spinner.html"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/progress-spinner/progress-spinner.html",
+          "line": 17,
+          "col": 3,
+          "rel": "src/material/progress-spinner/progress-spinner.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/tabs/tab-header.html",
+          "line": 13,
+          "col": 3,
+          "rel": "src/material/tabs/tab-header.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/tabs/tab-header.html",
+          "line": 42,
+          "col": 3,
+          "rel": "src/material/tabs/tab-header.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/tabs/tab-nav-bar/tab-nav-bar.html",
+          "line": 13,
+          "col": 3,
+          "rel": "src/material/tabs/tab-nav-bar/tab-nav-bar.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/tabs/tab-nav-bar/tab-nav-bar.html",
+          "line": 32,
+          "col": 3,
+          "rel": "src/material/tabs/tab-nav-bar/tab-nav-bar.html"
+        }
+      ],
+      "destForSnippet": "/tmp/aria-reach-ecosystem/angular__components"
+    },
+    {
+      "pkg": "ng-zorro-antd",
+      "gh": "NG-ZORRO/ng-zorro-antd",
+      "branch": "master",
+      "sha": null,
+      "counts": {
+        "total": 16,
+        "error": 0,
+        "warning": 15
+      },
+      "errors": [],
+      "warningPool": [
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/empty/partial/default.ts",
+          "line": 13,
+          "col": 5,
+          "rel": "components/empty/partial/default.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/empty/partial/simple.ts",
+          "line": 13,
+          "col": 5,
+          "rel": "components/empty/partial/simple.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/graph/graph-minimap.component.ts",
+          "line": 18,
+          "col": 5,
+          "rel": "components/graph/graph-minimap.component.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/graph/graph.component.ts",
+          "line": 79,
+          "col": 5,
+          "rel": "components/graph/graph.component.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/hash-code/hash-code.component.ts",
+          "line": 96,
+          "col": 9,
+          "rel": "components/hash-code/hash-code.component.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/icon/page/index.ts",
+          "line": 339,
+          "col": 13,
+          "rel": "components/icon/page/index.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/icon/page/index.ts",
+          "line": 349,
+          "col": 13,
+          "rel": "components/icon/page/index.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/icon/page/index.ts",
+          "line": 359,
+          "col": 13,
+          "rel": "components/icon/page/index.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/icon/page/index.ts",
+          "line": 384,
+          "col": 13,
+          "rel": "components/icon/page/index.ts"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Decorative separator \"/\" is exposed to the accessibility tree and will be announced by screen readers. Add aria-hidden=\"true\" (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/pagination/pagination-simple.component.ts",
+          "line": 47,
+          "col": 11,
+          "rel": "components/pagination/pagination-simple.component.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/progress/progress.component.ts",
+          "line": 130,
+          "col": 11,
+          "rel": "components/progress/progress.component.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/result/partial/not-found.ts",
+          "line": 12,
+          "col": 5,
+          "rel": "components/result/partial/not-found.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/result/partial/server-error.component.ts",
+          "line": 13,
+          "col": 5,
+          "rel": "components/result/partial/server-error.component.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/result/partial/unauthorized.ts",
+          "line": 13,
+          "col": 5,
+          "rel": "components/result/partial/unauthorized.ts"
+        },
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/skeleton/skeleton-element.component.ts",
+          "line": 99,
+          "col": 7,
+          "rel": "components/skeleton/skeleton-element.component.ts"
+        }
+      ],
+      "destForSnippet": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd"
+    },
+    {
+      "pkg": "@ng-bootstrap/ng-bootstrap",
+      "gh": "ng-bootstrap/ng-bootstrap",
+      "branch": "master",
+      "sha": null,
+      "counts": {
+        "total": 1,
+        "error": 1,
+        "warning": 0
+      },
+      "errors": [
+        {
+          "ruleId": "option-missing-aria-selected",
+          "cls": "III",
+          "severity": "error",
+          "message": "role=\"option\" without aria-selected: screen readers cannot announce selection state (WAI-ARIA required state; WCAG SC 4.1.2; Class III — Widget Role Contract Violation).",
+          "file": "/tmp/aria-reach-ecosystem/ng-bootstrap__ng-bootstrap/src/typeahead/typeahead-window.ts",
+          "line": 53,
+          "col": 4,
+          "rel": "src/typeahead/typeahead-window.ts",
+          "snippet": "     52| @for (result of results; track $index) {\n►    53| <button\n     54| type=\"button\""
+        }
+      ],
+      "warningPool": [],
+      "destForSnippet": "/tmp/aria-reach-ecosystem/ng-bootstrap__ng-bootstrap"
+    },
+    {
+      "pkg": "ngx-bootstrap",
+      "gh": "valor-software/ngx-bootstrap",
+      "branch": "development",
+      "sha": null,
+      "counts": {
+        "total": 2,
+        "error": 1,
+        "warning": 0
+      },
+      "errors": [
+        {
+          "ruleId": "option-missing-aria-selected",
+          "cls": "III",
+          "severity": "error",
+          "message": "role=\"option\" without aria-selected: screen readers cannot announce selection state (WAI-ARIA required state; WCAG SC 4.1.2; Class III — Widget Role Contract Violation).",
+          "file": "/tmp/aria-reach-ecosystem/valor-software__ngx-bootstrap/src/typeahead/typeahead-container.component.html",
+          "line": 23,
+          "col": 7,
+          "rel": "src/typeahead/typeahead-container.component.html",
+          "snippet": "     22| @if (!match.isHeader()) {\n►    23| <button #liElements\n     24| [id]=\"popupId + '-' + i\""
+        }
+      ],
+      "warningPool": [],
+      "destForSnippet": "/tmp/aria-reach-ecosystem/valor-software__ngx-bootstrap"
+    },
+    {
+      "pkg": "@nebular/theme",
+      "gh": "akveo/nebular",
+      "branch": "master",
+      "sha": null,
+      "counts": {
+        "total": 0,
+        "error": 0,
+        "warning": 0
+      },
+      "errors": [],
+      "warningPool": [],
+      "destForSnippet": "/tmp/aria-reach-ecosystem/akveo__nebular"
+    },
+    {
+      "pkg": "@taiga-ui/core",
+      "gh": "taiga-family/taiga-ui",
+      "branch": "main",
+      "sha": null,
+      "counts": {
+        "total": 1,
+        "error": 0,
+        "warning": 1
+      },
+      "errors": [],
+      "warningPool": [
+        {
+          "ruleId": "svg-decorative-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/taiga-family__taiga-ui/projects/core/components/loader/loader.template.html",
+          "line": 16,
+          "col": 9,
+          "rel": "projects/core/components/loader/loader.template.html"
+        }
+      ],
+      "destForSnippet": "/tmp/aria-reach-ecosystem/taiga-family__taiga-ui"
+    },
+    {
+      "pkg": "@clr/angular",
+      "gh": "vmware-clarity/ng-clarity",
+      "branch": "main",
+      "sha": null,
+      "counts": {
+        "total": 8,
+        "error": 0,
+        "warning": 8
+      },
+      "errors": [],
+      "warningPool": [
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity/projects/angular/data/datagrid/datagrid.html",
+          "line": 45,
+          "col": 21,
+          "rel": "projects/angular/data/datagrid/datagrid.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity/projects/angular/data/datagrid/datagrid.html",
+          "line": 52,
+          "col": 21,
+          "rel": "projects/angular/data/datagrid/datagrid.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity/projects/angular/data/datagrid/datagrid.html",
+          "line": 63,
+          "col": 21,
+          "rel": "projects/angular/data/datagrid/datagrid.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity/projects/angular/data/datagrid/datagrid.html",
+          "line": 74,
+          "col": 21,
+          "rel": "projects/angular/data/datagrid/datagrid.html"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity/projects/angular/data/stack-view/stack-block.ts",
+          "line": 42,
+          "col": 7,
+          "rel": "projects/angular/data/stack-view/stack-block.ts"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity/projects/angular/forms/datalist/datalist-container.ts",
+          "line": 32,
+          "col": 11,
+          "rel": "projects/angular/forms/datalist/datalist-container.ts"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Decorative separator \"-\" is exposed to the accessibility tree and will be announced by screen readers. Add aria-hidden=\"true\" (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity/projects/angular/forms/datepicker/date-container.ts",
+          "line": 49,
+          "col": 13,
+          "rel": "projects/angular/forms/datepicker/date-container.ts"
+        },
+        {
+          "ruleId": "decorative-separator-aria-hidden",
+          "cls": "I",
+          "severity": "warning",
+          "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+          "file": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity/projects/angular/forms/number-input/number-input-container.ts",
+          "line": 40,
+          "col": 13,
+          "rel": "projects/angular/forms/number-input/number-input-container.ts"
+        }
+      ],
+      "destForSnippet": "/tmp/aria-reach-ecosystem/vmware-clarity__ng-clarity"
+    }
+  ],
+  "warningSample": [
+    {
+      "pkg": "@angular/material",
+      "dest": "/tmp/aria-reach-ecosystem/angular__components",
+      "ruleId": "decorative-separator-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden=\"true\" (Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/angular__components/src/material/tabs/tab-nav-bar/tab-nav-bar.html",
+      "line": 13,
+      "col": 3,
+      "rel": "src/material/tabs/tab-nav-bar/tab-nav-bar.html",
+      "snippet": "     12| (touchend)=\"_stopInterval()\">\n►    13| <div class=\"mat-mdc-tab-header-pagination-chevron\"></div>\n     14| </div>"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/select/select.ts",
+      "line": 326,
+      "col": 37,
+      "rel": "packages/primeng/src/select/select.ts",
+      "snippet": "    325| <p-inputicon [pt]=\"ptm('pcFilterIconContainer')\" [unstyled]=\"unstyled()\">\n►   326| <svg data-p-icon=\"search\" *ngIf=\"!filterIconTemplate && !_filterIconTemplate\" [pBind]=\"ptm('filterIcon')\" />\n    327| <span *ngIf=\"filterIconTemplate || _filterIconTemplate\" [pBind]=\"ptm('filterIcon')\">"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/fileupload/fileupload.ts",
+      "line": 305,
+      "col": 33,
+      "rel": "packages/primeng/src/fileupload/fileupload.ts",
+      "snippet": "    304| <ng-container *ngIf=\"!uploadIcon\">\n►   305| <svg data-p-icon=\"upload\" *ngIf=\"!uploadIconTemplate && !_uploadIconTemplate\" [class]=\"'p-button-icon p-button-icon-left'\" [pBind]=\"ptm('pcChooseButton')?.icon\"\n    306| <span *ngIf=\"_uploadIconTemplate || uploadIconTemplate\" class=\"p-button-icon p-button-icon-left\" [pBind]=\"ptm('pcChooseButton')?.icon\">"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/scrolltop/scrolltop.ts",
+      "line": 47,
+      "col": 25,
+      "rel": "packages/primeng/src/scrolltop/scrolltop.ts",
+      "snippet": "     46| <span *ngIf=\"_icon\" [class]=\"cn(cx('icon'), _icon)\"></span>\n►    47| <svg data-p-icon=\"chevron-up\" *ngIf=\"!_icon\" [class]=\"cx('icon')\" />\n     48| </ng-container>"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/checkbox/checkbox.ts",
+      "line": 80,
+      "col": 17,
+      "rel": "packages/primeng/src/checkbox/checkbox.ts",
+      "snippet": "     79| </ng-container>\n►    80| <svg data-p-icon=\"minus\" *ngIf=\"_indeterminate()\" [class]=\"cx('icon')\" [pBind]=\"ptm('icon')\" [attr.data-p]=\"dataP\" />\n     81| </ng-container>"
+    },
+    {
+      "pkg": "ng-zorro-antd",
+      "dest": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd",
+      "ruleId": "decorative-separator-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Decorative separator \"/\" is exposed to the accessibility tree and will be announced by screen readers. Add aria-hidden=\"true\" (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/pagination/pagination-simple.component.ts",
+      "line": 47,
+      "col": 11,
+      "rel": "components/pagination/pagination-simple.component.ts",
+      "snippet": "     46| <input [disabled]=\"disabled\" [value]=\"pageIndex\" (keydown.enter)=\"jumpToPageViaInput($event)\" size=\"3\" />\n►    47| <span class=\"ant-pagination-slash\">/</span>\n     48| {{ lastIndex }}"
+    },
+    {
+      "pkg": "ng-zorro-antd",
+      "dest": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/icon/page/index.ts",
+      "line": 339,
+      "col": 13,
+      "rel": "components/icon/page/index.ts",
+      "snippet": "    338| <nz-icon>\n►   339| <svg>\n    340| <path"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/orderlist/orderlist.ts",
+      "line": 52,
+      "col": 17,
+      "rel": "packages/primeng/src/orderlist/orderlist.ts",
+      "snippet": "     51| <button [pt]=\"ptm('pcMoveTopButton')\" type=\"button\" [disabled]=\"moveDisabled()\" pButton pRipple (click)=\"moveTop()\" [attr.aria-label]=\"moveTopAriaLabel\" [button\n►    52| <svg data-p-icon=\"angle-double-up\" *ngIf=\"!moveTopIconTemplate && !_moveTopIconTemplate\" pButtonIcon [pt]=\"ptm('pcMoveTopButton')['icon']\" />\n     53| <ng-template *ngTemplateOutlet=\"moveTopIconTemplate || _moveTopIconTemplate\"></ng-template>"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/inputmask/inputmask.ts",
+      "line": 733,
+      "col": 13,
+      "rel": "packages/primeng/src/inputmask/inputmask.ts",
+      "snippet": "    732| <ng-container *ngIf=\"value != null && $filled() && showClear && !$disabled()\">\n►   733| <svg data-p-icon=\"times\" *ngIf=\"!clearIconTemplate && !_clearIconTemplate\" [class]=\"cx('clearIcon')\" [pBind]=\"ptm('clearIcon')\" (click)=\"clear()\" />\n    734| <span *ngIf=\"clearIconTemplate || _clearIconTemplate\" [class]=\"cx('clearIcon')\" [pBind]=\"ptm('clearIcon')\" (click)=\"clear()\">"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/picklist/picklist.ts",
+      "line": 93,
+      "col": 21,
+      "rel": "packages/primeng/src/picklist/picklist.ts",
+      "snippet": "     92| >\n►    93| <svg data-p-icon=\"angle-up\" *ngIf=\"!moveUpIconTemplate && !_moveUpIconTemplate\" [pt]=\"ptm('pcSourceMoveUpButton')['icon']\" pButtonIcon />\n     94| <ng-template *ngTemplateOutlet=\"moveUpIconTemplate || _moveUpIconTemplate\"></ng-template>"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/autocomplete/autocomplete.ts",
+      "line": 224,
+      "col": 17,
+      "rel": "packages/primeng/src/autocomplete/autocomplete.ts",
+      "snippet": "    223| <ng-container *ngIf=\"!dropdownIcon\">\n►   224| <svg data-p-icon=\"chevron-down\" [pBind]=\"ptm('dropdown')\" *ngIf=\"!dropdownIconTemplate && !_dropdownIconTemplate\" />\n    225| <ng-template *ngTemplateOutlet=\"dropdownIconTemplate || _dropdownIconTemplate\"></ng-template>"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/dialog/dialog.ts",
+      "line": 118,
+      "col": 49,
+      "rel": "packages/primeng/src/dialog/dialog.ts",
+      "snippet": "    117| <svg data-p-icon=\"window-maximize\" *ngIf=\"!maximized && !_maximizeiconTemplate && !maximizeIconTemplate && !maximizeIconT\" />\n►   118| <svg data-p-icon=\"window-minimize\" *ngIf=\"maximized && !_minimizeiconTemplate && !minimizeIconTemplate && !minimizeIconT\" />\n    119| </ng-container>"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/select/select.ts",
+      "line": 97,
+      "col": 17,
+      "rel": "packages/primeng/src/select/select.ts",
+      "snippet": "     96| <svg data-p-icon=\"check\" *ngIf=\"selected\" [class]=\"cx('optionCheckIcon')\" [pBind]=\"$pcSelect?.ptm('optionCheckIcon')\" />\n►    97| <svg data-p-icon=\"blank\" *ngIf=\"!selected\" [class]=\"cx('optionBlankIcon')\" [pBind]=\"$pcSelect?.ptm('optionBlankIcon')\" />\n     98| </ng-container>"
+    },
+    {
+      "pkg": "ng-zorro-antd",
+      "dest": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/skeleton/skeleton-element.component.ts",
+      "line": 99,
+      "col": 7,
+      "rel": "components/skeleton/skeleton-element.component.ts",
+      "snippet": "     98| <span class=\"ant-skeleton-image\">\n►    99| <svg class=\"ant-skeleton-image-svg\" viewBox=\"0 0 1098 1024\" xmlns=\"http://www.w3.org/2000/svg\">\n    100| <path"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/password/password.ts",
+      "line": 477,
+      "col": 17,
+      "rel": "packages/primeng/src/password/password.ts",
+      "snippet": "    476| <ng-container *ngIf=\"unmasked\">\n►   477| <svg data-p-icon=\"eyeslash\" [class]=\"cx('maskIcon')\" [pBind]=\"ptm('maskIcon')\" *ngIf=\"!hideIconTemplate && !_hideIconTemplate\" (click)=\"onMaskToggle()\" />\n    478| <span *ngIf=\"hideIconTemplate || _hideIconTemplate\" (click)=\"onMaskToggle()\" [pBind]=\"ptm('maskIcon')\">"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/carousel/carousel.ts",
+      "line": 122,
+      "col": 29,
+      "rel": "packages/primeng/src/carousel/carousel.ts",
+      "snippet": "    121| <ng-container *ngIf=\"!nextIconTemplate && !_nextIconTemplate && !nextButtonProps?.icon\">\n►   122| <svg data-p-icon=\"chevron-right\" *ngIf=\"!isVertical()\" />\n    123| <svg data-p-icon=\"chevron-down\" *ngIf=\"isVertical()\" />"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "assertive-live-region-review",
+      "cls": "II",
+      "severity": "warning",
+      "message": "aria-live=\"assertive\" interrupts ongoing screen reader speech. Reserve assertive for time-critical alerts; use \"polite\" for informational updates (WCAG SC 4.1.3; Class II — Live Region Urgency Miscalibration).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/toast/toast.ts",
+      "line": 44,
+      "col": 9,
+      "rel": "packages/primeng/src/toast/toast.ts",
+      "snippet": "     43| template: `\n►    44| <div\n     45| #container"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/treetable/treetable.ts",
+      "line": 2838,
+      "col": 13,
+      "rel": "packages/primeng/src/treetable/treetable.ts",
+      "snippet": "   2837| <ng-container *ngIf=\"!tt.sortIconTemplate && !tt._sortIconTemplate\">\n►  2838| <svg data-p-icon=\"sort-alt\" [class]=\"cx('sortableColumnIcon')\" [pBind]=\"ptm('sortableColumnIcon')\" *ngIf=\"sortOrder === 0\" />\n   2839| <svg data-p-icon=\"sort-amount-up-alt\" [class]=\"cx('sortableColumnIcon')\" *ngIf=\"sortOrder === 1\" [pBind]=\"ptm('sortableColumnIcon')\" />"
+    },
+    {
+      "pkg": "ng-zorro-antd",
+      "dest": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/NG-ZORRO__ng-zorro-antd/components/result/partial/unauthorized.ts",
+      "line": 13,
+      "col": 5,
+      "rel": "components/result/partial/unauthorized.ts",
+      "snippet": "     12| template: `\n►    13| <svg width=\"251\" height=\"294\">\n     14| <g fill=\"none\" fillRule=\"evenodd\">"
+    },
+    {
+      "pkg": "primeng",
+      "dest": "/tmp/aria-reach-ecosystem/primefaces__primeng",
+      "ruleId": "svg-decorative-aria-hidden",
+      "cls": "I",
+      "severity": "warning",
+      "message": "Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden=\"true\" focusable=\"false\"; if informative, add role=\"img\" with aria-label or a <title> (WCAG SC 1.1.1; Class I — Decorative Noise Injection).",
+      "file": "/tmp/aria-reach-ecosystem/primefaces__primeng/packages/primeng/src/drawer/drawer.ts",
+      "line": 88,
+      "col": 33,
+      "rel": "packages/primeng/src/drawer/drawer.ts",
+      "snippet": "     87| <ng-template #icon>\n►    88| <svg data-p-icon=\"times\" *ngIf=\"!closeIconTemplate && !_closeIconTemplate\" [attr.data-pc-section]=\"'closeicon'\" />\n     89| <ng-template *ngTemplateOutlet=\"closeIconTemplate || _closeIconTemplate\"></ng-template>"
+    }
+  ]
+}

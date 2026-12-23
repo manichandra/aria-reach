@@ -1,0 +1,185 @@
+{
+  "date": "2026-06-11",
+  "aHat": 0.1,
+  "results": [
+    {
+      "pkg": "primeng",
+      "repo": "https://github.com/primefaces/primeng",
+      "branch": "master",
+      "scannedPath": "./packages/primeng/src",
+      "weeklyDownloads": 743153,
+      "lri": 74315,
+      "total": 154,
+      "files": 41,
+      "bySeverity": {
+        "error": 10,
+        "warning": 144
+      },
+      "byClass": {
+        "III": 11,
+        "I": 142,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (142)",
+        "option-missing-aria-selected (10)",
+        "haspopup-missing-aria-expanded (1)"
+      ]
+    },
+    {
+      "pkg": "@angular/material",
+      "repo": "https://github.com/angular/components",
+      "branch": "main",
+      "scannedPath": "./src/material",
+      "weeklyDownloads": 2325995,
+      "lri": 232600,
+      "total": 14,
+      "files": 11,
+      "bySeverity": {
+        "error": 4,
+        "warning": 10
+      },
+      "byClass": {
+        "III": 4,
+        "I": 10
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (7)",
+        "listbox-missing-options (3)",
+        "svg-decorative-aria-hidden (3)"
+      ]
+    },
+    {
+      "pkg": "ng-zorro-antd",
+      "repo": "https://github.com/NG-ZORRO/ng-zorro-antd",
+      "branch": "master",
+      "scannedPath": "./components",
+      "weeklyDownloads": 150310,
+      "lri": 15031,
+      "total": 33,
+      "files": 29,
+      "bySeverity": {
+        "info": 16,
+        "warning": 16,
+        "error": 1
+      },
+      "byClass": {
+        "IV": 15,
+        "I": 17,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (16)",
+        "ngsubmit-await-async-validators (15)",
+        "assertive-live-region-review (1)"
+      ]
+    },
+    {
+      "pkg": "@ng-bootstrap/ng-bootstrap",
+      "repo": "https://github.com/ng-bootstrap/ng-bootstrap",
+      "branch": "master",
+      "scannedPath": "./src",
+      "weeklyDownloads": 703593,
+      "lri": 70359,
+      "total": 9,
+      "files": 3,
+      "bySeverity": {
+        "warning": 8,
+        "error": 1
+      },
+      "byClass": {
+        "I": 8,
+        "III": 1
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (8)",
+        "option-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "pkg": "ngx-bootstrap",
+      "repo": "https://github.com/valor-software/ngx-bootstrap",
+      "branch": "development",
+      "scannedPath": "./src",
+      "weeklyDownloads": 349306,
+      "lri": 34931,
+      "total": 10,
+      "files": 4,
+      "bySeverity": {
+        "info": 1,
+        "error": 3,
+        "warning": 6
+      },
+      "byClass": {
+        "II": 1,
+        "I": 8,
+        "III": 1
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (8)",
+        "assertive-live-region-review (1)",
+        "option-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "pkg": "@nebular/theme",
+      "repo": "https://github.com/akveo/nebular",
+      "branch": "master",
+      "scannedPath": "./src/framework/theme",
+      "weeklyDownloads": 21167,
+      "lri": 2117,
+      "total": 1,
+      "files": 1,
+      "bySeverity": {
+        "error": 1
+      },
+      "byClass": {
+        "III": 1
+      },
+      "topRules": [
+        "listbox-missing-options (1)"
+      ]
+    },
+    {
+      "pkg": "@taiga-ui/core",
+      "repo": "https://github.com/taiga-family/taiga-ui",
+      "branch": "main",
+      "scannedPath": "./projects/core",
+      "weeklyDownloads": 22207,
+      "lri": 2221,
+      "total": 1,
+      "files": 1,
+      "bySeverity": {
+        "warning": 1
+      },
+      "byClass": {
+        "I": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (1)"
+      ]
+    },
+    {
+      "pkg": "@clr/angular",
+      "repo": "https://github.com/vmware-clarity/ng-clarity",
+      "branch": "main",
+      "scannedPath": "./projects/angular",
+      "weeklyDownloads": 21696,
+      "lri": 2170,
+      "total": 12,
+      "files": 8,
+      "bySeverity": {
+        "warning": 10,
+        "error": 2
+      },
+      "byClass": {
+        "I": 11,
+        "III": 1
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (11)",
+        "option-missing-aria-selected (1)"
+      ]
+    }
+  ]
+}

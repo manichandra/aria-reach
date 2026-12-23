@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-07-17T04:49:40.479Z",
+  "scanner": {
+    "name": "aria-reach",
+    "version": "0.2.0",
+    "rules": [
+      {
+        "id": "decorative-separator-aria-hidden",
+        "cls": "I",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "svg-decorative-aria-hidden",
+        "cls": "I",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "assertive-live-region-review",
+        "cls": "II",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "listbox-missing-options",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "option-missing-aria-selected",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "aria-pressed-in-selection-context",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "haspopup-missing-aria-expanded",
+        "cls": "III",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "ngsubmit-await-async-validators",
+        "cls": "IV",
+        "defaultSeverity": "info"
+      }
+    ]
+  },
+  "aHat": 0.1,
+  "results": [
+    {
+      "eco": "angular",
+      "pkg": "@openng/optimus-ui",
+      "repo": "https://github.com/openng-org/optimus-ui",
+      "branch": "main",
+      "sha": "d2b7393cf99d07a55ae4bc1424dfc84ee71cb738",
+      "scannedPath": "./packages/optimus-ui/src",
+      "scannedFiles": 691,
+      "scanDurationMs": 652,
+      "weeklyDownloads": null,
+      "lri": null,
+      "total": 144,
+      "affectedFiles": 41,
+      "bySeverity": {
+        "warning": 144
+      },
+      "byClass": {
+        "I": 142,
+        "III": 1,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (142)",
+        "haspopup-missing-aria-expanded (1)",
+        "assertive-live-region-review (1)"
+      ]
+    }
+  ]
+}
