@@ -4,6 +4,265 @@
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
+  // src/rules-contracts.ts
+  var role = (el) => (el.staticValue("role") ?? "").trim().toLowerCase().split(/\s+/)[0] ?? "";
+  var HTML_TAGS = new Set(
+    "a abbr address area article aside audio b bdi bdo blockquote br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr i iframe img input ins kbd label legend li main map mark menu meter nav noscript object ol optgroup option output p picture pre progress q rp rt ruby s samp search section select small source span strong sub summary sup table tbody td template textarea tfoot th thead time tr track u ul var video wbr svg g path circle rect line polyline polygon ellipse use defs symbol title desc text tspan mask clippath lineargradient radialgradient stop pattern image foreignobject".split(" ")
+  );
+  function isOpaque(el) {
+    if (el.tag === "ng-content" || el.tag === "slot" || el.tag === "ng-container" || el.tag === "ng-template") return true;
+    return !HTML_TAGS.has(el.tag);
+  }
+  var NAME_ATTRS = ["aria-label", "aria-labelledby", "title"];
+  var PLAIN_ATTRS = new Set(
+    "class id type style tabindex title href target rel disabled value name role hidden form formaction autofocus download key ref slot part lang dir draggable for accesskey contenteditable spellcheck translate inert routerlink routerlinkactive queryparams fragment ngclass ngstyle src alt width height loading".split(" ")
+  );
+  function hasDirectiveLikeAttr(el) {
+    for (const name of el.attributeNames()) {
+      if (name.startsWith("aria-") || name.startsWith("data-") || PLAIN_ATTRS.has(name)) continue;
+      if (/^(class|style|attr)\.|[:*#@]|^v-/.test(name)) continue;
+      return true;
+    }
+    return false;
+  }
+  var hasAuthorName = (el) => NAME_ATTRS.some((a) => el.mayHave(a));
+  var CONTENT_BINDINGS = ["innerhtml", "innertext", "textcontent", "v-text", "v-html", "dangerouslysetinnerhtml", "children"];
+  var REQUIRED_STATES = {
+    checkbox: ["aria-checked"],
+    radio: ["aria-checked"],
+    switch: ["aria-checked"],
+    menuitemcheckbox: ["aria-checked"],
+    menuitemradio: ["aria-checked"],
+    combobox: ["aria-expanded"],
+    slider: ["aria-valuenow"],
+    scrollbar: ["aria-valuenow"]
+  };
+  function hasNativeState(el, r) {
+    const type = (el.staticValue("type") ?? "").toLowerCase();
+    if (el.tag === "input" && (type === "checkbox" || type === "radio")) return ["checkbox", "radio", "switch", "menuitemcheckbox", "menuitemradio"].includes(r);
+    if (el.tag === "input" && type === "range") return r === "slider";
+    if (el.tag === "select") return r === "combobox";
+    return false;
+  }
+  var requiredState = {
+    id: "required-aria-state",
+    cls: "III",
+    defaultSeverity: "error",
+    check(el) {
+      const r = role(el);
+      const required = REQUIRED_STATES[r];
+      if (!required || el.spread || isOpaque(el) || hasNativeState(el, r)) return null;
+      const missing = required.filter((a) => !el.mayHave(a));
+      if (missing.length === 0) return null;
+      return {
+        message: `role="${r}" requires ${missing.join(", ")} (WAI-ARIA 1.2 required state). Without it, screen readers cannot announce the widget's current state (WCAG SC 4.1.2; Class III \u2014 Widget Role Contract Violation).`
+      };
+    }
+  };
+  var tabMissingSelected = {
+    id: "tab-missing-aria-selected",
+    cls: "III",
+    defaultSeverity: "warning",
+    check(el) {
+      if (role(el) !== "tab" || el.spread || isOpaque(el) || el.mayHave("aria-selected")) return null;
+      return {
+        message: `role="tab" without aria-selected: screen readers cannot tell which tab is active. Set aria-selected="true" on the active tab and "false" on the others (WAI-ARIA APG Tabs; WCAG SC 4.1.2; Class III).`
+      };
+    }
+  };
+  var REQUIRED_OWNED = {
+    tablist: ["tab"],
+    menu: ["menuitem", "menuitemcheckbox", "menuitemradio", "group"],
+    menubar: ["menuitem", "menuitemcheckbox", "menuitemradio", "group"],
+    tree: ["treeitem", "group"],
+    radiogroup: ["radio"],
+    grid: ["row", "rowgroup"],
+    treegrid: ["row", "rowgroup"]
+  };
+  function ownsRequired(el, wanted) {
+    if (el.dynamicText) return "unknown";
+    for (const d of el.descendants()) {
+      if (d.dynamicText) return "unknown";
+      if (wanted.includes(role(d))) return true;
+      if (wanted.includes("row") && (d.tag === "tr" || d.tag === "thead" || d.tag === "tbody")) return true;
+      if (wanted.includes("radio") && d.tag === "input" && (d.staticValue("type") ?? "").toLowerCase() === "radio") return true;
+      if (d.hasBinding("role") || !d.has("role") && d.mayHave("role") || isOpaque(d)) return "unknown";
+    }
+    return false;
+  }
+  var requiredOwned = {
+    id: "required-owned-elements",
+    cls: "III",
+    defaultSeverity: "error",
+    check(el) {
+      const r = role(el);
+      const wanted = REQUIRED_OWNED[r];
+      if (!wanted || el.spread || isOpaque(el)) return null;
+      if (ownsRequired(el, wanted) !== false) return null;
+      return {
+        message: `role="${r}" has no descendant with role ${wanted.filter((w) => w !== "group").map((w) => `"${w}"`).join(" or ")}. Assistive technology exposes an empty ${r} that cannot be navigated (WAI-ARIA 1.2 required owned elements; WCAG SC 1.3.1, 4.1.2; Class III \u2014 Widget Role Contract Violation).`
+      };
+    }
+  };
+  var NAME_REQUIRED = /* @__PURE__ */ new Set([
+    "dialog",
+    "alertdialog",
+    "img",
+    "progressbar",
+    "meter",
+    "slider",
+    "tree",
+    "treegrid",
+    "grid",
+    "listbox"
+  ]);
+  var roleNameMissing = {
+    id: "role-accessible-name-missing",
+    cls: "III",
+    defaultSeverity: "warning",
+    check(el) {
+      const r = role(el);
+      if (!NAME_REQUIRED.has(r) || el.spread || isOpaque(el) || hasAuthorName(el)) return null;
+      if (r === "img") {
+        if (el.tag === "img" && el.mayHave("alt")) return null;
+        for (const d of el.descendants()) if (d.tag === "title") return null;
+      }
+      if (el.tag === "input" || el.tag === "select" || el.tag === "progress" || el.tag === "meter") return null;
+      return {
+        message: `role="${r}" requires an accessible name, but none is set. Add aria-label or aria-labelledby (WAI-ARIA 1.2 name required; WCAG SC 4.1.2; Class III \u2014 Widget Role Contract Violation).`
+      };
+    }
+  };
+  function hiddenFromAT(el) {
+    return (el.staticValue("aria-hidden") ?? "").toLowerCase() === "true" || el.has("hidden");
+  }
+  function mayProvideName(el) {
+    if (hiddenFromAT(el)) return false;
+    if (el.dynamicText) return true;
+    if (CONTENT_BINDINGS.some((b) => el.has(b))) return true;
+    if (isOpaque(el)) return true;
+    if (el.tag === "img") return el.mayHave("alt") || el.mayHave("aria-label") || el.mayHave("aria-labelledby");
+    if (el.tag === "svg") {
+      if (hasAuthorName(el)) return true;
+      for (const d of el.descendants()) if (d.tag === "title") return true;
+      return false;
+    }
+    if (el.mayHave("aria-label") || el.mayHave("aria-labelledby")) return true;
+    return false;
+  }
+  function hasAccessibleContent(el) {
+    if (el.dynamicText || CONTENT_BINDINGS.some((b) => el.has(b))) return true;
+    const nonWs = (t) => t.replace(/\s+/g, "").length;
+    let childText = "";
+    for (const c of el.children) childText += c.text();
+    if (nonWs(el.text()) > nonWs(childText)) return true;
+    for (const c of el.children) {
+      if (hiddenFromAT(c)) continue;
+      if (mayProvideName(c)) return true;
+      if (c.tag !== "svg" && c.tag !== "img" && hasAccessibleContent(c)) return true;
+    }
+    return false;
+  }
+  var controlNameMissing = {
+    id: "control-name-missing",
+    cls: "III",
+    defaultSeverity: "error",
+    check(el) {
+      const isButton = el.tag === "button" || role(el) === "button";
+      const isLink = el.tag === "a" && (el.mayHave("href") || el.mayHave("routerlink")) && !el.has("role");
+      if (!isButton && !isLink) return null;
+      if (el.spread || isOpaque(el) || hasAuthorName(el) || hiddenFromAT(el)) return null;
+      if (el.tag === "input" || hasDirectiveLikeAttr(el)) return null;
+      if (hasAccessibleContent(el)) return null;
+      const kind = isLink ? "Link" : "Button";
+      return {
+        message: `${kind} has no accessible name: its only content is hidden or non-text (for example an icon). Screen readers announce just "${kind.toLowerCase()}". Add aria-label, or visually hidden text (WCAG SC 4.1.2, 2.4.4; Class III \u2014 Widget Role Contract Violation).`
+      };
+    }
+  };
+  function isFocusable(el) {
+    const tabindex = el.staticValue("tabindex");
+    if (tabindex !== void 0 && tabindex.trim().startsWith("-")) return false;
+    if (el.hasBinding("tabindex")) return false;
+    if (el.mayHave("disabled")) return false;
+    if (tabindex !== void 0) return true;
+    if (el.tag === "a") return el.mayHave("href") || el.mayHave("routerlink");
+    if (el.tag === "input") return (el.staticValue("type") ?? "").toLowerCase() !== "hidden";
+    return ["button", "select", "textarea"].includes(el.tag);
+  }
+  var ariaHiddenFocusable = {
+    id: "aria-hidden-focusable",
+    cls: "I",
+    defaultSeverity: "error",
+    check(el) {
+      if ((el.staticValue("aria-hidden") ?? "").toLowerCase() !== "true") return null;
+      if (el.mayHave("inert")) return null;
+      let target;
+      if (isFocusable(el)) target = el;
+      else for (const d of el.descendants()) if (isFocusable(d)) {
+        target = d;
+        break;
+      }
+      if (!target) return null;
+      return {
+        message: `aria-hidden="true" ${target === el ? "is set on" : "contains"} a focusable <${target.tag}>. Keyboard users can still reach it, but screen readers announce nothing. Remove aria-hidden, or make the content unfocusable (tabindex="-1" or inert) (WCAG SC 4.1.2; inverse of Class I \u2014 over-hiding).`
+      };
+    }
+  };
+  var ARIA_ATTRIBUTES = new Set(
+    "activedescendant atomic autocomplete braillelabel brailleroledescription busy checked colcount colindex colindextext colspan controls current describedby description details disabled dropeffect errormessage expanded flowto grabbed haspopup hidden invalid keyshortcuts label labelledby level live modal multiline multiselectable orientation owns placeholder posinset pressed readonly relevant required roledescription rowcount rowindex rowindextext rowspan selected setsize sort valuemax valuemin valuenow valuetext actions".split(" ").map((a) => `aria-${a}`)
+  );
+  var TYPO_HINTS = {
+    "aria-labeledby": "aria-labelledby",
+    "aria-describeby": "aria-describedby",
+    "aria-role": "role",
+    "aria-labelled-by": "aria-labelledby",
+    "aria-described-by": "aria-describedby"
+  };
+  var invalidAriaAttribute = {
+    id: "invalid-aria-attribute",
+    cls: "III",
+    defaultSeverity: "error",
+    check(el) {
+      for (const name of el.attributeNames()) {
+        if (!name.startsWith("aria-") || !/^aria-[a-z]+$/.test(name)) continue;
+        if (ARIA_ATTRIBUTES.has(name)) continue;
+        const hint = TYPO_HINTS[name];
+        return {
+          message: `"${name}" is not a WAI-ARIA attribute, so browsers and assistive technology ignore it.${hint ? ` Did you mean "${hint}"?` : ""} (WAI-ARIA 1.2; WCAG SC 4.1.2; Class III).`
+        };
+      }
+      return null;
+    }
+  };
+  var ARIA_ROLES = new Set(
+    "alert alertdialog application article banner blockquote button caption cell checkbox code columnheader combobox comment complementary contentinfo definition deletion dialog directory document emphasis feed figure form generic grid gridcell group heading image img insertion link list listbox listitem log main mark marquee math menu menubar menuitem menuitemcheckbox menuitemradio meter navigation none note option paragraph presentation progressbar radio radiogroup region row rowgroup rowheader scrollbar search searchbox separator slider spinbutton status strong subscript suggestion superscript switch tab table tablist tabpanel term textbox time timer toolbar tooltip tree treegrid treeitem".split(" ")
+  );
+  var invalidRole = {
+    id: "invalid-role",
+    cls: "III",
+    defaultSeverity: "warning",
+    check(el) {
+      const value = el.staticValue("role");
+      if (value === void 0 || value.trim() === "") return null;
+      const tokens = value.trim().toLowerCase().split(/\s+/);
+      if (tokens.some((t) => ARIA_ROLES.has(t) || t.startsWith("doc-") || t.startsWith("graphics-"))) return null;
+      return {
+        message: `role="${value.trim()}" is not a WAI-ARIA role, so it is ignored and the element keeps its native semantics (WAI-ARIA 1.2; WCAG SC 4.1.2; Class III).`
+      };
+    }
+  };
+  var contractRules = [
+    requiredState,
+    tabMissingSelected,
+    requiredOwned,
+    roleNameMissing,
+    controlNameMissing,
+    ariaHiddenFocusable,
+    invalidAriaAttribute,
+    invalidRole
+  ];
+
   // src/rules.ts
   var SEPARATOR_GLYPHS = /* @__PURE__ */ new Set([
     "\u203A",
@@ -94,6 +353,7 @@
       if (el.mayHave("aria-hidden") || el.mayHave("aria-label") || el.mayHave("aria-labelledby")) return null;
       if ((el.staticValue("role") ?? "").toLowerCase() === "img") return null;
       for (const d of el.descendants()) if (d.tag === "title") return null;
+      for (const a of el.ancestors()) if (a.mayHave("aria-hidden")) return null;
       return {
         message: `Inline <svg> is neither hidden from assistive technology nor given an accessible name. If decorative, add aria-hidden="true" focusable="false"; if informative, add role="img" with aria-label or a <title> (WCAG SC 1.1.1; Class I \u2014 Decorative Noise Injection).`
       };
@@ -127,8 +387,8 @@
       if (el.spread) return null;
       let sawRoleBinding = false;
       for (const d of el.descendants()) {
-        const role = (d.staticValue("role") ?? "").toLowerCase();
-        if (role === "option") return null;
+        const role2 = (d.staticValue("role") ?? "").toLowerCase();
+        if (role2 === "option") return null;
         if (d.hasBinding("role") || !d.has("role") && d.mayHave("role")) sawRoleBinding = true;
         if (d.tag === "ng-content" || d.tag === "slot" || d.tag.includes("-")) return null;
       }
@@ -162,8 +422,8 @@
       let inSelectionContext = SELECTION_ITEM_ROLES.has(ownRole);
       if (!inSelectionContext) {
         for (const a of el.ancestors()) {
-          const role = (a.staticValue("role") ?? "").toLowerCase();
-          if (SELECTION_CONTAINER_ROLES.has(role)) {
+          const role2 = (a.staticValue("role") ?? "").toLowerCase();
+          if (SELECTION_CONTAINER_ROLES.has(role2)) {
             inSelectionContext = true;
             break;
           }
@@ -209,7 +469,8 @@
     optionMissingSelected,
     ariaPressedInSelectionContext,
     haspopupMissingExpanded,
-    ngSubmitAwaitAsyncValidators
+    ngSubmitAwaitAsyncValidators,
+    ...contractRules
   ];
 
   // src/dom.ts
@@ -219,6 +480,8 @@
       __publicField(this, "events", /* @__PURE__ */ new Set());
       /** Spreads never survive rendering — the live DOM is fully known. */
       __publicField(this, "spread", false);
+      /** Rendered text is fully known at runtime. */
+      __publicField(this, "dynamicText", false);
     }
     get tag() {
       return this.element.tagName.toLowerCase();
@@ -244,6 +507,9 @@
     }
     text() {
       return this.element.textContent ?? "";
+    }
+    attributeNames() {
+      return this.element.getAttributeNames().map((n) => n.toLowerCase());
     }
     *ancestors() {
       let cur = this.element.parentElement;

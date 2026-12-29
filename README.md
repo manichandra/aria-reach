@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: manichandra/aria-reach@v0.2.0
+      - uses: manichandra/aria-reach@v0.3.0
         with:
           path: src          # omit when config contains "paths"
           # config: .aria-reach.json
