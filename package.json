@@ -1,6 +1,6 @@
 {
   "name": "aria-reach",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "A static and runtime accessibility analyzer that detects ARIA anti-patterns in shared web component libraries and ranks them by downstream reach (Library Reach Index), so teams fix the issues affecting the most assistive-technology users first. Aids WCAG 2.1 and Section 508 accessibility review; reference implementation of the four-class ARIA anti-pattern taxonomy.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@babel/parser": "^7.29.7",
-    "parse5": "^7.1.2",
+    "parse5": "^8.1.1",
     "picomatch": "^4.0.5"
   },
   "devDependencies": {
