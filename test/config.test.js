@@ -110,7 +110,7 @@ test('CLI: config can make a scan report-only', () => {
 
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /::error file=/);
-    assert.match(result.stdout, /aria-reach: 10 finding\(s\)/);
+    assert.match(result.stdout, /aria-reach: 9 finding\(s\)/);
   });
 });
 

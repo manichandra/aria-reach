@@ -15,7 +15,7 @@ test('bad.html: detects one instance of every anti-pattern', () => {
   const findings = scanPaths([fixture('bad.html')]);
 
   assert.deepEqual(countBy(findings, 'ruleId'), {
-    'decorative-separator-aria-hidden': 2, // glyph span + class-hint divider (both warning, Class I)
+    'decorative-separator-aria-hidden': 1,
     'svg-decorative-aria-hidden': 1,
     'assertive-live-region-review': 2, // aria-live=assertive (warning) + role=alert (info)
     'listbox-missing-options': 1,
@@ -25,8 +25,8 @@ test('bad.html: detects one instance of every anti-pattern', () => {
     'ngsubmit-await-async-validators': 1,
   });
 
-  assert.deepEqual(countBy(findings, 'severity'), { error: 3, warning: 5, info: 2 });
-  assert.deepEqual(countBy(findings, 'cls'), { I: 3, II: 2, III: 4, IV: 1 });
+  assert.deepEqual(countBy(findings, 'severity'), { error: 3, warning: 4, info: 2 });
+  assert.deepEqual(countBy(findings, 'cls'), { I: 2, II: 2, III: 4, IV: 1 });
 
   for (const f of findings) {
     assert.ok(f.line > 0, `${f.ruleId} should carry a source line`);
@@ -137,4 +137,28 @@ test('code samples and aria-hidden content are not flagged', () => {
   assert.deepEqual(ids('<svg role="img" aria-hidden="true"></svg>'), []);
   assert.deepEqual(ids('<div aria-hidden="true"><div role="option">x</div></div>'), []);
   assert.deepEqual(ids('<div aria-hidden="true"><button>Close</button></div>'), ['aria-hidden-focusable']);
+});
+
+test('decorative-separator: a class name alone is not evidence, a visible glyph is', () => {
+  const ids = (html) => scanSource(html, 'x.html').map((f) => f.ruleId);
+  assert.deepEqual(ids('<li class="menu-divider"></li>'), []);
+  assert.deepEqual(ids('<div class="item-divider-wrapper"><slot></slot></div>'), []);
+  assert.deepEqual(ids('<span class="v-video__time">{{ elapsed }}</span>'), []);
+  // A slash between two values is part of the content.
+  assert.deepEqual(scanSource('const A = () => <span>{elapsed} / {total}</span>;', 'a.tsx'), []);
+  assert.deepEqual(ids('<span class="date-range-separator">-</span>'), ['decorative-separator-aria-hidden']);
+});
+
+test('assertive-live-region: error messages are exempt, general message widgets are not', () => {
+  const ids = (source, file = 'x.html') => scanSource(source, file).map((f) => f.ruleId);
+  const flagged = ['assertive-live-region-review'];
+  assert.deepEqual(ids('<div id="email-error" role="alert">Enter an email</div>'), []);
+  assert.deepEqual(ids('<div class="error-text" aria-live="assertive">Enter an email</div>'), []);
+  assert.deepEqual(ids('const A = () => <div id={errorId} role="alert">{text}</div>;', 'a.tsx'), []);
+  assert.deepEqual(ids('<div id={errorId} role="alert">{text}</div>', 'a.svelte'), []);
+  assert.deepEqual(ids('<template><div :class="validateClasses" role="alert">{{ m }}</div></template>', 'a.vue'), []);
+
+  assert.deepEqual(ids('<div role="alert">Saved</div>'), flagged);
+  assert.deepEqual(ids('<div class="toast toast-error" role="alert">Saved</div>'), flagged);
+  assert.deepEqual(ids("const A = () => <div className={cx('msg', bad && 'msg--error')} role=\"alert\">{text}</div>;", 'a.tsx'), flagged);
 });
