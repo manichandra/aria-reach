@@ -93,6 +93,12 @@ function hasInteractiveAncestor(el: ScannableElement): boolean {
 const NON_OPTION_HINT =
   /(group|empty|message|chip|header|placeholder|no-?result|loading|separator|divider)/i;
 
+/** Punctuation in a code sample is content, not a separator. */
+function isInCode(el: ScannableElement): boolean {
+  for (const a of el.ancestors()) if (['pre', 'code', 'samp', 'kbd'].includes(a.tag)) return true;
+  return false;
+}
+
 /**
  * Class I — Decorative Noise Injection.
  * Separator glyphs / decorative elements exposed to the accessibility tree.
@@ -112,7 +118,7 @@ const decorativeSeparator: Rule = {
 
     const text = el.text().trim();
     const isLeaf = el.children.length === 0;
-    if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text)) {
+    if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text) && !isInCode(el)) {
       return {
         message:
           `Decorative separator "${text}" is exposed to the accessibility tree and will be announced by screen readers. ` +
@@ -318,7 +324,7 @@ const ngSubmitAwaitAsyncValidators: Rule = {
 
 import { contractRules } from './rules-contracts.js';
 
-export const allRules: Rule[] = [
+const rules: Rule[] = [
   decorativeSeparator,
   svgDecorative,
   assertiveLiveRegion,
@@ -329,3 +335,19 @@ export const allRules: Rule[] = [
   ngSubmitAwaitAsyncValidators,
   ...contractRules,
 ];
+
+function isHiddenFromAt(el: ScannableElement): boolean {
+  if ((el.staticValue('aria-hidden') ?? '').toLowerCase() === 'true') return true;
+  for (const a of el.ancestors()) if ((a.staticValue('aria-hidden') ?? '').toLowerCase() === 'true') return true;
+  return false;
+}
+
+/**
+ * Content inside aria-hidden="true" never reaches assistive technology, so no
+ * rule applies there except the one about focus landing in it.
+ */
+export const allRules: Rule[] = rules.map((rule) =>
+  rule.id === 'aria-hidden-focusable'
+    ? rule
+    : { ...rule, check: (el) => { const result = rule.check(el); return result && isHiddenFromAt(el) ? null : result; } },
+);

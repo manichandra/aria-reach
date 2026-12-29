@@ -129,3 +129,12 @@ test('haspopup-missing-aria-expanded: dialog openers are exempt, menu/listbox tr
   assert.deepEqual(ids('<button aria-haspopup="true">Actions</button>'), ['haspopup-missing-aria-expanded']);
   assert.deepEqual(ids('<button aria-haspopup="menu" aria-expanded="false">Actions</button>'), []);
 });
+
+test('code samples and aria-hidden content are not flagged', () => {
+  const ids = (html) => scanSource(html, 'x.html').map((f) => f.ruleId);
+  assert.deepEqual(ids('<pre><code><span>&lt;</span>b<span>&gt;</span></code></pre>'), []);
+  assert.deepEqual(ids('<p><span>&gt;</span></p>'), ['decorative-separator-aria-hidden']);
+  assert.deepEqual(ids('<svg role="img" aria-hidden="true"></svg>'), []);
+  assert.deepEqual(ids('<div aria-hidden="true"><div role="option">x</div></div>'), []);
+  assert.deepEqual(ids('<div aria-hidden="true"><button>Close</button></div>'), ['aria-hidden-focusable']);
+});

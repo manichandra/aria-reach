@@ -320,6 +320,10 @@
     return false;
   }
   var NON_OPTION_HINT = /(group|empty|message|chip|header|placeholder|no-?result|loading|separator|divider)/i;
+  function isInCode(el) {
+    for (const a of el.ancestors()) if (["pre", "code", "samp", "kbd"].includes(a.tag)) return true;
+    return false;
+  }
   var decorativeSeparator = {
     id: "decorative-separator-aria-hidden",
     cls: "I",
@@ -330,7 +334,7 @@
       if (hasInteractiveAncestor(el)) return null;
       const text = el.text().trim();
       const isLeaf = el.children.length === 0;
-      if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text)) {
+      if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text) && !isInCode(el)) {
         return {
           message: `Decorative separator "${text}" is exposed to the accessibility tree and will be announced by screen readers. Add aria-hidden="true" (WCAG SC 1.1.1; Class I \u2014 Decorative Noise Injection).`
         };
@@ -461,7 +465,7 @@
       };
     }
   };
-  var allRules = [
+  var rules = [
     decorativeSeparator,
     svgDecorative,
     assertiveLiveRegion,
@@ -472,6 +476,17 @@
     ngSubmitAwaitAsyncValidators,
     ...contractRules
   ];
+  function isHiddenFromAt(el) {
+    if ((el.staticValue("aria-hidden") ?? "").toLowerCase() === "true") return true;
+    for (const a of el.ancestors()) if ((a.staticValue("aria-hidden") ?? "").toLowerCase() === "true") return true;
+    return false;
+  }
+  var allRules = rules.map(
+    (rule) => rule.id === "aria-hidden-focusable" ? rule : { ...rule, check: (el) => {
+      const result = rule.check(el);
+      return result && isHiddenFromAt(el) ? null : result;
+    } }
+  );
 
   // src/dom.ts
   var DomElementInfo = class _DomElementInfo {
