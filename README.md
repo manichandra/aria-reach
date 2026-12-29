@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: manichandra/aria-reach@v0.3.1
+      - uses: manichandra/aria-reach@v0.3.2
         with:
           path: src          # omit when config contains "paths"
           # config: .aria-reach.json
@@ -140,7 +140,7 @@ The runtime-detectable rules (Classes I–III) run against the rendered DOM of *
 
 | Rule | Class | Default severity |
 |---|---|---|
-| `decorative-separator-aria-hidden` | I | error / warning |
+| `decorative-separator-aria-hidden` | I | warning |
 | `svg-decorative-aria-hidden` | I | warning |
 | `assertive-live-region-review` | II | warning / info |
 | `listbox-missing-options` | III | error |
