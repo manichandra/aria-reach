@@ -1,0 +1,167 @@
+{
+  "date": "2026-06-15",
+  "aHat": 0.1,
+  "results": [
+    {
+      "pkg": "primeng",
+      "repo": "https://github.com/primefaces/primeng",
+      "branch": "master",
+      "scannedPath": "./packages/primeng/src",
+      "weeklyDownloads": 776792,
+      "lri": 77679,
+      "total": 144,
+      "files": 41,
+      "bySeverity": {
+        "warning": 144
+      },
+      "byClass": {
+        "I": 142,
+        "III": 1,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (142)",
+        "haspopup-missing-aria-expanded (1)",
+        "assertive-live-region-review (1)"
+      ]
+    },
+    {
+      "pkg": "@angular/material",
+      "repo": "https://github.com/angular/components",
+      "branch": "main",
+      "scannedPath": "./src/material",
+      "weeklyDownloads": 2533972,
+      "lri": 253397,
+      "total": 11,
+      "files": 8,
+      "bySeverity": {
+        "warning": 10,
+        "error": 1
+      },
+      "byClass": {
+        "I": 10,
+        "III": 1
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (7)",
+        "svg-decorative-aria-hidden (3)",
+        "aria-pressed-in-selection-context (1)"
+      ]
+    },
+    {
+      "pkg": "ng-zorro-antd",
+      "repo": "https://github.com/NG-ZORRO/ng-zorro-antd",
+      "branch": "master",
+      "scannedPath": "./components",
+      "weeklyDownloads": 160395,
+      "lri": 16040,
+      "total": 16,
+      "files": 13,
+      "bySeverity": {
+        "warning": 15,
+        "info": 1
+      },
+      "byClass": {
+        "I": 15,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (14)",
+        "assertive-live-region-review (1)",
+        "decorative-separator-aria-hidden (1)"
+      ]
+    },
+    {
+      "pkg": "@ng-bootstrap/ng-bootstrap",
+      "repo": "https://github.com/ng-bootstrap/ng-bootstrap",
+      "branch": "master",
+      "scannedPath": "./src",
+      "weeklyDownloads": 744427,
+      "lri": 74443,
+      "total": 1,
+      "files": 1,
+      "bySeverity": {
+        "error": 1
+      },
+      "byClass": {
+        "III": 1
+      },
+      "topRules": [
+        "option-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "pkg": "ngx-bootstrap",
+      "repo": "https://github.com/valor-software/ngx-bootstrap",
+      "branch": "development",
+      "scannedPath": "./src",
+      "weeklyDownloads": 368256,
+      "lri": 36826,
+      "total": 2,
+      "files": 2,
+      "bySeverity": {
+        "info": 1,
+        "error": 1
+      },
+      "byClass": {
+        "II": 1,
+        "III": 1
+      },
+      "topRules": [
+        "assertive-live-region-review (1)",
+        "option-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "pkg": "@nebular/theme",
+      "repo": "https://github.com/akveo/nebular",
+      "branch": "master",
+      "scannedPath": "./src/framework/theme",
+      "weeklyDownloads": 25046,
+      "lri": 2505,
+      "total": 0,
+      "files": 0,
+      "bySeverity": {},
+      "byClass": {},
+      "topRules": []
+    },
+    {
+      "pkg": "@taiga-ui/core",
+      "repo": "https://github.com/taiga-family/taiga-ui",
+      "branch": "main",
+      "scannedPath": "./projects/core",
+      "weeklyDownloads": 20993,
+      "lri": 2099,
+      "total": 1,
+      "files": 1,
+      "bySeverity": {
+        "warning": 1
+      },
+      "byClass": {
+        "I": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (1)"
+      ]
+    },
+    {
+      "pkg": "@clr/angular",
+      "repo": "https://github.com/vmware-clarity/ng-clarity",
+      "branch": "main",
+      "scannedPath": "./projects/angular",
+      "weeklyDownloads": 22264,
+      "lri": 2226,
+      "total": 8,
+      "files": 5,
+      "bySeverity": {
+        "warning": 8
+      },
+      "byClass": {
+        "I": 8
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (8)"
+      ]
+    }
+  ]
+}

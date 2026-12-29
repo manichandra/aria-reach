@@ -26,7 +26,7 @@ const A_HAT = 0.1;
 // Only libraries whose authoring format the static scanner can actually see are
 // included (templates / JSX-in-TSX / SFCs / .svelte). Libraries authored mainly
 // as render-function calls (`h()`, `createVNode`) or JSX in plain `.js` (MUI,
-// Vuetify, Naive UI, Quasar) are excluded rather than misreported as "clean".
+// Naive UI, Quasar) are excluded rather than misreported as "clean".
 const LIBS = [
   // Angular
   { eco: 'angular', pkg: '@openng/optimus-ui', gh: 'openng-org/optimus-ui', srcCandidates: ['packages/optimus-ui/src'] },
@@ -43,7 +43,15 @@ const LIBS = [
   { eco: 'react', pkg: '@chakra-ui/react', gh: 'chakra-ui/chakra-ui', srcCandidates: ['packages/react/src'] },
   { eco: 'react', pkg: '@mantine/core', gh: 'mantinedev/mantine', srcCandidates: ['packages/@mantine/core/src'] },
   { eco: 'react', pkg: 'react-bootstrap', gh: 'react-bootstrap/react-bootstrap', srcCandidates: ['src'] },
+  { eco: 'react', pkg: '@mui/material', gh: 'mui/material-ui', srcCandidates: ['packages/mui-material/src'] },
+  { eco: 'react', pkg: '@headlessui/react', gh: 'tailwindlabs/headlessui', srcCandidates: ['packages/@headlessui-react/src'] },
+  { eco: 'react', pkg: 'react-aria-components', gh: 'adobe/react-spectrum', srcCandidates: ['packages/react-aria-components/src'] },
+  { eco: 'react', pkg: 'radix-ui', gh: 'radix-ui/primitives', srcCandidates: ['packages/react'] },
+  { eco: 'react', pkg: 'shadcn', gh: 'shadcn-ui/ui', srcCandidates: ['apps/v4/registry/new-york-v4/ui', 'apps/www/registry/new-york/ui'], note: 'copy-in registry components; npm downloads are of the CLI, not the components' },
+  // Web components (Stencil TSX)
+  { eco: 'web-components', pkg: '@ionic/core', gh: 'ionic-team/ionic-framework', srcCandidates: ['core/src/components'] },
   // Vue (SFC-authored)
+  { eco: 'vue', pkg: 'vuetify', gh: 'vuetifyjs/vuetify', srcCandidates: ['packages/vuetify/src/components'] },
   { eco: 'vue', pkg: 'element-plus', gh: 'element-plus/element-plus', srcCandidates: ['packages/components'] },
   { eco: 'vue', pkg: 'primevue', gh: 'primefaces/primevue', srcCandidates: ['packages/primevue/src', 'components/lib'] },
   // Svelte
@@ -51,9 +59,10 @@ const LIBS = [
   { eco: 'svelte', pkg: 'flowbite-svelte', gh: 'themesberg/flowbite-svelte', srcCandidates: ['src/lib'] },
 ];
 
-const TEST_FILE_RE = /\.spec\.|\.stories\.|\/(test|tests|testing|e2e|__tests__|fixtures|schematics|demo|demos|docs|documentation|example|examples)\//;
+const TEST_FILE_RE = /\.spec\.|\.test\.|\.stories\.|\/(test|tests|testing|e2e|__tests__|fixtures|schematics|demo|demos|docs|documentation|example|examples)\//;
 const TEST_EXCLUDES = [
   '**/*.spec.*',
+  '**/*.test.*',
   '**/*.stories.*',
   '**/{test,tests,testing,e2e,__tests__,fixtures,schematics,demo,demos,docs,documentation,example,examples}/**',
 ];

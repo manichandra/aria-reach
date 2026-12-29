@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { scanPaths } from './scanner.js';
 import { reach } from './reach.js';
 import { formatFindings, formatGithub, formatReach } from './report.js';
+import { formatSarif } from './sarif.js';
 import { applyRuleSettings, loadConfig, shouldFail, type FailOn } from './config.js';
 
 const require = createRequire(import.meta.url);
@@ -26,7 +27,8 @@ Usage:
 
 Options:
   --json           Machine-readable output
-  --format <type>  Output format: pretty, json, github (default: pretty)
+  --format <type>  Output format: pretty, json, github, sarif
+                   (default: pretty)
   --config <file>  Configuration file (default: auto-detect .aria-reach.json)
   --exclude <pat>  Exclude matching files from scan; repeatable
                    Example: --exclude "**/*.spec.ts"
@@ -42,7 +44,7 @@ interface ParsedArgs {
   json: boolean;
   aHat: number;
   exclude: string[];
-  format: 'pretty' | 'json' | 'github' | undefined;
+  format: 'pretty' | 'json' | 'github' | 'sarif' | undefined;
   config: string | undefined;
   failOn: FailOn | undefined;
 }
@@ -66,7 +68,7 @@ function parseArgs(argv: string[]): ParsedArgs {
     }
     else if (arg === '--format') {
       const next = argv[++i];
-      if (next !== 'pretty' && next !== 'json' && next !== 'github') {
+      if (next !== 'pretty' && next !== 'json' && next !== 'github' && next !== 'sarif') {
         console.error(`Invalid --format value: ${next ?? '(missing)'}`);
         process.exit(2);
       }
@@ -137,6 +139,7 @@ async function main(): Promise<void> {
     const format = args.format ?? 'pretty';
     if (format === 'json') console.log(JSON.stringify(findings, null, 2));
     else if (format === 'github') process.stdout.write(formatGithub(findings));
+    else if (format === 'sarif') process.stdout.write(formatSarif(findings, version));
     else console.log(formatFindings(findings));
     // exitCode (not process.exit) so piped stdout flushes completely
     process.exitCode = shouldFail(findings, args.failOn ?? config.failOn ?? 'error') ? 1 : 0;

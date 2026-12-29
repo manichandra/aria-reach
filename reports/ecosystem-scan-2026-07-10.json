@@ -1,0 +1,350 @@
+{
+  "date": "2026-07-10",
+  "aHat": 0.1,
+  "results": [
+    {
+      "eco": "angular",
+      "pkg": "primeng",
+      "repo": "https://github.com/primefaces/primeng",
+      "branch": "master",
+      "scannedPath": "./packages/primeng/src",
+      "weeklyDownloads": 790729,
+      "lri": 79073,
+      "total": 144,
+      "files": 41,
+      "bySeverity": {
+        "warning": 144
+      },
+      "byClass": {
+        "I": 142,
+        "III": 1,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (142)",
+        "haspopup-missing-aria-expanded (1)",
+        "assertive-live-region-review (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "@angular/material",
+      "repo": "https://github.com/angular/components",
+      "branch": "main",
+      "scannedPath": "./src/material",
+      "weeklyDownloads": 2322918,
+      "lri": 232292,
+      "total": 11,
+      "files": 8,
+      "bySeverity": {
+        "warning": 10,
+        "error": 1
+      },
+      "byClass": {
+        "I": 10,
+        "III": 1
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (7)",
+        "svg-decorative-aria-hidden (3)",
+        "aria-pressed-in-selection-context (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "ng-zorro-antd",
+      "repo": "https://github.com/NG-ZORRO/ng-zorro-antd",
+      "branch": "master",
+      "scannedPath": "./components",
+      "weeklyDownloads": 184953,
+      "lri": 18495,
+      "total": 16,
+      "files": 13,
+      "bySeverity": {
+        "warning": 15,
+        "info": 1
+      },
+      "byClass": {
+        "I": 15,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (14)",
+        "assertive-live-region-review (1)",
+        "decorative-separator-aria-hidden (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "@ng-bootstrap/ng-bootstrap",
+      "repo": "https://github.com/ng-bootstrap/ng-bootstrap",
+      "branch": "master",
+      "scannedPath": "./src",
+      "weeklyDownloads": 677994,
+      "lri": 67799,
+      "total": 1,
+      "files": 1,
+      "bySeverity": {
+        "error": 1
+      },
+      "byClass": {
+        "III": 1
+      },
+      "topRules": [
+        "option-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "ngx-bootstrap",
+      "repo": "https://github.com/valor-software/ngx-bootstrap",
+      "branch": "development",
+      "scannedPath": "./src",
+      "weeklyDownloads": 333375,
+      "lri": 33338,
+      "total": 2,
+      "files": 2,
+      "bySeverity": {
+        "info": 1,
+        "error": 1
+      },
+      "byClass": {
+        "II": 1,
+        "III": 1
+      },
+      "topRules": [
+        "assertive-live-region-review (1)",
+        "option-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "@nebular/theme",
+      "repo": "https://github.com/akveo/nebular",
+      "branch": "master",
+      "scannedPath": "./src/framework/theme",
+      "weeklyDownloads": 26887,
+      "lri": 2689,
+      "total": 0,
+      "files": 0,
+      "bySeverity": {},
+      "byClass": {},
+      "topRules": []
+    },
+    {
+      "eco": "angular",
+      "pkg": "@taiga-ui/core",
+      "repo": "https://github.com/taiga-family/taiga-ui",
+      "branch": "main",
+      "scannedPath": "./projects/core",
+      "weeklyDownloads": 19128,
+      "lri": 1913,
+      "total": 1,
+      "files": 1,
+      "bySeverity": {
+        "warning": 1
+      },
+      "byClass": {
+        "I": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "@clr/angular",
+      "repo": "https://github.com/vmware-clarity/ng-clarity",
+      "branch": "main",
+      "scannedPath": "./projects/angular",
+      "weeklyDownloads": 22022,
+      "lri": 2202,
+      "total": 8,
+      "files": 5,
+      "bySeverity": {
+        "warning": 8
+      },
+      "byClass": {
+        "I": 8
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (8)"
+      ]
+    },
+    {
+      "eco": "react",
+      "pkg": "antd",
+      "repo": "https://github.com/ant-design/ant-design",
+      "branch": "master",
+      "scannedPath": "./components",
+      "weeklyDownloads": 3278689,
+      "lri": 327869,
+      "total": 2,
+      "files": 2,
+      "bySeverity": {
+        "info": 1,
+        "warning": 1
+      },
+      "byClass": {
+        "II": 1,
+        "I": 1
+      },
+      "topRules": [
+        "assertive-live-region-review (1)",
+        "svg-decorative-aria-hidden (1)"
+      ]
+    },
+    {
+      "eco": "react",
+      "pkg": "@chakra-ui/react",
+      "repo": "https://github.com/chakra-ui/chakra-ui",
+      "branch": "main",
+      "scannedPath": "./packages/react/src",
+      "weeklyDownloads": 1616212,
+      "lri": 161621,
+      "total": 0,
+      "files": 0,
+      "bySeverity": {},
+      "byClass": {},
+      "topRules": []
+    },
+    {
+      "eco": "react",
+      "pkg": "@mantine/core",
+      "repo": "https://github.com/mantinedev/mantine",
+      "branch": "master",
+      "scannedPath": "./packages/@mantine/core/src",
+      "weeklyDownloads": 1850719,
+      "lri": 185072,
+      "total": 6,
+      "files": 3,
+      "bySeverity": {
+        "warning": 6
+      },
+      "byClass": {
+        "I": 6
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (3)",
+        "decorative-separator-aria-hidden (3)"
+      ]
+    },
+    {
+      "eco": "react",
+      "pkg": "react-bootstrap",
+      "repo": "https://github.com/react-bootstrap/react-bootstrap",
+      "branch": "master",
+      "scannedPath": "./src",
+      "weeklyDownloads": 1415227,
+      "lri": 141523,
+      "total": 2,
+      "files": 2,
+      "bySeverity": {
+        "info": 1,
+        "warning": 1
+      },
+      "byClass": {
+        "II": 2
+      },
+      "topRules": [
+        "assertive-live-region-review (2)"
+      ]
+    },
+    {
+      "eco": "vue",
+      "pkg": "element-plus",
+      "repo": "https://github.com/element-plus/element-plus",
+      "branch": "dev",
+      "scannedPath": "./packages/components",
+      "weeklyDownloads": 607106,
+      "lri": 60711,
+      "total": 9,
+      "files": 8,
+      "bySeverity": {
+        "info": 3,
+        "warning": 6
+      },
+      "byClass": {
+        "II": 3,
+        "I": 6
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (6)",
+        "assertive-live-region-review (3)"
+      ]
+    },
+    {
+      "eco": "vue",
+      "pkg": "primevue",
+      "repo": "https://github.com/primefaces/primevue",
+      "branch": "master",
+      "scannedPath": "./packages/primevue/src",
+      "weeklyDownloads": 635423,
+      "lri": 63542,
+      "total": 5,
+      "files": 5,
+      "bySeverity": {
+        "warning": 4,
+        "error": 1
+      },
+      "byClass": {
+        "II": 3,
+        "III": 1,
+        "I": 1
+      },
+      "topRules": [
+        "assertive-live-region-review (3)",
+        "option-missing-aria-selected (1)",
+        "svg-decorative-aria-hidden (1)"
+      ]
+    },
+    {
+      "eco": "svelte",
+      "pkg": "carbon-components-svelte",
+      "repo": "https://github.com/carbon-design-system/carbon-components-svelte",
+      "branch": "master",
+      "scannedPath": "./src",
+      "weeklyDownloads": 19836,
+      "lri": 1984,
+      "total": 7,
+      "files": 4,
+      "bySeverity": {
+        "warning": 7
+      },
+      "byClass": {
+        "II": 1,
+        "I": 5,
+        "III": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (5)",
+        "assertive-live-region-review (1)",
+        "haspopup-missing-aria-expanded (1)"
+      ]
+    },
+    {
+      "eco": "svelte",
+      "pkg": "flowbite-svelte",
+      "repo": "https://github.com/themesberg/flowbite-svelte",
+      "branch": "main",
+      "scannedPath": "./src/lib",
+      "weeklyDownloads": 67437,
+      "lri": 6744,
+      "total": 20,
+      "files": 11,
+      "bySeverity": {
+        "info": 3,
+        "warning": 17
+      },
+      "byClass": {
+        "II": 3,
+        "I": 17
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (16)",
+        "assertive-live-region-review (3)",
+        "decorative-separator-aria-hidden (1)"
+      ]
+    }
+  ]
+}

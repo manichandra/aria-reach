@@ -1,0 +1,33 @@
+{
+  "date": "2026-07-17",
+  "aHat": 0.1,
+  "results": [
+    {
+      "eco": "angular",
+      "pkg": "@openng/optimus-ui",
+      "repo": "https://github.com/openng-org/optimus-ui",
+      "branch": "main",
+      "sha": "d2b7393cf99d07a55ae4bc1424dfc84ee71cb738",
+      "scannedPath": "./packages/optimus-ui/src",
+      "scannedFiles": 691,
+      "scanDurationMs": 608,
+      "weeklyDownloads": null,
+      "lri": null,
+      "total": 144,
+      "affectedFiles": 41,
+      "bySeverity": {
+        "warning": 144
+      },
+      "byClass": {
+        "I": 142,
+        "III": 1,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (142)",
+        "haspopup-missing-aria-expanded (1)",
+        "assertive-live-region-review (1)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "generatedAt": "2026-12-23T06:48:51.289Z",
+  "scanner": {
+    "name": "aria-reach",
+    "version": "0.2.0",
+    "rules": [
+      {
+        "id": "decorative-separator-aria-hidden",
+        "cls": "I",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "svg-decorative-aria-hidden",
+        "cls": "I",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "assertive-live-region-review",
+        "cls": "II",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "listbox-missing-options",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "option-missing-aria-selected",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "aria-pressed-in-selection-context",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "haspopup-missing-aria-expanded",
+        "cls": "III",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "ngsubmit-await-async-validators",
+        "cls": "IV",
+        "defaultSeverity": "info"
+      },
+      {
+        "id": "required-aria-state",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "tab-missing-aria-selected",
+        "cls": "III",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "required-owned-elements",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "role-accessible-name-missing",
+        "cls": "III",
+        "defaultSeverity": "warning"
+      },
+      {
+        "id": "control-name-missing",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "aria-hidden-focusable",
+        "cls": "I",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "invalid-aria-attribute",
+        "cls": "III",
+        "defaultSeverity": "error"
+      },
+      {
+        "id": "invalid-role",
+        "cls": "III",
+        "defaultSeverity": "warning"
+      }
+    ]
+  },
+  "aHat": 0.1,
+  "results": [
+    {
+      "eco": "angular",
+      "pkg": "@openng/optimus-ui",
+      "repo": "https://github.com/openng-org/optimus-ui",
+      "branch": "main",
+      "sha": "f064076596399d1e6d9fc372d9a78fff428f4776",
+      "scannedPath": "./packages/optimus-ui/src",
+      "scannedFiles": 691,
+      "scanDurationMs": 208,
+      "weeklyDownloads": 92927,
+      "lri": 9293,
+      "total": 152,
+      "affectedFiles": 42,
+      "bySeverity": {
+        "warning": 151,
+        "error": 1
+      },
+      "byClass": {
+        "III": 9,
+        "I": 142,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (142)",
+        "role-accessible-name-missing (7)",
+        "required-owned-elements (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "primeng",
+      "repo": "https://github.com/primefaces/primeng",
+      "branch": "master",
+      "sha": "5c6d5546288e0c6c207dbbcca20fb1b997a565a8",
+      "scannedPath": "./packages/primeng/src",
+      "scannedFiles": 691,
+      "scanDurationMs": 193,
+      "weeklyDownloads": 912431,
+      "lri": 91243,
+      "total": 152,
+      "affectedFiles": 42,
+      "bySeverity": {
+        "warning": 151,
+        "error": 1
+      },
+      "byClass": {
+        "III": 9,
+        "I": 142,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (142)",
+        "role-accessible-name-missing (7)",
+        "required-owned-elements (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "@angular/material",
+      "repo": "https://github.com/angular/components",
+      "branch": "main",
+      "sha": "bface87b1754ae2c15c03d149b52992b6a3cf5cb",
+      "scannedPath": "./src/material",
+      "scannedFiles": 602,
+      "scanDurationMs": 108,
+      "weeklyDownloads": 3462147,
+      "lri": 346215,
+      "total": 14,
+      "affectedFiles": 8,
+      "bySeverity": {
+        "warning": 13,
+        "error": 1
+      },
+      "byClass": {
+        "I": 10,
+        "III": 4
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (7)",
+        "svg-decorative-aria-hidden (3)",
+        "role-accessible-name-missing (3)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "ng-zorro-antd",
+      "repo": "https://github.com/NG-ZORRO/ng-zorro-antd",
+      "branch": "master",
+      "sha": "01d9ee4500cc3870b76c3530243947c072d6cc11",
+      "scannedPath": "./components",
+      "scannedFiles": 1626,
+      "scanDurationMs": 267,
+      "weeklyDownloads": 223025,
+      "lri": 22303,
+      "total": 24,
+      "affectedFiles": 19,
+      "bySeverity": {
+        "error": 3,
+        "warning": 20,
+        "info": 1
+      },
+      "byClass": {
+        "III": 6,
+        "I": 17,
+        "II": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (14)",
+        "role-accessible-name-missing (4)",
+        "aria-hidden-focusable (2)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "@ng-bootstrap/ng-bootstrap",
+      "repo": "https://github.com/ng-bootstrap/ng-bootstrap",
+      "branch": "master",
+      "sha": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+      "scannedPath": "./src",
+      "scannedFiles": 156,
+      "scanDurationMs": 20,
+      "weeklyDownloads": 817320,
+      "lri": 81732,
+      "total": 1,
+      "affectedFiles": 1,
+      "bySeverity": {
+        "error": 1
+      },
+      "byClass": {
+        "III": 1
+      },
+      "topRules": [
+        "option-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "ngx-bootstrap",
+      "repo": "https://github.com/valor-software/ngx-bootstrap",
+      "branch": "development",
+      "sha": "463f2886fd39a46a2f42c555ca93c3866072a277",
+      "scannedPath": "./src",
+      "scannedFiles": 467,
+      "scanDurationMs": 55,
+      "weeklyDownloads": 446649,
+      "lri": 44665,
+      "total": 12,
+      "affectedFiles": 7,
+      "bySeverity": {
+        "warning": 4,
+        "info": 1,
+        "error": 7
+      },
+      "byClass": {
+        "III": 11,
+        "II": 1
+      },
+      "topRules": [
+        "control-name-missing (7)",
+        "role-accessible-name-missing (3)",
+        "tab-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "@nebular/theme",
+      "repo": "https://github.com/akveo/nebular",
+      "branch": "master",
+      "sha": "060955469f72364b4c06d556b9cd206f238665f2",
+      "scannedPath": "./src/framework/theme",
+      "scannedFiles": 273,
+      "scanDurationMs": 38,
+      "weeklyDownloads": 29904,
+      "lri": 2990,
+      "total": 0,
+      "affectedFiles": 0,
+      "bySeverity": {},
+      "byClass": {},
+      "topRules": []
+    },
+    {
+      "eco": "angular",
+      "pkg": "@taiga-ui/core",
+      "repo": "https://github.com/taiga-family/taiga-ui",
+      "branch": "main",
+      "sha": "2a5a54e8969af3952b5f53604a24d5b6902888da",
+      "scannedPath": "./projects/core",
+      "scannedFiles": 263,
+      "scanDurationMs": 32,
+      "weeklyDownloads": 48238,
+      "lri": 4824,
+      "total": 1,
+      "affectedFiles": 1,
+      "bySeverity": {
+        "warning": 1
+      },
+      "byClass": {
+        "I": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (1)"
+      ]
+    },
+    {
+      "eco": "angular",
+      "pkg": "@clr/angular",
+      "repo": "https://github.com/vmware-clarity/ng-clarity",
+      "branch": "main",
+      "sha": "a4f4f48f4cdf0e95a1761620cabac8dc5e72f87a",
+      "scannedPath": "./projects/angular",
+      "scannedFiles": 1069,
+      "scanDurationMs": 111,
+      "weeklyDownloads": 36319,
+      "lri": 3632,
+      "total": 11,
+      "affectedFiles": 7,
+      "bySeverity": {
+        "warning": 11
+      },
+      "byClass": {
+        "I": 10,
+        "III": 1
+      },
+      "topRules": [
+        "decorative-separator-aria-hidden (10)",
+        "role-accessible-name-missing (1)"
+      ]
+    },
+    {
+      "eco": "react",
+      "pkg": "antd",
+      "repo": "https://github.com/ant-design/ant-design",
+      "branch": "master",
+      "sha": "a7d961f90038b1f89926ebf33cac43eb0590a3ee",
+      "scannedPath": "./components",
+      "scannedFiles": 2152,
+      "scanDurationMs": 901,
+      "weeklyDownloads": 5820893,
+      "lri": 582089,
+      "total": 5,
+      "affectedFiles": 3,
+      "bySeverity": {
+        "info": 1,
+        "warning": 4
+      },
+      "byClass": {
+        "II": 1,
+        "I": 2,
+        "III": 2
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (2)",
+        "role-accessible-name-missing (2)",
+        "assertive-live-region-review (1)"
+      ]
+    },
+    {
+      "eco": "react",
+      "pkg": "@chakra-ui/react",
+      "repo": "https://github.com/chakra-ui/chakra-ui",
+      "branch": "main",
+      "sha": "da2c1080b6d69427045446517d6a9490983b7d91",
+      "scannedPath": "./packages/react/src",
+      "scannedFiles": 513,
+      "scanDurationMs": 111,
+      "weeklyDownloads": 2510636,
+      "lri": 251064,
+      "total": 0,
+      "affectedFiles": 0,
+      "bySeverity": {},
+      "byClass": {},
+      "topRules": []
+    },
+    {
+      "eco": "react",
+      "pkg": "@mantine/core",
+      "repo": "https://github.com/mantinedev/mantine",
+      "branch": "master",
+      "sha": "d0a9be1a2237bc96d855eb1cc611716b1b3415e9",
+      "scannedPath": "./packages/@mantine/core/src",
+      "scannedFiles": 989,
+      "scanDurationMs": 375,
+      "weeklyDownloads": 4542374,
+      "lri": 454237,
+      "total": 3,
+      "affectedFiles": 3,
+      "bySeverity": {
+        "warning": 3
+      },
+      "byClass": {
+        "I": 2,
+        "III": 1
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (2)",
+        "role-accessible-name-missing (1)"
+      ]
+    },
+    {
+      "eco": "react",
+      "pkg": "react-bootstrap",
+      "repo": "https://github.com/react-bootstrap/react-bootstrap",
+      "branch": "master",
+      "sha": "d5ebc9cf46b55f9383368c494d7902e707026e20",
+      "scannedPath": "./src",
+      "scannedFiles": 148,
+      "scanDurationMs": 39,
+      "weeklyDownloads": 1793451,
+      "lri": 179345,
+      "total": 2,
+      "affectedFiles": 2,
+      "bySeverity": {
+        "info": 1,
+        "warning": 1
+      },
+      "byClass": {
+        "II": 2
+      },
+      "topRules": [
+        "assertive-live-region-review (2)"
+      ]
+    },
+    {
+      "eco": "react",
+      "pkg": "@mui/material",
+      "repo": "https://github.com/mui/material-ui",
+      "branch": "master",
+      "sha": "e4e0f5a9d7041525049ea723eb987f80589cfe74",
+      "scannedPath": "./packages/mui-material/src",
+      "scannedFiles": 666,
+      "scanDurationMs": 255,
+      "weeklyDownloads": 15449671,
+      "lri": 1544967,
+      "total": 0,
+      "affectedFiles": 0,
+      "bySeverity": {},
+      "byClass": {},
+      "topRules": []
+    },
+    {
+      "eco": "react",
+      "pkg": "@headlessui/react",
+      "repo": "https://github.com/tailwindlabs/headlessui",
+      "branch": "main",
+      "sha": "eea57cf46fd6767ed1059012f7073b88eb159fba",
+      "scannedPath": "./packages/@headlessui-react/src",
+      "scannedFiles": 170,
+      "scanDurationMs": 77,
+      "weeklyDownloads": 9972702,
+      "lri": 997270,
+      "total": 0,
+      "affectedFiles": 0,
+      "bySeverity": {},
+      "byClass": {},
+      "topRules": []
+    },
+    {
+      "eco": "react",
+      "pkg": "react-aria-components",
+      "repo": "https://github.com/adobe/react-spectrum",
+      "branch": "main",
+      "sha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+      "scannedPath": "./packages/react-aria-components/src",
+      "scannedFiles": 74,
+      "scanDurationMs": 124,
+      "weeklyDownloads": 8831148,
+      "lri": 883115,
+      "total": 1,
+      "affectedFiles": 1,
+      "bySeverity": {
+        "error": 1
+      },
+      "byClass": {
+        "III": 1
+      },
+      "topRules": [
+        "option-missing-aria-selected (1)"
+      ]
+    },
+    {
+      "eco": "react",
+      "pkg": "radix-ui",
+      "repo": "https://github.com/radix-ui/primitives",
+      "branch": "main",
+      "sha": "1f2d5fa3d4c75b41cbde50f7b54746fde9af5a92",
+      "scannedPath": "./packages/react",
+      "scannedFiles": 161,
+      "scanDurationMs": 136,
+      "weeklyDownloads": 31460533,
+      "lri": 3146053,
+      "total": 0,
+      "affectedFiles": 0,
+      "bySeverity": {},
+      "byClass": {},
+      "topRules": []
+    },
+    {
+      "eco": "react",
+      "pkg": "shadcn",
+      "repo": "https://github.com/shadcn-ui/ui",
+      "branch": "main",
+      "sha": "b37b8de86abf8da35698ac8a0249118959330ed6",
+      "scannedPath": "./apps/v4/registry/new-york-v4/ui",
+      "scannedFiles": 62,
+      "scanDurationMs": 21,
+      "weeklyDownloads": 18660440,
+      "lri": 1866044,
+      "total": 3,
+      "affectedFiles": 3,
+      "bySeverity": {
+        "info": 2,
+        "warning": 1
+      },
+      "byClass": {
+        "II": 2,
+        "I": 1
+      },
+      "topRules": [
+        "assertive-live-region-review (2)",
+        "decorative-separator-aria-hidden (1)"
+      ]
+    },
+    {
+      "eco": "web-components",
+      "pkg": "@ionic/core",
+      "repo": "https://github.com/ionic-team/ionic-framework",
+      "branch": "main",
+      "sha": "758061d1cf15e056086bcaced72f0d2e2250ce5e",
+      "scannedPath": "./core/src/components",
+      "scannedFiles": 990,
+      "scanDurationMs": 663,
+      "weeklyDownloads": 702114,
+      "lri": 70211,
+      "total": 14,
+      "affectedFiles": 11,
+      "bySeverity": {
+        "warning": 6,
+        "info": 7,
+        "error": 1
+      },
+      "byClass": {
+        "I": 6,
+        "II": 7,
+        "III": 1
+      },
+      "topRules": [
+        "assertive-live-region-review (7)",
+        "decorative-separator-aria-hidden (4)",
+        "svg-decorative-aria-hidden (2)"
+      ]
+    },
+    {
+      "eco": "vue",
+      "pkg": "vuetify",
+      "repo": "https://github.com/vuetifyjs/vuetify",
+      "branch": "master",
+      "sha": "9b8071f9f0e934844add70c9913f964ad38aa5d4",
+      "scannedPath": "./packages/vuetify/src/components",
+      "scannedFiles": 438,
+      "scanDurationMs": 240,
+      "weeklyDownloads": 1500644,
+      "lri": 150064,
+      "total": 15,
+      "affectedFiles": 14,
+      "bySeverity": {
+        "info": 3,
+        "warning": 11,
+        "error": 1
+      },
+      "byClass": {
+        "II": 3,
+        "I": 12
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (7)",
+        "decorative-separator-aria-hidden (4)",
+        "assertive-live-region-review (3)"
+      ]
+    },
+    {
+      "eco": "vue",
+      "pkg": "element-plus",
+      "repo": "https://github.com/element-plus/element-plus",
+      "branch": "dev",
+      "sha": "2d4feb2952e68bc07a2a109fdda0ab3f2ff47b07",
+      "scannedPath": "./packages/components",
+      "scannedFiles": 950,
+      "scanDurationMs": 130,
+      "weeklyDownloads": 952288,
+      "lri": 95229,
+      "total": 16,
+      "affectedFiles": 13,
+      "bySeverity": {
+        "info": 4,
+        "warning": 12
+      },
+      "byClass": {
+        "II": 4,
+        "I": 6,
+        "III": 6
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (6)",
+        "assertive-live-region-review (4)",
+        "invalid-role (3)"
+      ]
+    },
+    {
+      "eco": "vue",
+      "pkg": "primevue",
+      "repo": "https://github.com/primefaces/primevue",
+      "branch": "master",
+      "sha": "9e17144e9e37bcdb8343f4b25d6a2bb521e64165",
+      "scannedPath": "./packages/primevue/src",
+      "scannedFiles": 440,
+      "scanDurationMs": 78,
+      "weeklyDownloads": 1178740,
+      "lri": 117874,
+      "total": 3,
+      "affectedFiles": 3,
+      "bySeverity": {
+        "warning": 3
+      },
+      "byClass": {
+        "II": 3
+      },
+      "topRules": [
+        "assertive-live-region-review (3)"
+      ]
+    },
+    {
+      "eco": "svelte",
+      "pkg": "carbon-components-svelte",
+      "repo": "https://github.com/carbon-design-system/carbon-components-svelte",
+      "branch": "master",
+      "sha": "2f652eca56944ca1d7e9d8e7b5c40ffd63447e9f",
+      "scannedPath": "./src",
+      "scannedFiles": 845,
+      "scanDurationMs": 306,
+      "weeklyDownloads": 32944,
+      "lri": 3294,
+      "total": 46,
+      "affectedFiles": 35,
+      "bySeverity": {
+        "info": 36,
+        "error": 3,
+        "warning": 7
+      },
+      "byClass": {
+        "II": 36,
+        "III": 4,
+        "I": 6
+      },
+      "topRules": [
+        "assertive-live-region-review (36)",
+        "svg-decorative-aria-hidden (6)",
+        "control-name-missing (3)"
+      ]
+    },
+    {
+      "eco": "svelte",
+      "pkg": "flowbite-svelte",
+      "repo": "https://github.com/themesberg/flowbite-svelte",
+      "branch": "main",
+      "sha": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+      "scannedPath": "./src/lib",
+      "scannedFiles": 359,
+      "scanDurationMs": 72,
+      "weeklyDownloads": 112314,
+      "lri": 11231,
+      "total": 22,
+      "affectedFiles": 13,
+      "bySeverity": {
+        "info": 3,
+        "warning": 19
+      },
+      "byClass": {
+        "II": 3,
+        "I": 17,
+        "III": 2
+      },
+      "topRules": [
+        "svg-decorative-aria-hidden (16)",
+        "assertive-live-region-review (3)",
+        "role-accessible-name-missing (2)"
+      ]
+    }
+  ]
+}

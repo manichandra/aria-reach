@@ -15,8 +15,10 @@ const pressed = true;
     <div>Serif</div>
   </div>
   <div role="option">Monospace</div>
-  <div role="grid">
-    <button :aria-pressed="pressed">15</button>
+  <div role="grid" aria-label="June 2026">
+    <div role="row">
+      <button :aria-pressed="pressed">15</button>
+    </div>
   </div>
   <button aria-haspopup="listbox">Font</button>
 </template>

@@ -1,6 +1,6 @@
 {
   "name": "aria-reach",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A static and runtime accessibility analyzer that detects ARIA anti-patterns in shared web component libraries and ranks them by downstream reach (Library Reach Index), so teams fix the issues affecting the most assistive-technology users first. Aids WCAG 2.1 and Section 508 accessibility review; reference implementation of the four-class ARIA anti-pattern taxonomy.",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,8 @@
   },
   "homepage": "https://github.com/manichandra/aria-reach#readme",
   "bin": {
-    "aria-reach": "dist/cli.js"
+    "aria-reach": "dist/cli.js",
+    "aria-reach-mcp": "dist/mcp.js"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -58,6 +59,9 @@
     "static-analysis",
     "angular",
     "component-library",
-    "screen-reader"
+    "screen-reader",
+    "sarif",
+    "mcp",
+    "model-context-protocol"
   ]
 }
