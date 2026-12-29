@@ -57,8 +57,6 @@ const SEPARATOR_GLYPHS = new Set([
   '-', '–', '—', '::', '→', '←', '▸', '▶', '➤', '〉', '⟩',
 ]);
 
-const SEPARATOR_CLASS_HINT = /(separator|divider|chevron|caret)/i;
-
 const SELECTION_CONTAINER_ROLES = new Set([
   'grid', 'treegrid', 'listbox', 'tablist', 'tree', 'gridcell', 'row',
 ]);
@@ -101,7 +99,10 @@ function isInCode(el: ScannableElement): boolean {
 
 /**
  * Class I — Decorative Noise Injection.
- * Separator glyphs / decorative elements exposed to the accessibility tree.
+ * Separator glyphs exposed to the accessibility tree. Only a visible glyph
+ * counts: an empty element named "divider" is drawn with CSS and has nothing to
+ * announce, and a class name alone also matches wrappers around real content.
+ * Glyphs added through CSS ::before/::after are not detected.
  * Case study: PrimeNG breadcrumb separators (primefaces/primeng#19568).
  */
 const decorativeSeparator: Rule = {
@@ -118,19 +119,11 @@ const decorativeSeparator: Rule = {
 
     const text = el.text().trim();
     const isLeaf = el.children.length === 0;
-    if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text) && !isInCode(el)) {
+    if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && !el.dynamicText && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text) && !isInCode(el)) {
       return {
         message:
           `Decorative separator "${text}" is exposed to the accessibility tree and will be announced by screen readers. ` +
           `Add aria-hidden="true" (WCAG SC 1.1.1; Class I — Decorative Noise Injection).`,
-      };
-    }
-    if (text.length === 0 && SEPARATOR_CLASS_HINT.test(el.staticValue('class') ?? '')) {
-      return {
-        severity: 'warning',
-        message:
-          `Element class suggests a decorative separator but it is not hidden from assistive technology. ` +
-          `If purely decorative, add aria-hidden="true" (Class I — Decorative Noise Injection).`,
       };
     }
     return null;
@@ -161,6 +154,23 @@ const svgDecorative: Rule = {
   },
 };
 
+const ERROR_HINT = /error|invalid|validat/i;
+const GENERAL_MESSAGE_HINT = /toast|snack|notif|banner|alert/i;
+
+/**
+ * True when the element's own id, class or data-slot says it holds an error
+ * message, for which an immediate announcement is appropriate. General message
+ * widgets stay in scope even when styled as errors ("toast toast-error").
+ * A class expression counts only as a bare name: in a conditional such as
+ * `isError && 'msg--error'`, the error styling is just one variant.
+ */
+function isErrorMessage(el: ScannableElement): boolean {
+  const raw = (el.rawValue('class') ?? '').trim();
+  const classHint = el.staticValue('class') ?? (/^[\w$.]+$/.test(raw) ? raw : '');
+  const hint = `${el.rawValue('id') ?? ''} ${el.rawValue('data-slot') ?? ''} ${classHint}`;
+  return ERROR_HINT.test(hint) && !GENERAL_MESSAGE_HINT.test(hint);
+}
+
 /**
  * Class II — Live Region Urgency Miscalibration.
  * Case study: Video.js description tracks assertive -> polite (videojs/video.js#9178).
@@ -170,6 +180,7 @@ const assertiveLiveRegion: Rule = {
   cls: 'II',
   defaultSeverity: 'warning',
   check(el) {
+    if (isErrorMessage(el)) return null;
     if ((el.staticValue('aria-live') ?? '').toLowerCase() === 'assertive') {
       return {
         message:

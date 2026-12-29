@@ -5,8 +5,9 @@ import { EXPR_MARKER } from './template.js';
  * can parse faithfully, preserving line numbers.
  *
  *  - <script>/<style> block *contents* are blanked (newlines kept).
- *  - In-tag `attr={expr}` becomes `attr="⁢expr⁢"` (EXPR_MARKER), which
+ *  - In-tag `attr={expr}` becomes `attr="<EXPR_MARKER>"`, which
  *    ElementInfo.addAttr classifies as a binding — present, value unknowable.
+ *    A bare name (`{errorId}`) keeps its text after the marker.
  *  - In-tag `{...rest}` spreads become `data-aria-reach-spread` (ElementInfo
  *    spread flag is set by parseTemplate consumers via that attribute name —
  *    see scanner.ts).
@@ -113,8 +114,9 @@ export function preprocessSvelte(source: string): string {
         if (inner.startsWith('...')) {
           tagText += fit(SPREAD_ATTR);
         } else if (tagText.endsWith('=')) {
-          // attr={expr}
-          tagText += fit(`"${EXPR_MARKER}"`);
+          // attr={expr}. A bare name is kept (unquoted, so it still fits the
+          // original width) because rules read hints from it, e.g. id={errorId}.
+          tagText += fit(/^[\w$.]+$/.test(inner) ? `${EXPR_MARKER}${inner}` : `"${EXPR_MARKER}"`);
         } else if (/^[A-Za-z][\w-]*$/.test(inner)) {
           // shorthand {name}
           tagText += fit(`${inner.toLowerCase()}="${EXPR_MARKER}"`);

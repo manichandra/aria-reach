@@ -24352,7 +24352,7 @@ var ElementInfo = class {
   }
   /** Value as written — static literal or binding expression — if present. */
   rawValue(name) {
-    return this.attrs.get(name.toLowerCase())?.[0]?.value;
+    return this.attrs.get(name.toLowerCase())?.[0]?.value.replace(EXPR_MARKER, "");
   }
   /** Concatenated text content of this element and its descendants. */
   text() {
@@ -24644,7 +24644,7 @@ function preprocessSvelte(source) {
         if (inner.startsWith("...")) {
           tagText += fit(SPREAD_ATTR);
         } else if (tagText.endsWith("=")) {
-          tagText += fit(`"${EXPR_MARKER}"`);
+          tagText += fit(/^[\w$.]+$/.test(inner) ? `${EXPR_MARKER}${inner}` : `"${EXPR_MARKER}"`);
         } else if (/^[A-Za-z][\w-]*$/.test(inner)) {
           tagText += fit(`${inner.toLowerCase()}="${EXPR_MARKER}"`);
         } else {
@@ -24954,7 +24954,6 @@ var SEPARATOR_GLYPHS = /* @__PURE__ */ new Set([
   "\u3009",
   "\u27E9"
 ]);
-var SEPARATOR_CLASS_HINT = /(separator|divider|chevron|caret)/i;
 var SELECTION_CONTAINER_ROLES = /* @__PURE__ */ new Set([
   "grid",
   "treegrid",
@@ -25000,15 +24999,9 @@ var decorativeSeparator = {
     if (hasInteractiveAncestor(el)) return null;
     const text = el.text().trim();
     const isLeaf = el.children.length === 0;
-    if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text) && !isInCode(el)) {
+    if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && !el.dynamicText && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text) && !isInCode(el)) {
       return {
         message: `Decorative separator "${text}" is exposed to the accessibility tree and will be announced by screen readers. Add aria-hidden="true" (WCAG SC 1.1.1; Class I \u2014 Decorative Noise Injection).`
-      };
-    }
-    if (text.length === 0 && SEPARATOR_CLASS_HINT.test(el.staticValue("class") ?? "")) {
-      return {
-        severity: "warning",
-        message: `Element class suggests a decorative separator but it is not hidden from assistive technology. If purely decorative, add aria-hidden="true" (Class I \u2014 Decorative Noise Injection).`
       };
     }
     return null;
@@ -25029,11 +25022,20 @@ var svgDecorative = {
     };
   }
 };
+var ERROR_HINT = /error|invalid|validat/i;
+var GENERAL_MESSAGE_HINT = /toast|snack|notif|banner|alert/i;
+function isErrorMessage(el) {
+  const raw = (el.rawValue("class") ?? "").trim();
+  const classHint = el.staticValue("class") ?? (/^[\w$.]+$/.test(raw) ? raw : "");
+  const hint = `${el.rawValue("id") ?? ""} ${el.rawValue("data-slot") ?? ""} ${classHint}`;
+  return ERROR_HINT.test(hint) && !GENERAL_MESSAGE_HINT.test(hint);
+}
 var assertiveLiveRegion = {
   id: "assertive-live-region-review",
   cls: "II",
   defaultSeverity: "warning",
   check(el) {
+    if (isErrorMessage(el)) return null;
     if ((el.staticValue("aria-live") ?? "").toLowerCase() === "assertive") {
       return {
         message: `aria-live="assertive" interrupts ongoing screen reader speech. Reserve assertive for time-critical alerts; use "polite" for informational updates (WCAG SC 4.1.3; Class II \u2014 Live Region Urgency Miscalibration).`

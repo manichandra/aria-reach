@@ -166,7 +166,7 @@ export class ElementInfo {
 
   /** Value as written — static literal or binding expression — if present. */
   rawValue(name: string): string | undefined {
-    return this.attrs.get(name.toLowerCase())?.[0]?.value;
+    return this.attrs.get(name.toLowerCase())?.[0]?.value.replace(EXPR_MARKER, '');
   }
 
   /** Concatenated text content of this element and its descendants. */
