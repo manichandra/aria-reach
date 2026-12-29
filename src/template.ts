@@ -208,6 +208,20 @@ export function parseTemplate(source: string): ElementInfo[] {
 
   const all: ElementInfo[] = [];
 
+  // parse5's own startLine/startCol drift on some inputs; its offsets do not.
+  const lineStarts = [0];
+  for (let i = source.indexOf('\n'); i !== -1; i = source.indexOf('\n', i + 1)) lineStarts.push(i + 1);
+  const position = (offset: number): { line: number; col: number } => {
+    let lo = 0;
+    let hi = lineStarts.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (lineStarts[mid] <= offset) lo = mid;
+      else hi = mid - 1;
+    }
+    return { line: lo + 1, col: offset - lineStarts[lo] + 1 };
+  };
+
   const visit = (node: P5Node, parent: ElementInfo | null): void => {
     if (isElement(node)) {
       const loc = node.sourceCodeLocation;
@@ -221,12 +235,8 @@ export function parseTemplate(source: string): ElementInfo[] {
         const kebab = written.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
         tag = kebab.includes('-') ? kebab : `${kebab}-cmp`;
       }
-      const el = new ElementInfo(
-        tag,
-        parent,
-        loc?.startLine ?? 0,
-        loc?.startCol ?? 0,
-      );
+      const at = start === undefined ? { line: 0, col: 0 } : position(start);
+      const el = new ElementInfo(tag, parent, at.line, at.col);
       for (const attr of node.attrs) el.addAttr(attr.name, attr.value);
       if (parent) parent.children.push(el);
       all.push(el);

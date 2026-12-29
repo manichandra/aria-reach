@@ -24381,6 +24381,18 @@ function parseTemplate(source) {
   const looksLikeDocument = /<\s*(!doctype|html|head|body)[\s>]/i.test(source);
   const root = looksLikeDocument ? parse(source, { sourceCodeLocationInfo: true }) : parseFragment(source, { sourceCodeLocationInfo: true });
   const all = [];
+  const lineStarts = [0];
+  for (let i = source.indexOf("\n"); i !== -1; i = source.indexOf("\n", i + 1)) lineStarts.push(i + 1);
+  const position = (offset) => {
+    let lo = 0;
+    let hi = lineStarts.length - 1;
+    while (lo < hi) {
+      const mid = lo + hi + 1 >> 1;
+      if (lineStarts[mid] <= offset) lo = mid;
+      else hi = mid - 1;
+    }
+    return { line: lo + 1, col: offset - lineStarts[lo] + 1 };
+  };
   const visit = (node, parent) => {
     if (isElement(node)) {
       const loc = node.sourceCodeLocation;
@@ -24391,12 +24403,8 @@ function parseTemplate(source) {
         const kebab = written.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
         tag = kebab.includes("-") ? kebab : `${kebab}-cmp`;
       }
-      const el = new ElementInfo(
-        tag,
-        parent,
-        loc?.startLine ?? 0,
-        loc?.startCol ?? 0
-      );
+      const at = start === void 0 ? { line: 0, col: 0 } : position(start);
+      const el = new ElementInfo(tag, parent, at.line, at.col);
       for (const attr of node.attrs) el.addAttr(attr.name, attr.value);
       if (parent) parent.children.push(el);
       all.push(el);
@@ -24632,7 +24640,7 @@ function preprocessSvelte(source) {
         }
         const inner = s.slice(j + 1, end).trim();
         const nl = blank(s.slice(j, end + 1));
-        const fit = (repl) => repl.length <= nl.length ? repl + nl.slice(repl.length) : repl + nl.replace(/[^\n]/g, "");
+        const fit = (repl) => repl + nl.slice(0, repl.length).replace(/[^\n]/g, "") + nl.slice(repl.length);
         if (inner.startsWith("...")) {
           tagText += fit(SPREAD_ATTR);
         } else if (tagText.endsWith("=")) {
@@ -24654,7 +24662,7 @@ function preprocessSvelte(source) {
       j++;
     }
     if (/\/>$/.test(tagText.trim()) && !VOID_TAGS.has(tagName.toLowerCase())) {
-      tagText = tagText.replace(/\s*\/>$/, `></${tagName}>`);
+      tagText = tagText.replace(/\/>$/, `></${tagName}>`);
     }
     out += tagText;
     i = j;
