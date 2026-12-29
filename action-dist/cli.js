@@ -24381,6 +24381,18 @@ function parseTemplate(source) {
   const looksLikeDocument = /<\s*(!doctype|html|head|body)[\s>]/i.test(source);
   const root = looksLikeDocument ? parse(source, { sourceCodeLocationInfo: true }) : parseFragment(source, { sourceCodeLocationInfo: true });
   const all = [];
+  const lineStarts = [0];
+  for (let i = source.indexOf("\n"); i !== -1; i = source.indexOf("\n", i + 1)) lineStarts.push(i + 1);
+  const position = (offset) => {
+    let lo = 0;
+    let hi = lineStarts.length - 1;
+    while (lo < hi) {
+      const mid = lo + hi + 1 >> 1;
+      if (lineStarts[mid] <= offset) lo = mid;
+      else hi = mid - 1;
+    }
+    return { line: lo + 1, col: offset - lineStarts[lo] + 1 };
+  };
   const visit = (node, parent) => {
     if (isElement(node)) {
       const loc = node.sourceCodeLocation;
@@ -24391,12 +24403,8 @@ function parseTemplate(source) {
         const kebab = written.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
         tag = kebab.includes("-") ? kebab : `${kebab}-cmp`;
       }
-      const el = new ElementInfo(
-        tag,
-        parent,
-        loc?.startLine ?? 0,
-        loc?.startCol ?? 0
-      );
+      const at = start === void 0 ? { line: 0, col: 0 } : position(start);
+      const el = new ElementInfo(tag, parent, at.line, at.col);
       for (const attr of node.attrs) el.addAttr(attr.name, attr.value);
       if (parent) parent.children.push(el);
       all.push(el);
@@ -24632,7 +24640,7 @@ function preprocessSvelte(source) {
         }
         const inner = s.slice(j + 1, end).trim();
         const nl = blank(s.slice(j, end + 1));
-        const fit = (repl) => repl.length <= nl.length ? repl + nl.slice(repl.length) : repl + nl.replace(/[^\n]/g, "");
+        const fit = (repl) => repl + nl.slice(0, repl.length).replace(/[^\n]/g, "") + nl.slice(repl.length);
         if (inner.startsWith("...")) {
           tagText += fit(SPREAD_ATTR);
         } else if (tagText.endsWith("=")) {
@@ -24654,7 +24662,7 @@ function preprocessSvelte(source) {
       j++;
     }
     if (/\/>$/.test(tagText.trim()) && !VOID_TAGS.has(tagName.toLowerCase())) {
-      tagText = tagText.replace(/\s*\/>$/, `></${tagName}>`);
+      tagText = tagText.replace(/\/>$/, `></${tagName}>`);
     }
     out += tagText;
     i = j;
@@ -24978,6 +24986,10 @@ function hasInteractiveAncestor(el) {
   return false;
 }
 var NON_OPTION_HINT = /(group|empty|message|chip|header|placeholder|no-?result|loading|separator|divider)/i;
+function isInCode(el) {
+  for (const a of el.ancestors()) if (["pre", "code", "samp", "kbd"].includes(a.tag)) return true;
+  return false;
+}
 var decorativeSeparator = {
   id: "decorative-separator-aria-hidden",
   cls: "I",
@@ -24988,7 +25000,7 @@ var decorativeSeparator = {
     if (hasInteractiveAncestor(el)) return null;
     const text = el.text().trim();
     const isLeaf = el.children.length === 0;
-    if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text)) {
+    if (isLeaf && TEXT_SEPARATOR_TAGS.has(el.tag) && text.length > 0 && text.length <= 3 && SEPARATOR_GLYPHS.has(text) && !isInCode(el)) {
       return {
         message: `Decorative separator "${text}" is exposed to the accessibility tree and will be announced by screen readers. Add aria-hidden="true" (WCAG SC 1.1.1; Class I \u2014 Decorative Noise Injection).`
       };
@@ -25119,7 +25131,7 @@ var ngSubmitAwaitAsyncValidators = {
     };
   }
 };
-var allRules = [
+var rules = [
   decorativeSeparator,
   svgDecorative,
   assertiveLiveRegion,
@@ -25130,6 +25142,17 @@ var allRules = [
   ngSubmitAwaitAsyncValidators,
   ...contractRules
 ];
+function isHiddenFromAt(el) {
+  if ((el.staticValue("aria-hidden") ?? "").toLowerCase() === "true") return true;
+  for (const a of el.ancestors()) if ((a.staticValue("aria-hidden") ?? "").toLowerCase() === "true") return true;
+  return false;
+}
+var allRules = rules.map(
+  (rule) => rule.id === "aria-hidden-focusable" ? rule : { ...rule, check: (el) => {
+    const result = rule.check(el);
+    return result && isHiddenFromAt(el) ? null : result;
+  } }
+);
 
 // src/scanner.ts
 var TEMPLATE_EXTENSIONS = /* @__PURE__ */ new Set([".html", ".htm"]);
@@ -25171,10 +25194,10 @@ function collectFiles(paths, options = {}) {
   for (const p of paths) walk(p);
   return files.sort();
 }
-function runRulesOnElements(elements, file, rules, lineOffset = 0) {
+function runRulesOnElements(elements, file, rules2, lineOffset = 0) {
   const findings = [];
   for (const el of elements) {
-    for (const rule of rules) {
+    for (const rule of rules2) {
       const result = rule.check(el);
       if (!result) continue;
       findings.push({
@@ -25190,8 +25213,8 @@ function runRulesOnElements(elements, file, rules, lineOffset = 0) {
   }
   return findings;
 }
-function runRules(source, file, rules, lineOffset = 0) {
-  return runRulesOnElements(parseTemplate(source), file, rules, lineOffset);
+function runRules(source, file, rules2, lineOffset = 0) {
+  return runRulesOnElements(parseTemplate(source), file, rules2, lineOffset);
 }
 function extractInlineTemplates(source) {
   const out = [];
@@ -25204,40 +25227,40 @@ function extractInlineTemplates(source) {
   }
   return out;
 }
-function scanSource(source, file, rules = allRules) {
+function scanSource(source, file, rules2 = allRules) {
   const ext = extname(file).toLowerCase();
   if (SOURCE_EXTENSIONS.has(ext)) {
     const findings = [];
     const templates = extractInlineTemplates(source);
     for (const { template, lineOffset } of templates) {
-      findings.push(...runRules(template, file, rules, lineOffset));
+      findings.push(...runRules(template, file, rules2, lineOffset));
     }
     if (templates.length === 0 && JSX_IN_JS_HINT.test(source) && /<[A-Za-z][\w.]*[\s/>]/.test(source)) {
-      findings.push(...runRulesOnElements(parseJsxSource(source), file, rules));
+      findings.push(...runRulesOnElements(parseJsxSource(source), file, rules2));
     }
     return findings;
   }
   if (JSX_EXTENSIONS.has(ext)) {
-    return runRulesOnElements(parseJsxSource(source), file, rules);
+    return runRulesOnElements(parseJsxSource(source), file, rules2);
   }
   if (ext === ".vue") {
     const block = extractVueTemplate(source);
     if (!block) return [];
-    return runRules(block.template, file, rules, block.lineOffset);
+    return runRules(block.template, file, rules2, block.lineOffset);
   }
   if (ext === ".svelte") {
     const elements = parseTemplate(preprocessSvelte(source));
     for (const el of elements) {
       if (el.has(SPREAD_ATTR)) el.spread = true;
     }
-    return runRulesOnElements(elements, file, rules);
+    return runRulesOnElements(elements, file, rules2);
   }
-  return runRules(source, file, rules);
+  return runRules(source, file, rules2);
 }
-function scanPaths(paths, rules = allRules, options = {}) {
+function scanPaths(paths, rules2 = allRules, options = {}) {
   const findings = [];
   for (const file of collectFiles(paths, options)) {
-    findings.push(...scanSource(readFileSync(file, "utf8"), file, rules));
+    findings.push(...scanSource(readFileSync(file, "utf8"), file, rules2));
   }
   findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.col - b.col);
   return findings;
@@ -25405,8 +25428,8 @@ function describeRule(rule) {
     }
   };
 }
-function toSarif(findings, version2, rules = allRules) {
-  const index = new Map(rules.map((rule, i) => [rule.id, i]));
+function toSarif(findings, version2, rules2 = allRules) {
+  const index = new Map(rules2.map((rule, i) => [rule.id, i]));
   return {
     $schema: "https://json.schemastore.org/sarif-2.1.0.json",
     version: "2.1.0",
@@ -25418,7 +25441,7 @@ function toSarif(findings, version2, rules = allRules) {
             version: version2,
             semanticVersion: version2,
             informationUri: INFORMATION_URI,
-            rules: rules.map(describeRule)
+            rules: rules2.map(describeRule)
           }
         },
         results: findings.map((f) => ({
@@ -25478,18 +25501,18 @@ function parseConfig(value, file) {
   if (failOn !== void 0 && (typeof failOn !== "string" || !FAIL_ON_VALUES.has(failOn))) {
     throw new Error('Configuration "failOn" must be one of: error, warning, info, none.');
   }
-  let rules;
+  let rules2;
   if (input.rules !== void 0) {
     if (input.rules === null || typeof input.rules !== "object" || Array.isArray(input.rules)) {
       throw new Error('Configuration "rules" must be an object.');
     }
-    rules = {};
+    rules2 = {};
     for (const [ruleId, setting] of Object.entries(input.rules)) {
       if (!RULE_IDS.has(ruleId)) throw new Error(`Unknown aria-reach rule "${ruleId}" in ${file}.`);
       if (typeof setting !== "string" || !RULE_SETTING_VALUES.has(setting)) {
         throw new Error(`Rule "${ruleId}" must be one of: error, warning, info, off.`);
       }
-      rules[ruleId] = setting;
+      rules2[ruleId] = setting;
     }
   }
   return {
@@ -25497,7 +25520,7 @@ function parseConfig(value, file) {
     ...paths ? { paths } : {},
     ...exclude ? { exclude } : {},
     ...failOn ? { failOn } : {},
-    ...rules ? { rules } : {}
+    ...rules2 ? { rules: rules2 } : {}
   };
 }
 function findConfigFile(cwd = process.cwd()) {

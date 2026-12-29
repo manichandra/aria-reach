@@ -107,9 +107,9 @@ export function preprocessSvelte(source: string): string {
         const inner = s.slice(j + 1, end).trim();
         const nl = blank(s.slice(j, end + 1)); // blanked original — same length, newlines kept
         // Replace the braces with `repl`, padding to the original length when
-        // possible; if `repl` is longer, preserve any newlines the original had.
+        // possible and always keeping every newline the original had.
         const fit = (repl: string): string =>
-          repl.length <= nl.length ? repl + nl.slice(repl.length) : repl + nl.replace(/[^\n]/g, '');
+          repl + nl.slice(0, repl.length).replace(/[^\n]/g, '') + nl.slice(repl.length);
         if (inner.startsWith('...')) {
           tagText += fit(SPREAD_ATTR);
         } else if (tagText.endsWith('=')) {
@@ -135,7 +135,7 @@ export function preprocessSvelte(source: string): string {
 
     // Expand self-closing non-void tags.
     if (/\/>$/.test(tagText.trim()) && !VOID_TAGS.has(tagName.toLowerCase())) {
-      tagText = tagText.replace(/\s*\/>$/, `></${tagName}>`);
+      tagText = tagText.replace(/\/>$/, `></${tagName}>`);
     }
     out += tagText;
     i = j;

@@ -8,7 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { scanPaths } from '../dist/index.js';
+import { scanPaths, scanSource } from '../dist/index.js';
 
 const fixture = (name) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
 
@@ -71,4 +71,31 @@ test('Svelte: finding lines survive script-blanking and brace preprocessing', ()
   const assertive = findings.find((f) => f.ruleId === 'assertive-live-region-review');
   // <div aria-live="assertive"> is on line 11 of svelte-bad.svelte
   assert.equal(assertive.line, 11);
+});
+
+test('Svelte: preprocessing never adds or drops a line', () => {
+  const source = [
+    '<Icon',
+    '  name="x"',
+    '/>',
+    '<input',
+    '  value={',
+    '    a',
+    '  }',
+    '/>',
+    '<Row',
+    '  {...',
+    '    rest',
+    '  }',
+    '/>',
+    '<div aria-live="assertive">Saved</div>',
+  ].join('\n');
+  const [finding] = scanSource(source, 'x.svelte');
+  assert.equal(finding.line, 14);
+});
+
+test('Vue: lines stay correct after an attribute value with a line ending in &&', () => {
+  const source = ['<template>', '<p v-if="a &&', '  b &&', '  c">x</p>', '<div aria-live="assertive">Saved</div>', '</template>'].join('\n');
+  const [finding] = scanSource(source, 'x.vue');
+  assert.equal(finding.line, 5);
 });
